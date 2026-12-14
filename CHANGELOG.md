@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.12.2
+
+### 🔒 Privacy
+
+- Keep diagnostic sensors count-only. IP addresses, network lists, and sign-in details remain in the administrator-only panel.
+
+### 🛠️ Migration
+
+- Continue to normal setup when the old Ban Allowlist contains an invalid or overly broad entry. The old integration and its settings remain untouched.
+
 ## v1.12.1
 
 ### 🛠️ Migration

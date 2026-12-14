@@ -425,11 +425,10 @@ DNS allowlist hostname to an exactly banned address does not remove that ban.
 
 ## Diagnostic Sensors
 
-IP Ban Manager adds numeric diagnostic sensors with detailed attributes:
-
-These entity attributes follow Home Assistant's normal entity permissions, not
-the panel's administrator-only access. Users who can read these entities can
-also read their address and network attributes.
+IP Ban Manager adds numeric diagnostic sensors that expose counts only. The
+individual IP addresses, network lists, ban times, GeoIP locations, and
+per-source failed-login counts are available in the administrator-only panel,
+not in sensor attributes.
 
 - `sensor.ip_ban_manager_active_bans`
 - `sensor.ip_ban_manager_allowlisted_networks`

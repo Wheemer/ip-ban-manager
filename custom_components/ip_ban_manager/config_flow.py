@@ -632,10 +632,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             return await self._async_start_fresh()
         try:
             addresses = _validate_ip_addresses(_current_addresses(entries[0]))
-        except UnsafeAllowlistError:
-            return self.async_abort(reason="unsafe_allowlist_network")
-        except (TypeError, ValueError):
-            return self.async_abort(reason="invalid_legacy_allowlist")
+        except (UnsafeAllowlistError, TypeError, ValueError):
+            return await self._async_start_fresh()
         preview = (entries[0].entry_id, tuple(addresses))
         if (
             user_input is not None
