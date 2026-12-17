@@ -6,16 +6,15 @@ Detailed setup, behavior, recovery, and automation reference for IP Ban Manager.
 
 ## Install
 
-On Home Assistant 2026.11 or later, use [Marketplace](https://www.home-assistant.io/integrations/marketplace/#custom-repositories).
+On Home Assistant 2026.11 or later, IP Ban Manager is listed in the [Marketplace catalog](https://www.home-assistant.io/integrations/marketplace/#finding-something-to-install).
 
 [![Open IP Ban Manager in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Wheemer&repository=ip-ban-manager&category=integration)
 
-1. Open **Settings > Marketplace** and select **Add from link**.
-2. Enter `https://github.com/Wheemer/ip-ban-manager`. Connect GitHub if prompted, then select **Add**.
-3. Open **IP Ban Manager** and install it.
-4. Restart Home Assistant Core, then add **IP Ban Manager** from **Settings > Devices & services > Add integration**.
+1. Open **Settings > Marketplace** and search for **IP Ban Manager**, or use the button above.
+2. Open the listing and select **Install**.
+3. Restart Home Assistant Core, then add **IP Ban Manager** from **Settings > Devices & services > Add integration**.
 
-On supported Home Assistant versions before 2026.11, open **HACS > Custom repositories**, add the same URL as an **Integration**, then follow steps 3 and 4.
+On supported Home Assistant versions before 2026.11, search for **IP Ban Manager** in HACS. If it does not appear, add `https://github.com/Wheemer/ip-ban-manager` under **HACS > Custom repositories** as an **Integration**. Then install it and follow step 3.
 
 Restart Home Assistant Core after installing or updating. Reloading the integration tears down and restores its hooks, services, and panel API, and reloads its runtime Python modules. A reload does not replace every imported module, so it is not a substitute for the post-update Core restart.
 
