@@ -26,7 +26,6 @@ from homeassistant.helpers.update_coordinator import (
 from .const import (
     ATTR_BANNED_IPS,
     ATTR_BLOCKED_NETWORKS,
-    ATTR_DEFAULT_DENY_ENABLED,
     ATTR_FAILED_LOGIN_ATTEMPTS,
     ATTR_NETWORKS,
 )
@@ -43,7 +42,6 @@ class IPBanManagerSensorDescription(SensorEntityDescription):
     name: str
     icon: str
     value_fn: Callable[[dict[str, Any]], int]
-    attributes_fn: Callable[[dict[str, Any]], dict[str, Any]]
 
 
 SENSOR_DESCRIPTIONS = (
@@ -52,28 +50,18 @@ SENSOR_DESCRIPTIONS = (
         name="IP Ban Manager Active Bans",
         icon="mdi:shield-lock-outline",
         value_fn=lambda status: len(cast(list[object], status[ATTR_BANNED_IPS])),
-        attributes_fn=lambda status: {
-            ATTR_BANNED_IPS: status[ATTR_BANNED_IPS],
-        },
     ),
     IPBanManagerSensorDescription(
         key="allowlisted_networks",
         name="IP Ban Manager Allowlisted Networks",
         icon="mdi:shield-check-outline",
         value_fn=lambda status: len(cast(list[object], status[ATTR_NETWORKS])),
-        attributes_fn=lambda status: {
-            ATTR_NETWORKS: status[ATTR_NETWORKS],
-        },
     ),
     IPBanManagerSensorDescription(
         key="blocked_networks",
         name="IP Ban Manager Blocked Networks",
         icon="mdi:shield-alert-outline",
         value_fn=lambda status: len(cast(list[object], status[ATTR_BLOCKED_NETWORKS])),
-        attributes_fn=lambda status: {
-            ATTR_BLOCKED_NETWORKS: status[ATTR_BLOCKED_NETWORKS],
-            ATTR_DEFAULT_DENY_ENABLED: status[ATTR_DEFAULT_DENY_ENABLED],
-        },
     ),
     IPBanManagerSensorDescription(
         key="failed_login_sources",
@@ -82,9 +70,6 @@ SENSOR_DESCRIPTIONS = (
         value_fn=lambda status: len(
             cast(dict[str, int], status[ATTR_FAILED_LOGIN_ATTEMPTS])
         ),
-        attributes_fn=lambda status: {
-            ATTR_FAILED_LOGIN_ATTEMPTS: status[ATTR_FAILED_LOGIN_ATTEMPTS],
-        },
     ),
 )
 
@@ -95,7 +80,6 @@ def _initial_status() -> dict[str, Any]:
         ATTR_BANNED_IPS: [],
         ATTR_NETWORKS: [],
         ATTR_BLOCKED_NETWORKS: [],
-        ATTR_DEFAULT_DENY_ENABLED: False,
         ATTR_FAILED_LOGIN_ATTEMPTS: {},
     }
 
@@ -131,15 +115,6 @@ class IPBanManagerSensor(
 
     _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_state_class = SensorStateClass.MEASUREMENT
-    # Keep list details available on state, but do not persist them in Recorder.
-    _unrecorded_attributes = frozenset(
-        {
-            ATTR_BANNED_IPS,
-            ATTR_NETWORKS,
-            ATTR_BLOCKED_NETWORKS,
-            ATTR_FAILED_LOGIN_ATTEMPTS,
-        }
-    )
 
     def __init__(
         self,
@@ -161,10 +136,3 @@ class IPBanManagerSensor(
     def native_value(self) -> int:
         """Return the diagnostic count."""
         return self._description.value_fn(self.coordinator.data or _initial_status())
-
-    @property
-    def extra_state_attributes(self) -> dict[str, Any]:
-        """Return details behind the diagnostic count."""
-        return self._description.attributes_fn(
-            self.coordinator.data or _initial_status()
-        )

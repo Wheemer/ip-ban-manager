@@ -233,7 +233,8 @@ async def test_default_deny_blocks_everything_outside_allowlist(
 
     blocked_networks = hass.states.get("sensor.ip_ban_manager_blocked_networks")
     assert blocked_networks is not None
-    assert blocked_networks.attributes[ATTR_DEFAULT_DENY_ENABLED] is True
+    assert blocked_networks.state == "0"
+    assert ATTR_DEFAULT_DENY_ENABLED not in blocked_networks.attributes
 
 
 @pytest.mark.asyncio

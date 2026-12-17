@@ -356,6 +356,26 @@ async def test_user_flow_imports_legacy_allowlist_only_after_confirmation(
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("address", ["0.0.0.0/0", "not a valid address"])
+async def test_invalid_legacy_allowlist_continues_to_fresh_setup(
+    hass: HomeAssistant, address: str
+) -> None:
+    """An unusable legacy allowlist must not prevent starting fresh."""
+    await load_ip_ban_manager(hass)
+    legacy_entry = MockConfigEntry(
+        domain=LEGACY_DOMAIN, data={CONF_IP_ADDRESSES: [address]}
+    )
+    legacy_entry.add_to_hass(hass)
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": "user"}
+    )
+    assert result["type"] == "form"
+    assert result["step_id"] == "user"
+    assert not hass.config_entries.async_entries(DOMAIN)
+    assert hass.config_entries.async_entries(LEGACY_DOMAIN) == [legacy_entry]
+
+
+@pytest.mark.asyncio
 async def test_user_flow_can_add_detected_subnet(
     hass: HomeAssistant, monkeypatch: pytest.MonkeyPatch
 ) -> None:

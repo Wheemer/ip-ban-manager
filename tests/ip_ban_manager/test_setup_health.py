@@ -140,32 +140,29 @@ async def test_setup_reads_legacy_allowed_ips_option(
 async def test_diagnostic_sensors_expose_counts(
     hass: HomeAssistant, caplog: pytest.LogCaptureFixture
 ) -> None:
-    """Test diagnostic sensors expose meaningful counts and details."""
+    """Verify that diagnostic sensors expose counts without addresses."""
     await setup_ip_ban_manager(hass)
     check_records(caplog.records)
 
     active_bans = hass.states.get("sensor.ip_ban_manager_active_bans")
     assert active_bans is not None
     assert active_bans.state == "0"
-    assert active_bans.attributes[ATTR_BANNED_IPS] == []
+    assert ATTR_BANNED_IPS not in active_bans.attributes
 
     allowlisted_networks = hass.states.get("sensor.ip_ban_manager_allowlisted_networks")
     assert allowlisted_networks is not None
     assert allowlisted_networks.state == "2"
-    assert allowlisted_networks.attributes[ATTR_NETWORKS] == [
-        "192.168.1.1/32",
-        "172.17.0.0/24",
-    ]
+    assert ATTR_NETWORKS not in allowlisted_networks.attributes
 
     blocked_networks = hass.states.get("sensor.ip_ban_manager_blocked_networks")
     assert blocked_networks is not None
     assert blocked_networks.state == "0"
-    assert blocked_networks.attributes[ATTR_BLOCKED_NETWORKS] == []
+    assert ATTR_BLOCKED_NETWORKS not in blocked_networks.attributes
 
     failed_login_sources = hass.states.get("sensor.ip_ban_manager_failed_login_sources")
     assert failed_login_sources is not None
     assert failed_login_sources.state == "0"
-    assert failed_login_sources.attributes[ATTR_FAILED_LOGIN_ATTEMPTS] == {}
+    assert ATTR_FAILED_LOGIN_ATTEMPTS not in failed_login_sources.attributes
 
     for state in (
         active_bans,
