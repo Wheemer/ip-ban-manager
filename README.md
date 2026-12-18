@@ -7,7 +7,7 @@
 
 ### Live IP ban and allowlist management for Home Assistant
 
-[![Marketplace Default](https://img.shields.io/badge/MARKETPLACE-DEFAULT-FD7E14?style=for-the-badge&logo=home-assistant&logoColor=white&labelColor=555555)](#install)
+[![Marketplace Default](https://img.shields.io/badge/MARKETPLACE-DEFAULT-41BDF5?style=for-the-badge&logo=home-assistant&logoColor=white&labelColor=555555)](#install)
 [![Home Assistant 2026.4.0+](https://img.shields.io/badge/HOME%20ASSISTANT-2026.4.0%2B-41BDF5?style=for-the-badge&logo=home-assistant&logoColor=white&labelColor=555555)](https://www.home-assistant.io/)
 [![Latest release](https://img.shields.io/github/v/release/Wheemer/ip-ban-manager?style=for-the-badge&logo=github&logoColor=white&label=RELEASE&labelColor=555555&color=22C55E)](https://github.com/Wheemer/ip-ban-manager/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Wheemer/ip-ban-manager/total?style=for-the-badge&logo=github&logoColor=white&label=DOWNLOADS&labelColor=555555&color=8A2BE2)](https://github.com/Wheemer/ip-ban-manager/releases)
