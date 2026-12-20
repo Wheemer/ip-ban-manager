@@ -7,8 +7,7 @@
 
 ### Live IP ban and allowlist management for Home Assistant
 
-[![Open IP Ban Manager in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Wheemer&repository=ip-ban-manager&category=integration)
-
+[![Marketplace Default](https://img.shields.io/badge/MARKETPLACE-DEFAULT-41BDF5?style=for-the-badge&logo=home-assistant&logoColor=white&labelColor=555555)](#install)
 [![Home Assistant 2026.4.0+](https://img.shields.io/badge/HOME%20ASSISTANT-2026.4.0%2B-41BDF5?style=for-the-badge&logo=home-assistant&logoColor=white&labelColor=555555)](https://www.home-assistant.io/)
 [![Latest release](https://img.shields.io/github/v/release/Wheemer/ip-ban-manager?style=for-the-badge&logo=github&logoColor=white&label=RELEASE&labelColor=555555&color=22C55E)](https://github.com/Wheemer/ip-ban-manager/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Wheemer/ip-ban-manager/total?style=for-the-badge&logo=github&logoColor=white&label=DOWNLOADS&labelColor=555555&color=8A2BE2)](https://github.com/Wheemer/ip-ban-manager/releases)
@@ -39,7 +38,9 @@ Requires Home Assistant `2026.4.0` or newer. Designed for Home Assistant OS, Con
 
 IP Ban Manager is in the **default Marketplace catalog**. No custom repository is needed.
 
-1. Use the Marketplace button at the top, or open **Settings > Marketplace**, search for **IP Ban Manager**, and select **Install**.
+[![Open IP Ban Manager in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Wheemer&repository=ip-ban-manager&category=integration)
+
+1. Open **Settings > Marketplace**, search for **IP Ban Manager**, and select **Install**. The button above opens its catalog listing directly.
 2. Restart Home Assistant Core after installing or updating.
 3. Make sure Home Assistant's built-in **IP banning** is enabled; see [HTTP setup](docs/configuration.md#configure) for your HA version.
 4. Open **Settings > Devices & services > Add integration > IP Ban Manager**.
