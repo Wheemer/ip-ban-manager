@@ -7,7 +7,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import timedelta
 from functools import partial
-from typing import Any, cast
+from typing import Any
 
 from homeassistant.components.sensor import (
     SensorEntity,
@@ -29,7 +29,7 @@ from .const import (
     ATTR_FAILED_LOGIN_ATTEMPTS,
     ATTR_NETWORKS,
 )
-from .status import async_current_status
+from .status import async_diagnostic_counts
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -49,27 +49,25 @@ SENSOR_DESCRIPTIONS = (
         key="active_bans",
         name="IP Ban Manager Active Bans",
         icon="mdi:shield-lock-outline",
-        value_fn=lambda status: len(cast(list[object], status[ATTR_BANNED_IPS])),
+        value_fn=lambda status: status[ATTR_BANNED_IPS],
     ),
     IPBanManagerSensorDescription(
         key="allowlisted_networks",
         name="IP Ban Manager Allowlisted Networks",
         icon="mdi:shield-check-outline",
-        value_fn=lambda status: len(cast(list[object], status[ATTR_NETWORKS])),
+        value_fn=lambda status: status[ATTR_NETWORKS],
     ),
     IPBanManagerSensorDescription(
         key="blocked_networks",
         name="IP Ban Manager Blocked Networks",
         icon="mdi:shield-alert-outline",
-        value_fn=lambda status: len(cast(list[object], status[ATTR_BLOCKED_NETWORKS])),
+        value_fn=lambda status: status[ATTR_BLOCKED_NETWORKS],
     ),
     IPBanManagerSensorDescription(
         key="failed_login_sources",
         name="IP Ban Manager Failed Login Sources",
         icon="mdi:account-alert-outline",
-        value_fn=lambda status: len(
-            cast(dict[str, int], status[ATTR_FAILED_LOGIN_ATTEMPTS])
-        ),
+        value_fn=lambda status: status[ATTR_FAILED_LOGIN_ATTEMPTS],
     ),
 )
 
@@ -77,10 +75,10 @@ SENSOR_DESCRIPTIONS = (
 def _initial_status() -> dict[str, Any]:
     """Return a complete zero-value status payload for pre-update sensor reads."""
     return {
-        ATTR_BANNED_IPS: [],
-        ATTR_NETWORKS: [],
-        ATTR_BLOCKED_NETWORKS: [],
-        ATTR_FAILED_LOGIN_ATTEMPTS: {},
+        ATTR_BANNED_IPS: 0,
+        ATTR_NETWORKS: 0,
+        ATTR_BLOCKED_NETWORKS: 0,
+        ATTR_FAILED_LOGIN_ATTEMPTS: 0,
     }
 
 
@@ -95,7 +93,7 @@ async def async_setup_entry(
         _LOGGER,
         name="IP Ban Manager diagnostics",
         config_entry=entry,
-        update_method=partial(async_current_status, hass),
+        update_method=partial(async_diagnostic_counts, hass),
         update_interval=timedelta(seconds=30),
     )
     await coordinator.async_refresh()

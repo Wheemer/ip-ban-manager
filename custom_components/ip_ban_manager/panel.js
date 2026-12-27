@@ -50,7 +50,11 @@ class IPBanManagerPanel extends HTMLElement {
       }
     };
     window.addEventListener("location-changed", this._onPanelLocationChanged);
-    this._autoRefresh = window.setInterval(() => this._scheduleLoad(), 10000);
+    this._autoRefresh = window.setInterval(() => {
+      if (!document.hidden && (this._panelTab || "activity") === "activity") {
+        this._load({ silent: true, activityOnly: Boolean(this._data && !this._data.enrichment_pending) });
+      }
+    }, 10000);
   }
 
   set narrow(value) {
@@ -173,7 +177,7 @@ class IPBanManagerPanel extends HTMLElement {
     return this._readApiResponse(response);
   }
 
-  async _load({ silent = false } = {}) {
+  async _load({ silent = false, activityOnly = false } = {}) {
     if (this._busy || this._loading || (!silent && this._isEditing())) {
       return;
     }
@@ -187,9 +191,9 @@ class IPBanManagerPanel extends HTMLElement {
       this._renderSafely();
     }
     try {
-      const result = await this._withTimeout(this._api("GET", this._statusPath(!this._data)));
+      const result = await this._withTimeout(this._api("GET", this._statusPath(!this._data) + (activityOnly ? "&activity=1" : "")));
       if (generation !== (this._updateGeneration || 0)) return;
-      this._data = result;
+      this._data = activityOnly ? { ...this._data, ...result } : result;
       this._numericErrors?.clear();
       this._error = "";
       loaded = true;
