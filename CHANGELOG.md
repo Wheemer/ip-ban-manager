@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.12.3
+
+### Performance
+
+- Make live Activity updates fetch only activity data instead of rebuilding the full settings payload.
+- Collect NGINX Proxy Manager activity in the background so slow log requests do not hold up the panel, with only one collector running at a time.
+- Update diagnostic sensor counts without sorting ban details or preparing GeoIP and panel data.
+- Cache Companion app registration lookups and clean up the cached observer and activity collector when reloading the integration.
+
+### Maintenance
+
+- Update Marketplace installation instructions and the default-catalog badge.
+- Update uv to 0.14.0, CodeQL actions to 4.39.7, and the pinned Home Assistant Hassfest action.
+
 ## v1.12.2
 
 ### 🔒 Privacy

@@ -281,6 +281,9 @@ async def test_npm_activity_reads_selected_proxy_host_logs(
     monkeypatch.setattr(npm, "NpmClient", lambda *args: client)
 
     events = await npm.async_npm_activity(hass, entry)
+    if collector := hass.data.get("ip_ban_manager_npm_activity_task"):
+        await collector
+    events = await npm.async_npm_activity(hass, entry)
 
     assert events[0]["ip"] == "203.0.113.8"
     assert events[0]["host"] == "ha.example.test"

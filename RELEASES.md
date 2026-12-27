@@ -4,6 +4,7 @@ This page is the quick release map. Click any version for the full notes in [CHA
 
 | Release | Highlights |
 | --- | --- |
+| [v1.12.3](CHANGELOG.md#v1123) | Lighter panel refreshes and diagnostic sensors, non-blocking NPM activity collection, and cached Companion device lookups. |
 | [v1.12.2](CHANGELOG.md#v1122) | Count-only diagnostic sensors and a fresh-setup fallback for invalid legacy allowlists. |
 | [v1.12.1](CHANGELOG.md#v1121) | Opt-in Ban Allowlist import with a manual cleanup reminder. |
 | [v1.12.0](CHANGELOG.md#v1120) | Client certificate access for NPM and Home Assistant Link, phone enrollment, and safer allowlist changes. |

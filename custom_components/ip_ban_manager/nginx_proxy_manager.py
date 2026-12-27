@@ -867,6 +867,30 @@ def _persist_npm_config(hass: HomeAssistant, config: Mapping[str, object]) -> No
 async def async_npm_activity(
     hass: HomeAssistant, entry: ConfigEntry
 ) -> list[dict[str, object]]:
+    """Return the latest snapshot and refresh it with one background collector."""
+    if (cached := _cached_npm_activity(hass)) is not None:
+        return cached
+    key = "ip_ban_manager_npm_activity_task"
+    task = hass.data.get(key)
+    if not hass.data.get(_NPM_UNLOADING) and (task is None or task.done()):
+
+        async def collect() -> None:
+            try:
+                await _async_collect_npm_activity(hass, entry)
+            finally:
+                if hass.data.get(key) is asyncio.current_task():
+                    hass.data.pop(key, None)
+
+        hass.data[key] = hass.async_create_task(
+            collect(), "IP Ban Manager NPM activity"
+        )
+    previous = hass.data.get(KEY_ACTIVITY_NPM_CACHE, {})
+    return [dict(row) for row in previous.get("events", []) if isinstance(row, dict)]
+
+
+async def _async_collect_npm_activity(
+    hass: HomeAssistant, entry: ConfigEntry
+) -> list[dict[str, object]]:
     """Read and parse recent NPM access logs without blocking the panel."""
     lifetime = hass.data.get(_NPM_LIFETIME)
     config = entry_npm_config(entry)
@@ -2297,6 +2321,9 @@ async def unload_npm_sync(hass: HomeAssistant) -> None:
     if remove := hass.data.pop(KEY_NPM_TOKEN_TIMER, None):
         remove()
     tasks: list[asyncio.Task[object]] = []
+    if collector := hass.data.pop("ip_ban_manager_npm_activity_task", None):
+        collector.cancel()
+        tasks.append(collector)
     if refresh_task := hass.data.pop(KEY_NPM_TOKEN_TASK, None):
         if not refresh_task.done():
             refresh_task.cancel()

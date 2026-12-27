@@ -199,18 +199,33 @@ async def async_panel_payload(
     *,
     language: str | None = None,
     initial: bool = False,
+    activity_only: bool = False,
 ) -> dict[str, object]:
     """Return the complete JSON payload used by the bundled panel."""
-    resolved_language = await async_normalize_language(hass, language)
-    translations = await async_load_panel_translations(hass, resolved_language)
-    backup_status = await hass.async_add_executor_job(_backup_status, hass)
-    geoip = await hass.async_add_executor_job(geoip_status, hass, entry)
+    resolved_language = (
+        language if activity_only else await async_normalize_language(hass, language)
+    )
+    translations = (
+        {}
+        if activity_only
+        else await async_load_panel_translations(hass, resolved_language)
+    )
+    backup_status = (
+        {} if activity_only else await hass.async_add_executor_job(_backup_status, hass)
+    )
+    geoip = (
+        {}
+        if activity_only
+        else await hass.async_add_executor_job(geoip_status, hass, entry)
+    )
     geoip["local_region"] = None
     npm_activity = []
     npm = npm_panel_status(hass, entry)
     certificates = npm.get("client_certificates")
-    if isinstance(certificates, dict) and isinstance(
-        setup_id := certificates.get("listener_probe"), str
+    if (
+        not activity_only
+        and isinstance(certificates, dict)
+        and isinstance(setup_id := certificates.get("listener_probe"), str)
     ):
         devices = await hass.async_add_executor_job(
             npm_device_inventory, hass.config.config_dir, setup_id
@@ -224,9 +239,13 @@ async def async_panel_payload(
     npm_discovery: dict[str, object] = {"addon_detected": False}
     if not initial:
         results = await asyncio.gather(
-            async_local_geoip_region(hass),
+            asyncio.sleep(0) if activity_only else async_local_geoip_region(hass),
             asyncio.wait_for(async_npm_activity(hass, entry), 3),
-            asyncio.wait_for(async_detect_npm_addon(hass), 2),
+            (
+                asyncio.sleep(0)
+                if activity_only
+                else asyncio.wait_for(async_detect_npm_addon(hass), 2)
+            ),
             return_exceptions=True,
         )
         for result in results:
@@ -283,6 +302,13 @@ async def async_panel_payload(
     for event in [*activity, *activity_history]:
         if location := locations.get(str(event.get("ip") or "")):
             event["location"] = location
+    if activity_only:
+        return {
+            "ok": True,
+            "activity": activity,
+            "activity_history": activity_history,
+            "activity_history_error": hass.data.get(KEY_ACTIVITY_HISTORY_ERROR),
+        }
     version = await async_integration_version(hass)
     return {
         "ok": True,

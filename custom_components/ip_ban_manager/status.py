@@ -166,3 +166,17 @@ async def async_current_status(hass: HomeAssistant) -> dict[str, object]:
         geoip_database_present=geoip_database_present,
         health=health,
     )
+
+
+async def async_diagnostic_counts(hass: HomeAssistant) -> dict[str, int]:
+    """Read numeric diagnostics without formatting addresses or touching disk."""
+    manager = hass.http.app.get(KEY_BAN_MANAGER)
+    attempts = hass.http.app.get(KEY_FAILED_LOGIN_ATTEMPTS)
+    return {
+        ATTR_BANNED_IPS: len(manager.ip_bans_lookup) if manager is not None else 0,
+        ATTR_NETWORKS: len(hass.http.app.get(KEY_ALLOWLIST, ())),
+        ATTR_BLOCKED_NETWORKS: len(hass.http.app.get(KEY_BLOCKED_NETWORKS, ())),
+        ATTR_FAILED_LOGIN_ATTEMPTS: sum(
+            bool(count) for count in (attempts or {}).values()
+        ),
+    }
