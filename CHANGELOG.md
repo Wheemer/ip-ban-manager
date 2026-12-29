@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.12.4
+
+### Public Region Lock
+
+- Add `set_public_region_lock_regions` so automations can replace, add, or remove saved countries without turning the lock off.
+- Add a Public Region Lock switch that turns the lock on or off and keeps the saved regions.
+- Show the saved countries on the Public Region Lock regions sensor, for example `BE, DE, FR, NL`.
+
+### Remote access
+
+- Let a verified NPM device certificate reach Home Assistant from any country. Exact bans, blocked networks, and login still apply. Turn off that device's exception, or remove the certificate, to take the access away.
+- List enrolled certificate devices by phone name on the Enrolled certificate devices sensor.
+
+### Maintenance
+
+- Update the pre-commit flake8 hook to v7.5.0.
+
 ## v1.12.3
 
 ### Performance
