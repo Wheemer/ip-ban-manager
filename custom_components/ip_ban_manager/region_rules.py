@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
@@ -13,6 +16,7 @@ from .const import (
     ALLOWED_REGION_COUNTRY,
     CONF_PUBLIC_REGION_ENABLED,
     CONF_PUBLIC_REGION_RULES,
+    MAX_REGIONAL_LOGIN_THRESHOLDS,
 )
 from .entry_helpers import (
     entry_allowed_region_country,
@@ -22,6 +26,72 @@ from .entry_helpers import (
     entry_regional_login_thresholds,
     normalize_regional_login_thresholds,
 )
+
+
+@lru_cache(maxsize=1)
+def _iso_region_codes() -> frozenset[str]:
+    """Read the bundled ISO registry once, from an executor rather than the event loop."""
+    try:
+        data = json.loads(
+            (Path(__file__).parent / "data" / "iso3166.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        return frozenset([*data["countries"], *data["subdivisions"]])
+    except (OSError, ValueError, KeyError, TypeError) as err:
+        raise HomeAssistantError(
+            "The ISO region registry could not be loaded. No regions were changed."
+        ) from err
+
+
+def normalize_service_regions(value: object) -> list[str]:
+    """Validate the entire automation input against assigned ISO country/subdivision codes."""
+    if not isinstance(value, list) or len(value) > MAX_REGIONAL_LOGIN_THRESHOLDS:
+        raise HomeAssistantError(
+            f"Regions must be a list of at most {MAX_REGIONAL_LOGIN_THRESHOLDS} ISO codes."
+        )
+    valid = _iso_region_codes()
+    result = []
+    for raw in value:
+        if (
+            not isinstance(raw, str)
+            or not raw.isascii()
+            or (code := raw.strip().upper()) not in valid
+        ):
+            raise HomeAssistantError(
+                "Use assigned ISO region codes such as NL, DE, or CA-NL. No regions were changed."
+            )
+        if code in result:
+            raise HomeAssistantError("Duplicate region codes are not allowed.")
+        result.append(code)
+    return result
+
+
+def merge_service_regions(
+    settings: dict[str, Any], codes: list[str], mode: str, default_threshold: int
+) -> dict[str, Any]:
+    """Keep thresholds and the enabled flag while refusing ambiguous country/subdivision lists."""
+    previous = settings[CONF_PUBLIC_REGION_RULES]
+    if mode == "replace":
+        rules = {code: previous.get(code, default_threshold) for code in codes}
+    elif mode == "add":
+        rules = {
+            **previous,
+            **{code: previous.get(code, default_threshold) for code in codes},
+        }
+    elif mode == "remove":
+        rules = {
+            code: threshold for code, threshold in previous.items() if code not in codes
+        }
+    else:
+        raise HomeAssistantError("Region mode must be replace, add, or remove.")
+    for code in rules:
+        if "-" in code and code.split("-", 1)[0] in rules:
+            raise HomeAssistantError(
+                "A country and its subdivisions cannot both be listed. "
+                "Use replace to select the intended regions together."
+            )
+    return normalize_public_region_settings(settings[CONF_PUBLIC_REGION_ENABLED], rules)
 
 
 def normalize_public_region_settings(enabled: object, rules: object) -> dict[str, Any]:

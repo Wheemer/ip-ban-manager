@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Orígenes de inicio de sesión fallidos"
+      },
+      "public_region_lock_regions": {
+        "name": "Regiones del bloqueo regional público"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Dispositivos con certificado inscritos"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Bloqueo de región pública"
       }
     }
   }

@@ -163,7 +163,9 @@
       "hint": "Les regles es conserven quan es desactiva. La província preval sobre el país. Zero desactiva els bloqueigs automàtics. Afegiu un codi existent per actualitzar-lo.",
       "warning": "Atenció: es bloquegen les IP públiques fora de la llista o sense ubicació coneguda. Es respecten les IP permeses, el trànsit intern i la protecció de callbacks.",
       "replace_country": "{country} ja permet totes les províncies. Substituir per {region}? Les altres províncies de la llista continuen permeses.",
-      "replace_provinces": "Substituir les províncies de {country} per tot el país?"
+      "replace_provinces": "Substituir les províncies de {country} per tot el país?",
+      "add_region": "Afegeix una regió",
+      "saved_regions": "Regions desades"
     },
     "regional_rules": {
       "title": "Llindars d’accés regionals",
@@ -391,6 +393,11 @@
       },
       "failed_login_sources": {
         "name": "Fonts d'inici de sessió fallides"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Bloqueig de regió pública"
       }
     }
   }

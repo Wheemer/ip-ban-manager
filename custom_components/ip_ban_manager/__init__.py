@@ -213,7 +213,7 @@ from .yaml_config import (
 
 _LOGGER = logging.getLogger(__name__)
 
-PLATFORMS = ["sensor"]
+PLATFORMS = ["sensor", "switch"]
 _PLATFORMS_SETUP_STARTED = "ip_ban_manager_platforms_setup_started"
 _RELOAD_LOCK = RLock()
 
@@ -260,6 +260,7 @@ _RELOADABLE_MODULES = (
     "custom_components.ip_ban_manager.services",
     "custom_components.ip_ban_manager.status",
     "custom_components.ip_ban_manager.sensor",
+    "custom_components.ip_ban_manager.switch",
     "custom_components.ip_ban_manager.yaml_config",
 )
 

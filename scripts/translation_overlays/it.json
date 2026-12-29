@@ -163,7 +163,9 @@
       "hint": "Le regole restano salvate quando disattivato. La provincia prevale sul paese. Zero disattiva i blocchi automatici. Aggiungi un codice esistente per aggiornarlo.",
       "warning": "Attenzione: IP pubblici fuori dall’elenco o con posizione sconosciuta sono bloccati. IP consentiti, traffico interno e protezione dei callback sono rispettati.",
       "replace_country": "{country} consente già tutte le province. Sostituire con {region}? Le altre province elencate restano consentite.",
-      "replace_provinces": "Sostituire le province elencate di {country} con tutto il paese?"
+      "replace_provinces": "Sostituire le province elencate di {country} con tutto il paese?",
+      "add_region": "Aggiungi una regione",
+      "saved_regions": "Regioni salvate"
     },
     "regional_rules": {
       "title": "Soglie di accesso regionali",
@@ -391,6 +393,11 @@
       },
       "failed_login_sources": {
         "name": "Fonti accesso fallite"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Blocco regione pubblica"
       }
     }
   }

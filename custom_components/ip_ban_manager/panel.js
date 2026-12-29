@@ -1150,6 +1150,7 @@ class IPBanManagerPanel extends HTMLElement {
         .region-shortcuts button:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
         .region-shortcuts ha-icon { --mdc-icon-size: 20px; flex: 0 0 20px; }
         .region-rows { display: grid; gap: 8px; margin-bottom: 14px; }
+        .region-group-title { margin: 14px 0 8px; font-size: 13px; font-weight: 600; color: var(--secondary-text-color); }
         .region-entry {
           grid-template-columns: minmax(0, 1fr) 90px auto auto;
           align-items: end;
@@ -2320,7 +2321,6 @@ class IPBanManagerPanel extends HTMLElement {
     const local = this._data?.geoip?.local_region || {};
     const rules = settings.public_region_rules || {};
     const enabled = Boolean(settings.public_region_enabled);
-    const country = local.country_code || "";
     const subdivision = local.subdivision_code || "";
     const rows = Object.entries(rules).map(([code, count]) => `
       <form class="region-entry" data-original-region="${this._escape(code)}">
@@ -2334,16 +2334,14 @@ class IPBanManagerPanel extends HTMLElement {
       <div class="region-toggle-row">
         <label><input id="public-region-enabled" type="checkbox" ${enabled ? "checked" : ""} ${this._busy ? "disabled" : ""}> ${this._t("region_list.enabled")}</label>
       </div>
-      <div class="region-shortcuts">
-        ${country && !(country in rules) ? `<button data-region-code="${this._escape(country)}" ${this._busy ? "disabled" : ""}><ha-icon icon="mdi:earth" aria-hidden="true"></ha-icon>${this._t("region_list.add_country")} · ${this._escape(this._regionDisplay(local.country_name || this._countryName(country), country))}</button>` : ""}
-        ${subdivision && !(subdivision in rules) ? `<button data-region-code="${this._escape(subdivision)}" ${this._busy ? "disabled" : ""}><ha-icon icon="mdi:map-marker-radius-outline" aria-hidden="true"></ha-icon>${this._t("region_list.add_subdivision")} · ${this._escape(this._subdivisionDisplay(local.subdivision_label, subdivision))}</button>` : ""}
-      </div>
-      ${rows ? `<div class="region-rows">${rows}</div>` : ""}
-      <form id="regional-threshold-form">
+      <h3 class="region-group-title" id="add-public-region">${this._t("region_list.add_region")}</h3>
+      <form id="regional-threshold-form" aria-labelledby="add-public-region">
         <label>${this._t("regional_rules.region")}<input name="region" required maxlength="9" pattern="[A-Za-z]{2}(-[A-Za-z0-9]{1,6})?" placeholder="CA / CA-NL" aria-label="${this._t("regional_rules.region")}"></label>
         <label>${this._t("regional_thresholds.attempts")}<input name="threshold" type="number" min="0" max="100" step="1" required value="${Number(settings.login_attempts_threshold || 0)}"></label>
         <button class="primary" ${this._busy ? "disabled" : ""}>${this._t("add")}</button>
       </form>
+      ${subdivision && !(subdivision in rules) ? `<div class="region-shortcuts"><button data-region-code="${this._escape(subdivision)}" ${this._busy ? "disabled" : ""}><ha-icon icon="mdi:map-marker-radius-outline" aria-hidden="true"></ha-icon>${this._t("region_list.add_subdivision")} · ${this._escape(this._subdivisionDisplay(local.subdivision_label, subdivision))}</button></div>` : ""}
+      ${rows ? `<h3 class="region-group-title" id="saved-public-regions">${this._t("region_list.saved_regions")}</h3><div class="region-rows" role="group" aria-labelledby="saved-public-regions">${rows}</div>` : ""}
     `;
   }
 

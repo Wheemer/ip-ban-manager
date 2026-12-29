@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Fonti accesso fallite"
+      },
+      "public_region_lock_regions": {
+        "name": "Regioni del blocco regionale pubblico"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Dispositivi con certificato registrati"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Blocco regione pubblica"
       }
     }
   }

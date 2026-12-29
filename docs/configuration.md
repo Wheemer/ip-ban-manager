@@ -214,7 +214,9 @@ Only the clearly marked IP Ban Manager block in each protected host's advanced c
 #### Client certificates
 
 **NPM client certificates (mTLS)** let clients with a verified device
-certificate skip only the default-deny IP allowlist. When **Protect all
+certificate skip the default-deny IP allowlist and Public Region Lock.
+Exact bans, blocked networks, and login still apply. Turn off that device's
+exception, or remove the certificate, to take the access away. When **Protect all
 domains** is off, the exception applies only to the selected Home Assistant
 proxy host. When it is on, the same device certificate works on the protected
 HTTPS proxy hosts. Other hosts keep their own HTTPS certificates, upstreams,
@@ -276,8 +278,8 @@ from devices that have connected. It shows the model and OS when supplied by
 the Companion app and the last verified IP. A matching Companion app
 registration can supply the phone's name automatically after it sends a
 request with the verified certificate. Turning off a device's exception stops that
-certificate from bypassing default deny; it does not change the global policy
-or the permissions of other certificates.
+certificate from bypassing default deny and Public Region Lock; it does not
+change the global policy or the permissions of other certificates.
 
 ## Backup And Restore
 
@@ -323,15 +325,15 @@ Reverse-DNS names shown in notifications are separate from GeoIP. Public-address
 
 Public Region Lock has an on/off checkbox and a saved list of countries or provinces/states. Enter an ISO country code such as `CA`, or a subdivision code such as `CA-NL`, set its failed-login threshold, then select **Add**. Adding an existing code updates its threshold. Edit an existing row and select its **Apply** button to save changes, or **Remove** to delete it. Quick-add buttons use Home Assistant's detected current country or province/state.
 
-Turn on **Enable Public Region Lock** and confirm to activate the list. This is a restrictive policy: public IPs outside every listed region, including unknown locations, are blocked. Allowed IPs, local/private traffic, Home Assistant's internal access paths, and the **Protect integration callbacks** option are still respected.
+Turn on **Enable Public Region Lock** and confirm to activate the list. This is a restrictive policy: public IPs outside every listed region, including unknown locations, are blocked. Allowed IPs, local/private traffic, Home Assistant's internal access paths, and the **Protect integration callbacks** option are still respected. A verified NPM device certificate can also skip the lock.
 
 Turning the lock off saves immediately and retains the list, but disables both its access restriction and regional retry overrides. Other IP bans and the global failed-login threshold are unchanged. Turn the lock off before removing the last region. An empty list cannot be enabled. Enabling or changing an active restriction requires confirmation and a working GeoIP database.
 
-To automate this setting, call the administrator-only
-`ip_ban_manager.set_public_region_lock` action with `enabled: false` before
-travel and `enabled: true` to restore the saved restrictions. The action does
-not change your regions, and enabling still requires a working GeoIP database
-and at least one saved region.
+To automate this setting, turn the **Public Region Lock** switch on or off, or
+call the administrator-only `ip_ban_manager.set_public_region_lock` action with
+`enabled: false` before travel and `enabled: true` to restore the saved
+restrictions. Neither control changes your regions, and enabling still requires
+a working GeoIP database and at least one saved region.
 
 You can list several provinces/states, such as `CA-NL` and `CA-ON`. Adding a province
 when its whole country is already listed asks to replace the country rule. Adding
@@ -360,7 +362,7 @@ Or add this to `configuration.yaml`:
 ip_ban_manager: disabled
 ```
 
-When either path is active, IP Ban Manager skips its runtime hooks, panel, services, sensors, managed blocked networks, and default-deny handling. Home Assistant will show a Repair warning until you remove the file or YAML key and restart.
+When either path is active, IP Ban Manager skips its runtime hooks, panel, services, sensors, the Public Region Lock switch, managed blocked networks, and default-deny handling. Home Assistant will show a Repair warning until you remove the file or YAML key and restart.
 
 This does not uninstall the integration or remove Home Assistant's native exact bans from `ip_bans.yaml`. Rules already synchronized to NPM also remain on the proxy; the emergency switch cannot remove those while the integration is disabled.
 
@@ -384,8 +386,66 @@ All action names below use the `ip_ban_manager.` prefix.
 | `update_geoip` | None | Download or update the local GeoIP database. |
 | `export_config` | None | Save the on-disk YAML backup. |
 | `import_config` | None | Restore the on-disk YAML backup. |
+| `set_public_region_lock` | `enabled` | Enable or disable the lock without changing saved regions. Optional response: `enabled`, `regions`, `rules`, `changed`. |
+| `set_public_region_lock_regions` | `regions`; optional `mode` | Replace, add, or remove saved ISO regions without changing whether the lock is enabled. Optional response: `enabled`, `regions`, `rules`, `mode`, `changed`. |
 
 Adding a ban updates Home Assistant's live ban manager and persists to `ip_bans.yaml`. Removing a ban updates the live ban manager, clears that IP's failed-login counter, and rewrites `ip_bans.yaml`. Clearing every ban requires `confirm: true`.
+
+### Change Regions From An Automation
+
+```yaml
+action: ip_ban_manager.set_public_region_lock_regions
+data:
+  mode: add
+  regions:
+    - DE
+```
+
+`mode` is `replace` (the default), `add`, or `remove`. `regions` must be a list
+of assigned ISO 3166-1 country codes or ISO 3166-2 subdivision codes, such as
+`NL`, `GB`, `CA-NL`, or `CA-ON`. Lowercase codes are normalized to uppercase.
+Unknown or duplicate codes reject the whole call. Up to 64 rules are supported.
+
+Existing regional retry thresholds are kept; newly added regions use the global
+login-attempt threshold. Repeating an add or removing an absent region is a no-op.
+The action never enables or disables Public Region Lock. An enabled lock cannot
+be left with an empty list. When it is off, an empty `replace` list clears the
+saved regions without enabling the lock.
+
+A country and its subdivisions cannot both be listed. To switch from Canada to
+only Newfoundland and Labrador plus Ontario, use one `replace` call with
+`regions: [CA-NL, CA-ON]` instead of clearing an enabled list first.
+
+Changes use the same live-policy validation and persistent settings transaction
+as the panel. An enabled lock requires a working GeoIP database. When a signed-in
+request supplies a client IP, the panel's current-connection lockout check also
+applies. Background automations have no client IP to check: the nonempty-list
+guard still applies, but automations must retain the countries their users need.
+Normal Allowed IPs, internal traffic, and callback protection are unchanged.
+NPM synchronization follows the panel's normal background synchronization.
+
+After each successful call, including a no-op, the event
+`ip_ban_manager_public_region_lock_regions_updated` reports `regions`, `enabled`,
+`mode`, `changed`, and `source: service`. It carries the service call's context
+and is emitted only after the settings are saved. Failed calls emit no success
+event. Region validation uses the bundled `iso-codes` 4.20.1 registry; its source
+and license are included under the integration's `data` directory.
+
+The saved countries are also shown by the **Public Region Lock regions**
+sensor. Automations that need the saved result of a change can request a
+response:
+
+```yaml
+action: ip_ban_manager.set_public_region_lock_regions
+data:
+  mode: add
+  regions:
+    - DE
+response_variable: lock
+```
+
+Everyday on/off control is the **Public Region Lock** switch. Signed-in users
+still need an administrator account to change it.
 
 ## Automation Events
 
@@ -426,15 +486,20 @@ DNS allowlist hostname to an exactly banned address does not remove that ban.
 
 ## Diagnostic Sensors
 
-IP Ban Manager adds numeric diagnostic sensors that expose counts only. The
-individual IP addresses, network lists, ban times, GeoIP locations, and
-per-source failed-login counts are available in the administrator-only panel,
-not in sensor attributes.
+IP Ban Manager adds diagnostic sensors for the live counts, the saved Public
+Region Lock countries, and the enrolled certificate devices. The count sensors
+expose counts only. Individual IP addresses, network lists, ban times, GeoIP
+locations, and per-source failed-login counts stay in the administrator-only
+panel, not in those sensor attributes.
 
 - `sensor.ip_ban_manager_active_bans`
 - `sensor.ip_ban_manager_allowlisted_networks`
 - `sensor.ip_ban_manager_blocked_networks`
 - `sensor.ip_ban_manager_failed_login_sources`
+- `sensor.ip_ban_manager_public_region_lock_regions` shows the saved countries,
+  for example `BE, DE, FR, NL`.
+- `sensor.ip_ban_manager_enrolled_certificate_devices` lists the enrolled
+  phones by name.
 
 ## Notes For Existing Users
 

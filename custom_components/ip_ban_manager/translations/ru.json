@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Источники неудачных входов"
+      },
+      "public_region_lock_regions": {
+        "name": "Регионы публичной региональной блокировки"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Зарегистрированные устройства с сертификатом"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Блокировка публичного региона"
       }
     }
   }

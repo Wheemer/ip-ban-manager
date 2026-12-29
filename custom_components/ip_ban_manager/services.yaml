@@ -100,6 +100,30 @@ set_public_region_lock:
       selector:
         boolean:
 
+set_public_region_lock_regions:
+  name: Set Public Region Lock regions
+  description: Add, remove, or replace the saved regions without changing whether the lock is enabled. Existing retry thresholds are preserved; new entries
+    use the global threshold. Invalid codes, overlapping country/subdivision rules, and an empty enabled lock are rejected.
+  fields:
+    regions:
+      name: Regions
+      description: ISO country or subdivision codes, for example NL, DE, or CA-NL.
+      required: true
+      example: '["NL", "DE"]'
+      selector:
+        text:
+          multiple: true
+    mode:
+      name: Mode
+      description: Replace the complete list, add entries, or remove entries.
+      default: replace
+      selector:
+        select:
+          options:
+          - replace
+          - add
+          - remove
+
 export_config:
   name: Export configuration
   description: IP Ban Manager writes its managed settings and exact IP bans to /config/ip_ban_manager/ip-ban-manager-backup.yaml.

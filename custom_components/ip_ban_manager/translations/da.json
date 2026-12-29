@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Mislykkede login-kilder"
+      },
+      "public_region_lock_regions": {
+        "name": "Regioner for offentlig regionslås"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Tilmeldte certifikatenheder"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Offentlig regionslås"
       }
     }
   }

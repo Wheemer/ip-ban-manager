@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Mislukte loginbronnen"
+      },
+      "public_region_lock_regions": {
+        "name": "Regio's van de openbare regiovergrendeling"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Ingeschreven certificaatapparaten"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Openbare regiovergrendeling"
       }
     }
   }

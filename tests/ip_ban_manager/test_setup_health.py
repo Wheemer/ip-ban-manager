@@ -164,6 +164,11 @@ async def test_diagnostic_sensors_expose_counts(
     assert failed_login_sources.state == "0"
     assert ATTR_FAILED_LOGIN_ATTEMPTS not in failed_login_sources.attributes
 
+    regions = hass.states.get("sensor.ip_ban_manager_public_region_lock_regions")
+    assert regions is not None
+    devices = hass.states.get("sensor.ip_ban_manager_enrolled_certificate_devices")
+    assert devices is not None
+
     for state in (
         active_bans,
         allowlisted_networks,
