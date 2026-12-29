@@ -6,7 +6,9 @@
     "hint": "Säännöt säilyvät lukon ollessa pois. Maakunnan raja ohittaa maan rajan. Nolla poistaa automaattiset estot. Päivitä lisäämällä olemassa oleva koodi.",
     "warning": "Varoitus: listan ulkopuoliset ja sijainniltaan tuntemattomat julkiset IP:t estetään. Sallitut IP:t, sisäinen liikenne ja takaisinsoittojen suojaus huomioidaan.",
     "replace_country": "{country} sallii jo kaikki alueet. Korvataanko alueella {region}? Muut luetellut alueet pysyvät sallittuina.",
-    "replace_provinces": "Korvataanko maan {country} luetellut alueet koko maalla?"
+    "replace_provinces": "Korvataanko maan {country} luetellut alueet koko maalla?",
+    "add_region": "Lisää alue",
+    "saved_regions": "Tallennetut alueet"
   },
   "title": "IP Ban Manager",
   "regional_rules": {

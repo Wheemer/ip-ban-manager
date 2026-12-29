@@ -1,14 +1,18 @@
 """Verify certificate provenance and selected-host scoping."""
 
 from hashlib import sha256
+from ipaddress import IPv4Address, IPv4Network
 from ssl import CERT_NONE, CERT_REQUIRED, SSLObject
 from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
+from homeassistant.components.http.ban import IpBan
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.http import current_request
 from multidict import CIMultiDict
 
+from custom_components.ip_ban_manager.ban_lookup import NetworkAwareBanLookup
 from custom_components.ip_ban_manager.const import CONF_NPM
 from custom_components.ip_ban_manager.nginx_proxy_manager import (
     _npm_advanced_config_is_deny_only,
@@ -132,6 +136,61 @@ def test_proxy_assertion_needs_pinned_mtls(headers, mode, cert, host, expected):
     )
     request.transport.get_extra_info.return_value = tls
     assert npm_request_has_verified_client(request) is expected
+
+
+def _verified_request() -> Mock:
+    """Build a pinned NPM request with a verified device certificate."""
+    settings = normalize_npm_mtls(SETTINGS, 4)
+    entry = SimpleNamespace(
+        data={},
+        options={
+            CONF_NPM: {
+                "enabled": True,
+                "proxy_host_id": 4,
+                KEY_NPM_MTLS: settings,
+            }
+        },
+    )
+    tls = Mock(spec=SSLObject)
+    tls.context.verify_mode = CERT_REQUIRED
+    tls.getpeercert.return_value = PROXY_CERT
+    request = Mock(
+        headers=CIMultiDict([(NPM_MTLS_HEADER, "SUCCESS")]),
+        app={KEY_CONFIG_ENTRY: entry},
+        path="/",
+    )
+    request.transport.get_extra_info.return_value = tls
+    return request
+
+
+def test_verified_certificate_skips_region_lock():
+    """A verified device certificate can reach Home Assistant from any country."""
+    assert npm_request_has_verified_client(_verified_request())
+
+
+@pytest.mark.parametrize(
+    ("other_block", "blocked"),
+    [
+        (None, False),
+        ("network", True),
+        ("exact", True),
+    ],
+)
+def test_verified_certificate_skips_only_region_lock(other_block, blocked):
+    """A verified certificate does not bypass exact bans or blocked networks."""
+    target = IPv4Address("203.0.113.9")
+    lookup = NetworkAwareBanLookup(
+        {target: IpBan(target)} if other_block == "exact" else {},
+        (IPv4Network("203.0.113.0/24"),) if other_block == "network" else (),
+        (),
+        True,
+        geoip_access_allowed=lambda _address: False,
+    )
+    request_token = current_request.set(_verified_request())
+    try:
+        assert lookup.is_blocked(target) is blocked
+    finally:
+        current_request.reset(request_token)
 
 
 @pytest.mark.asyncio

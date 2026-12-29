@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Sikertelen bejelentkezési források"
+      },
+      "public_region_lock_regions": {
+        "name": "A nyilvános régiózár régiói"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Regisztrált tanúsítványos eszközök"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Nyilvános régiózár"
       }
     }
   }

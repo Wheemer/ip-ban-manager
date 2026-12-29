@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Fonts d'inici de sessió fallides"
+      },
+      "public_region_lock_regions": {
+        "name": "Regions del bloqueig regional públic"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Dispositius amb certificat inscrits"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Bloqueig de regió pública"
       }
     }
   }

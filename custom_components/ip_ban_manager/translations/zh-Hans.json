@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "登录失败来源"
+      },
+      "public_region_lock_regions": {
+        "name": "公共区域锁定的地区"
+      },
+      "enrolled_certificate_devices": {
+        "name": "已登记的证书设备"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "公共区域锁定"
       }
     }
   }

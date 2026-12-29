@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Epäonnistuneet kirjautumislähteet"
+      },
+      "public_region_lock_regions": {
+        "name": "Julkisen aluelukon alueet"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Rekisteröidyt varmennelaitteet"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Julkinen aluelukitus"
       }
     }
   }

@@ -6,7 +6,9 @@
     "hint": "Regler beholdes når låsen er av. Provinsterskler går foran landsterskler. Null deaktiverer automatiske blokkeringer. Legg til eksisterende kode for å oppdatere den.",
     "warning": "Advarsel: offentlige IP-er utenfor listen eller med ukjent plassering blokkeres. Tillatte IP-er, intern trafikk og callbackbeskyttelse respekteres.",
     "replace_country": "{country} tillater allerede alle regioner. Erstatte med {region}? Andre oppførte regioner forblir tillatt.",
-    "replace_provinces": "Erstatte de oppførte regionene i {country} med hele landet?"
+    "replace_provinces": "Erstatte de oppførte regionene i {country} med hele landet?",
+    "add_region": "Legg til område",
+    "saved_regions": "Lagrede områder"
   },
   "title": "IP Ban Manager",
   "regional_rules": {

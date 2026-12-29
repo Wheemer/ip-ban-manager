@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "登入失敗來源"
+      },
+      "public_region_lock_regions": {
+        "name": "公共區域鎖定的地區"
+      },
+      "enrolled_certificate_devices": {
+        "name": "已登記的憑證裝置"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "公共區域鎖定"
       }
     }
   }

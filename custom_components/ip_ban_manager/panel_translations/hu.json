@@ -6,7 +6,9 @@
     "hint": "A szabályok kikapcsolva is megmaradnak. A tartomány küszöbe megelőzi az országét. A nulla kikapcsolja az automatikus tiltást. Frissítéshez adja hozzá a meglévő kódot.",
     "warning": "Figyelem: a listán kívüli vagy ismeretlen helyű nyilvános IP-k tiltva lesznek. Az engedélyezett IP-k, a belső forgalom és a visszahívások védelme továbbra is érvényes.",
     "replace_country": "{country} már minden régiót engedélyez. Lecseréli erre: {region}? A többi felsorolt régió engedélyezve marad.",
-    "replace_provinces": "Lecseréli {country} felsorolt régióit az egész országra?"
+    "replace_provinces": "Lecseréli {country} felsorolt régióit az egész országra?",
+    "add_region": "Régió hozzáadása",
+    "saved_regions": "Mentett régiók"
   },
   "title": "IP Ban Manager",
   "regional_rules": {

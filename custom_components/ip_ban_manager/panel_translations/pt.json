@@ -6,7 +6,9 @@
     "hint": "As regras ficam guardadas quando desativado. A província tem prioridade sobre o país. Zero desativa bloqueios automáticos. Adicione um código existente para o atualizar.",
     "warning": "Atenção: IPs públicos fora da lista ou sem localização conhecida são bloqueados. IPs permitidos, tráfego interno e proteção de callbacks são respeitados.",
     "replace_country": "{country} já permite todas as regiões. Substituir por {region}? As outras regiões listadas continuam permitidas.",
-    "replace_provinces": "Substituir as regiões listadas de {country} por todo o país?"
+    "replace_provinces": "Substituir as regiões listadas de {country} por todo o país?",
+    "add_region": "Adicionar região",
+    "saved_regions": "Regiões guardadas"
   },
   "title": "IP Ban Manager",
   "regional_rules": {

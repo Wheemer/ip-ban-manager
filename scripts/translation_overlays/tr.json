@@ -163,7 +163,9 @@
       "hint": "Kapalıyken kurallar saklanır. İl eşiği ülke eşiğinden önceliklidir. Sıfır otomatik engellemeyi kapatır. Güncellemek için mevcut kodu ekleyin.",
       "warning": "Dikkat: liste dışındaki veya konumu bilinmeyen genel IP’ler engellenir. İzin verilen IP’ler, iç trafik ve geri çağrı koruması dikkate alınır.",
       "replace_country": "{country} zaten tüm bölgeleri kapsıyor. {region} ile değiştirilsin mi? Diğer listelenen bölgeler izinli kalır.",
-      "replace_provinces": "{country} için listelenen bölgeler tüm ülkeyle değiştirilsin mi?"
+      "replace_provinces": "{country} için listelenen bölgeler tüm ülkeyle değiştirilsin mi?",
+      "add_region": "Bölge ekle",
+      "saved_regions": "Kayıtlı bölgeler"
     },
     "regional_rules": {
       "title": "Bölgesel oturum açma eşikleri",
@@ -391,6 +393,11 @@
       },
       "failed_login_sources": {
         "name": "Başarısız giriş kaynakları"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Genel bölge kilidi"
       }
     }
   }

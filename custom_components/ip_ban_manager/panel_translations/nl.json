@@ -6,7 +6,9 @@
     "hint": "Regels blijven opgeslagen als dit uitstaat. Provinciedrempels gaan boven landdrempels. Nul schakelt automatische blokkering uit. Voeg een bestaande code toe om die bij te werken.",
     "warning": "Let op: openbare IP’s buiten de lijst of zonder bekende locatie worden geblokkeerd. Toegestane IP’s, intern verkeer en callbackbescherming blijven gerespecteerd.",
     "replace_country": "{country} staat alle provincies al toe. Vervangen door {region}? Andere vermelde provincies blijven toegestaan.",
-    "replace_provinces": "De vermelde provincies in {country} vervangen door het hele land?"
+    "replace_provinces": "De vermelde provincies in {country} vervangen door het hele land?",
+    "add_region": "Regio toevoegen",
+    "saved_regions": "Opgeslagen regio's"
   },
   "title": "IP Ban Manager",
   "regional_rules": {

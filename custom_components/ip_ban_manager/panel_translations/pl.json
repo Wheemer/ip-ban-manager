@@ -6,7 +6,9 @@
     "hint": "Reguły pozostają zapisane po wyłączeniu. Próg prowincji ma pierwszeństwo przed krajem. Zero wyłącza automatyczne blokady. Dodaj istniejący kod, aby go zmienić.",
     "warning": "Uwaga: publiczne IP spoza listy lub o nieznanej lokalizacji są blokowane. Dozwolone IP, ruch wewnętrzny i ochrona callbacków są respektowane.",
     "replace_country": "{country} zezwala już na wszystkie regiony. Zastąpić przez {region}? Pozostałe wymienione regiony pozostaną dozwolone.",
-    "replace_provinces": "Zastąpić wymienione regiony w {country} całym krajem?"
+    "replace_provinces": "Zastąpić wymienione regiony w {country} całym krajem?",
+    "add_region": "Dodaj region",
+    "saved_regions": "Zapisane regiony"
   },
   "title": "IP Ban Manager",
   "regional_rules": {
