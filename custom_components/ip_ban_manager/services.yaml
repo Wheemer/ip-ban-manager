@@ -99,15 +99,11 @@ set_public_region_lock:
       required: true
       selector:
         boolean:
-  response:
-    optional: true
 
 set_public_region_lock_regions:
   name: Set Public Region Lock regions
   description: Add, remove, or replace the saved regions without changing whether the lock is enabled. Existing retry thresholds are preserved; new entries
     use the global threshold. Invalid codes, overlapping country/subdivision rules, and an empty enabled lock are rejected.
-  response:
-    optional: true
   fields:
     regions:
       name: Regions
