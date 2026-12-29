@@ -163,7 +163,9 @@
       "hint": "Regler sparas när låset är av. Provinsgränser går före landsgränser. Noll stänger av automatiska blockeringar. Lägg till en befintlig kod för att uppdatera den.",
       "warning": "Varning: offentliga IP-adresser utanför listan eller med okänd plats blockeras. Tillåtna IP-adresser, intern trafik och callbackskydd respekteras.",
       "replace_country": "{country} tillåter redan alla regioner. Ersätt med {region}? Andra listade regioner förblir tillåtna.",
-      "replace_provinces": "Ersätt listade regioner i {country} med hela landet?"
+      "replace_provinces": "Ersätt listade regioner i {country} med hela landet?",
+      "add_region": "Lägg till region",
+      "saved_regions": "Sparade regioner"
     },
     "regional_rules": {
       "title": "Regionala inloggningströsklar",
@@ -391,6 +393,11 @@
       },
       "failed_login_sources": {
         "name": "Misslyckade inloggningskällor"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Offentligt regionslås"
       }
     }
   }

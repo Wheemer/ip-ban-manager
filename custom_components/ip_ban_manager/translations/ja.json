@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "ログイン失敗の発信元"
+      },
+      "public_region_lock_regions": {
+        "name": "公開地域ロックの地域"
+      },
+      "enrolled_certificate_devices": {
+        "name": "登録済み証明書デバイス"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "公開地域ロック"
       }
     }
   }

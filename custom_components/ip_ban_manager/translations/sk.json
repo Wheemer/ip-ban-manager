@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Zdroje neúspešného prihlásenia"
+      },
+      "public_region_lock_regions": {
+        "name": "Regióny verejného zámku regiónu"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Zapísané zariadenia s certifikátom"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Zámok verejnej oblasti"
       }
     }
   }

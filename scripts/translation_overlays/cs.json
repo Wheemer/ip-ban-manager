@@ -163,7 +163,9 @@
       "hint": "Pravidla zůstanou uložená i po vypnutí. Práh provincie má přednost před zemí. Nula vypne automatické blokování. Přidáním existujícího kódu jej aktualizujete.",
       "warning": "Pozor: veřejné IP mimo seznam nebo s neznámou polohou jsou blokovány. Povolené IP, interní provoz a ochrana callbacků jsou respektovány.",
       "replace_country": "{country} již povoluje všechny regiony. Nahradit regionem {region}? Ostatní uvedené regiony zůstanou povoleny.",
-      "replace_provinces": "Nahradit uvedené regiony v {country} celou zemí?"
+      "replace_provinces": "Nahradit uvedené regiony v {country} celou zemí?",
+      "add_region": "Přidat oblast",
+      "saved_regions": "Uložené oblasti"
     },
     "regional_rules": {
       "title": "Regionální prahy přihlášení",
@@ -391,6 +393,11 @@
       },
       "failed_login_sources": {
         "name": "Zdroje neúspěšného přihlášení"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Zámek veřejné oblasti"
       }
     }
   }

@@ -6,7 +6,9 @@
     "hint": "Regulile rămân salvate când este dezactivată. Pragul provinciei are prioritate față de țară. Zero dezactivează blocările automate. Adăugați un cod existent pentru actualizare.",
     "warning": "Atenție: IP-urile publice din afara listei sau cu locație necunoscută sunt blocate. IP-urile permise, traficul intern și protecția callbackurilor sunt respectate.",
     "replace_country": "{country} permite deja toate regiunile. Înlocuiți cu {region}? Celelalte regiuni listate rămân permise.",
-    "replace_provinces": "Înlocuiți regiunile listate din {country} cu întreaga țară?"
+    "replace_provinces": "Înlocuiți regiunile listate din {country} cu întreaga țară?",
+    "add_region": "Adaugă o regiune",
+    "saved_regions": "Regiuni salvate"
   },
   "title": "IP Ban Manager",
   "regional_rules": {

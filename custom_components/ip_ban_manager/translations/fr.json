@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Sources de connexion échouées"
+      },
+      "public_region_lock_regions": {
+        "name": "Régions du verrouillage régional public"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Appareils avec certificat inscrits"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Verrouillage régional public"
       }
     }
   }

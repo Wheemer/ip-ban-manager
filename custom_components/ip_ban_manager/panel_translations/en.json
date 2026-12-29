@@ -6,7 +6,9 @@
     "hint": "Saved rules remain when off. Province/state thresholds override country thresholds. Zero disables automatic login bans. Add an existing code to update it.",
     "warning": "High impact: when enabled, public IPs outside this list or with unknown locations are blocked. Allowed IPs, internal traffic, and the Protect integration callbacks option are respected.",
     "replace_country": "{country} already allows every province/state. Replace it with {region}? Other listed provinces/states remain allowed.",
-    "replace_provinces": "Replace the listed provinces/states in {country} with access from the whole country?"
+    "replace_provinces": "Replace the listed provinces/states in {country} with access from the whole country?",
+    "add_region": "Add a region",
+    "saved_regions": "Saved regions"
   },
   "title": "IP Ban Manager",
   "regional_rules": {

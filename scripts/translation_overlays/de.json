@@ -163,7 +163,9 @@
       "hint": "Regeln bleiben ausgeschaltet gespeichert. Provinzschwellen gehen vor Landesschwellen. Null deaktiviert automatische Sperren. Bestehenden Code zum Aktualisieren hinzufügen.",
       "warning": "Achtung: Öffentliche IPs außerhalb der Liste oder ohne Standort werden gesperrt. Erlaubte IPs, interner Verkehr und der Rückrufschutz bleiben berücksichtigt.",
       "replace_country": "{country} erlaubt bereits alle Regionen. Durch {region} ersetzen? Andere aufgeführte Regionen bleiben erlaubt.",
-      "replace_provinces": "Die aufgeführten Regionen in {country} durch das gesamte Land ersetzen?"
+      "replace_provinces": "Die aufgeführten Regionen in {country} durch das gesamte Land ersetzen?",
+      "add_region": "Region hinzufügen",
+      "saved_regions": "Gespeicherte Regionen"
     },
     "regional_rules": {
       "title": "Regionale Anmeldeschwellen",
@@ -391,6 +393,11 @@
       },
       "failed_login_sources": {
         "name": "Fehlgeschlagene Login-Quellen"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Öffentliche Regionssperre"
       }
     }
   }

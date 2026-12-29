@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Πηγές αποτυχημένης σύνδεσης"
+      },
+      "public_region_lock_regions": {
+        "name": "Περιοχές δημόσιου κλειδώματος περιοχής"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Καταχωρισμένες συσκευές πιστοποιητικού"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Κλείδωμα δημόσιας περιοχής"
       }
     }
   }

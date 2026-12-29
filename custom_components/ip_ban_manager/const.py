@@ -116,3 +116,6 @@ EVENT_IP_BANNED = f"{DOMAIN}_ip_banned"
 EVENT_IP_UNBANNED = f"{DOMAIN}_ip_unbanned"
 EVENT_LOGIN_FAILED = f"{DOMAIN}_login_failed"
 EVENT_LOGIN_THRESHOLD_REACHED = f"{DOMAIN}_login_threshold_reached"
+EVENT_PUBLIC_REGION_LOCK_REGIONS_UPDATED = (
+    f"{DOMAIN}_public_region_lock_regions_updated"
+)

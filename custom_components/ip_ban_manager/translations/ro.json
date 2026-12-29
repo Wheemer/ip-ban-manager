@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Surse de autentificare eșuate"
+      },
+      "public_region_lock_regions": {
+        "name": "Regiuni pentru blocarea regională publică"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Dispozitive cu certificat înscrise"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Blocare regiune publică"
       }
     }
   }

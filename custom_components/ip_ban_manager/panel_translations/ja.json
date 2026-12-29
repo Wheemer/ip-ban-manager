@@ -6,7 +6,9 @@
     "hint": "オフでもルールは保存されます。都道府県/州のしきい値が国より優先されます。ゼロは自動ブロックを無効にします。既存コードの追加で更新できます。",
     "warning": "注意：有効時、一覧外や所在地不明の公開 IP はブロックされます。許可済み IP、内部通信、コールバック保護設定は尊重されます。",
     "replace_country": "{country}はすべての地域を許可しています。{region}に置き換えますか？他の登録済み地域は引き続き許可されます。",
-    "replace_provinces": "{country}の登録済み地域を国全体の許可に置き換えますか？"
+    "replace_provinces": "{country}の登録済み地域を国全体の許可に置き換えますか？",
+    "add_region": "地域を追加",
+    "saved_regions": "保存済みの地域"
   },
   "title": "IP Ban Manager",
   "regional_rules": {
