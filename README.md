@@ -1,9 +1,6 @@
 <div align="center">
 
-<h1>
-  <img src="https://raw.githubusercontent.com/Wheemer/ip-ban-manager/main/custom_components/ip_ban_manager/icon.png" width="56" alt="IP Ban Manager icon" align="center">
-  IP Ban Manager
-</h1>
+<img src="brand/logo.png" alt="IP Ban Manager" width="420">
 
 ### Live IP ban and allowlist management for Home Assistant
 
