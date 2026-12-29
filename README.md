@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="brand/logo.png" alt="IP Ban Manager" width="420">
+<img src="brand/logo.png" alt="IP Ban Manager" width="640">
 
 ### Live IP ban and allowlist management for Home Assistant
 
