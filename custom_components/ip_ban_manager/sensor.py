@@ -136,7 +136,7 @@ async def _async_sensor_status(
     hass: HomeAssistant, entry: ConfigEntry
 ) -> dict[str, Any]:
     """Collect diagnostic counts plus the saved regions and enrolled phones."""
-    status = await async_diagnostic_counts(hass)
+    status: dict[str, Any] = dict(await async_diagnostic_counts(hass))
     status["public_region_lock_regions"] = public_region_lock_region_codes(hass, entry)
     status["enrolled_certificate_devices"] = await hass.async_add_executor_job(
         enrolled_certificate_device_names, hass, entry
