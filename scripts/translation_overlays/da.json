@@ -163,7 +163,9 @@
       "hint": "Regler bevares, når låsen er slået fra. Provinstærskler går foran landetærskler. Nul deaktiverer automatiske blokeringer. Tilføj en eksisterende kode for at opdatere den.",
       "warning": "Advarsel: offentlige IP-adresser uden for listen eller med ukendt placering blokeres. Tilladte IP-adresser, intern trafik og callbackbeskyttelse respekteres.",
       "replace_country": "{country} tillader allerede alle regioner. Erstat med {region}? Andre angivne regioner forbliver tilladt.",
-      "replace_provinces": "Erstat de angivne regioner i {country} med hele landet?"
+      "replace_provinces": "Erstat de angivne regioner i {country} med hele landet?",
+      "add_region": "Tilføj område",
+      "saved_regions": "Gemte områder"
     },
     "regional_rules": {
       "title": "Regionale login-grænser",
@@ -391,6 +393,11 @@
       },
       "failed_login_sources": {
         "name": "Mislykkede login-kilder"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Offentlig regionslås"
       }
     }
   }

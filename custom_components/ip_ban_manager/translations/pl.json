@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Nieudane źródła logowania"
+      },
+      "public_region_lock_regions": {
+        "name": "Regiony publicznej blokady regionu"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Zarejestrowane urządzenia z certyfikatem"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Blokada regionu publicznego"
       }
     }
   }

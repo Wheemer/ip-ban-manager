@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "로그인 실패 소스"
+      },
+      "public_region_lock_regions": {
+        "name": "공개 지역 잠금 지역"
+      },
+      "enrolled_certificate_devices": {
+        "name": "등록된 인증서 기기"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "공개 지역 잠금"
       }
     }
   }

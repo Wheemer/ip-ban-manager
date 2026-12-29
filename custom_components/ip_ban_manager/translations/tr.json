@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Başarısız giriş kaynakları"
+      },
+      "public_region_lock_regions": {
+        "name": "Genel bölge kilidi bölgeleri"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Kayıtlı sertifika cihazları"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Genel bölge kilidi"
       }
     }
   }

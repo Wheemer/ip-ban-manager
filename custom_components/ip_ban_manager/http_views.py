@@ -327,6 +327,7 @@ async def async_handle_npm_region_authorize_get(
         and not _is_allowed(client_ip, lookup.allowlist)
         and not _is_allowed(client_ip, lookup.blocked_networks)
         and not _is_allowed(client_ip, lookup.internal_bypass_networks)
+        and not npm_request_has_verified_client(request)
         and not await async_warm_geoip_for_ip(hass, client_ip)
     ):
         metric_increment(hass, "npm_region_auth_throttled")

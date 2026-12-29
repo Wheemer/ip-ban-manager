@@ -150,8 +150,10 @@ class NetworkAwareBanLookup(dict[IPAddress, IpBan]):
         if _is_allowed(remote_addr, self.allowlist):
             return False
 
-        if self.geoip_access_allowed is not None and not self.geoip_access_allowed(
-            remote_addr
+        if (
+            self.geoip_access_allowed is not None
+            and not self.geoip_access_allowed(remote_addr)
+            and not npm_request_has_verified_client(current_request.get())
         ):
             return self._blocked(remote_addr, BLOCK_REASON_REGION)
 

@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Failed login sources"
+      },
+      "public_region_lock_regions": {
+        "name": "Public Region Lock regions"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Enrolled certificate devices"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Public Region Lock"
       }
     }
   }

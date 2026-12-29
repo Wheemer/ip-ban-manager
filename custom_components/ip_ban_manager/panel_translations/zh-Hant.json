@@ -6,7 +6,9 @@
     "hint": "關閉時保留規則。省/州門檻優先於國家。零停用自動登入封鎖。新增現有代碼可更新規則。",
     "warning": "高風險：啟用後，清單外或位置未知的公開 IP 將被封鎖。允許的 IP、內部流量及整合回呼保護選項仍受尊重。",
     "replace_country": "{country}已允許所有省份。替換為{region}？其他列出的省份仍獲允許。",
-    "replace_provinces": "將{country}列出的省份替換為允許整個國家？"
+    "replace_provinces": "將{country}列出的省份替換為允許整個國家？",
+    "add_region": "新增地區",
+    "saved_regions": "已儲存的地區"
   },
   "title": "IP Ban Manager",
   "regional_rules": {

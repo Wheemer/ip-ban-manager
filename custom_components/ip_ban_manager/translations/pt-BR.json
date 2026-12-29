@@ -186,6 +186,17 @@
       },
       "failed_login_sources": {
         "name": "Origens de login com falha"
+      },
+      "public_region_lock_regions": {
+        "name": "Regiões do bloqueio regional público"
+      },
+      "enrolled_certificate_devices": {
+        "name": "Dispositivos com certificado inscritos"
+      }
+    },
+    "switch": {
+      "public_region_lock": {
+        "name": "Bloqueio de região pública"
       }
     }
   }

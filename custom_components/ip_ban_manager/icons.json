@@ -24,6 +24,27 @@
     },
     "remove_ip_ban": {
       "service": "mdi:shield-off-outline"
+    },
+    "set_public_region_lock": {
+      "service": "mdi:earth-lock"
+    },
+    "set_public_region_lock_regions": {
+      "service": "mdi:map-marker-radius"
+    }
+  },
+  "entity": {
+    "switch": {
+      "public_region_lock": {
+        "default": "mdi:earth-lock"
+      }
+    },
+    "sensor": {
+      "public_region_lock_regions": {
+        "default": "mdi:earth"
+      },
+      "enrolled_certificate_devices": {
+        "default": "mdi:cellphone-key"
+      }
     }
   }
 }
