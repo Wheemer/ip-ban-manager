@@ -8,7 +8,7 @@ repos:
     - --safe
     exclude: ^custom_components/ip_ban_manager/vendor/
 - repo: https://github.com/pycqa/flake8
-  rev: 7.3.0
+  rev: 7.5.0
   hooks:
   - id: flake8
     exclude: ^custom_components/ip_ban_manager/vendor/
