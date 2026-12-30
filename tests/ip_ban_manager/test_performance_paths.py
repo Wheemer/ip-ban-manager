@@ -9,6 +9,7 @@ import pytest
 
 from custom_components.ip_ban_manager import nginx_proxy_manager as npm
 from custom_components.ip_ban_manager import panel, status
+from custom_components.ip_ban_manager.activity import KEY_ACTIVITY_NPM_CACHE
 from custom_components.ip_ban_manager.const import DOMAIN
 
 from .test_setup import setup_ip_ban_manager
@@ -34,6 +35,16 @@ async def test_helper_reload_cycles_and_setup_timing(hass):
     assert key not in hass.data
     assert "ip_ban_manager_npm_activity_task" not in hass.data
     print(json.dumps({"setup_ms": round(setup_ms, 2), "reload_ms": durations}))
+
+
+@pytest.mark.asyncio
+async def test_npm_activity_handles_cleared_cache_marker(hass, monkeypatch):
+    """Clearing activity history must not break the next panel request."""
+    await setup_ip_ban_manager(hass)
+    entry = hass.config_entries.async_entries(DOMAIN)[0]
+    hass.data[KEY_ACTIVITY_NPM_CACHE] = None
+    monkeypatch.setattr(npm, "_async_collect_npm_activity", AsyncMock(return_value=[]))
+    assert await npm.async_npm_activity(hass, entry) == []
 
 
 @pytest.mark.asyncio
