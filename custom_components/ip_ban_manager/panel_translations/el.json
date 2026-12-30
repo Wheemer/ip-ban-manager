@@ -211,13 +211,11 @@
     "title": "Εισερχόμενη δραστηριότητα",
     "hint": "Μία σύνοψη ανά IP προέλευσης. Συνδυάζονται τα αιτήματα Home Assistant και Nginx Proxy Manager.",
     "npm_error": "Η δραστηριότητα Nginx Proxy Manager δεν είναι διαθέσιμη: {error}",
-    "none": "Δεν υπάρχει πρόσφατη δραστηριότητα.",
+    "none": "Δεν υπάρχει εισερχόμενη δραστηριότητα.",
     "request_count": "Αιτήματα: {count}",
-    "recent": "Πρόσφατα",
-    "history": "Ιστορικό",
     "retention": "Το ιστορικό διατηρείται για {hours} ώρες.",
     "clear": "Εκκαθάριση ιστορικού",
-    "clear_confirm": "Να διαγραφεί το αποθηκευμένο ιστορικό; Η πρόσφατη δραστηριότητα θα παραμείνει ορατή.",
+    "clear_confirm": "Να διαγραφεί το αποθηκευμένο ιστορικό δραστηριότητας;",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

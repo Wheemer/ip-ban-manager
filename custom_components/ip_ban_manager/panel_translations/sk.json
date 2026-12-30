@@ -211,13 +211,11 @@
     "title": "Prichádzajúca aktivita",
     "hint": "Jeden súhrn pre každú zdrojovú IP. Požiadavky Home Assistant a Nginx Proxy Manager sa spájajú.",
     "npm_error": "Aktivita Nginx Proxy Manager nie je dostupná: {error}",
-    "none": "Žiadna nedávna aktivita.",
+    "none": "Žiadna prichádzajúca aktivita.",
     "request_count": "Požiadavky: {count}",
-    "recent": "Nedávne",
-    "history": "História",
     "retention": "História sa uchováva {hours} hodín.",
     "clear": "Vymazať históriu",
-    "clear_confirm": "Vymazať uloženú históriu? Nedávna aktivita zostane viditeľná.",
+    "clear_confirm": "Vymazať uloženú históriu aktivity?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

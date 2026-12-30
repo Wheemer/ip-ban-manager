@@ -211,13 +211,11 @@
     "title": "受信アクティビティ",
     "hint": "送信元 IP ごとにまとめて表示します。Home Assistant と Nginx Proxy Manager のリクエストを統合します。",
     "npm_error": "Nginx Proxy Manager のアクティビティを取得できません: {error}",
-    "none": "最近のアクティビティはありません。",
+    "none": "受信アクティビティはありません。",
     "request_count": "リクエスト数: {count}",
-    "recent": "最近",
-    "history": "履歴",
     "retention": "履歴は {hours} 時間保存されます。",
     "clear": "履歴を消去",
-    "clear_confirm": "保存した履歴を消去しますか？最近のアクティビティは引き続き表示されます。",
+    "clear_confirm": "保存されたアクティビティ履歴を消去しますか？",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

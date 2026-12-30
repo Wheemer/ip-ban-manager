@@ -211,13 +211,11 @@
     "title": "Attività in ingresso",
     "hint": "Un riepilogo per IP di origine. Le richieste di Home Assistant e Nginx Proxy Manager vengono unite.",
     "npm_error": "Attività di Nginx Proxy Manager non disponibile: {error}",
-    "none": "Nessuna attività recente.",
+    "none": "Nessuna attività in ingresso.",
     "request_count": "Richieste: {count}",
-    "recent": "Recente",
-    "history": "Cronologia",
     "retention": "La cronologia viene conservata per {hours} ore.",
     "clear": "Cancella cronologia",
-    "clear_confirm": "Cancellare la cronologia salvata? L’attività recente resterà visibile.",
+    "clear_confirm": "Cancellare la cronologia attività salvata?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

@@ -9,13 +9,13 @@ from pathlib import Path
 
 
 def _density_fields(page):
-    """Measure the text, retry, and activity-tab controls without editing them."""
+    """Measure the text, retry, and activity controls without editing them."""
     result = []
     for tab, selector in [
         ("allowed", 'form[data-action="add_allowlist"] input'),
         ("blocking", ".region-entry input, #regional-threshold-form input"),
         ("settings", "#threshold, #history-hours"),
-        ("activity", ".activity-tabs button"),
+        ("activity", ".activity-actions button"),
     ]:
         page.locator(f'[data-panel-tab="{tab}"]').click()
         for control in page.locator(selector).all():

@@ -211,13 +211,11 @@
     "title": "Atividade recebida",
     "hint": "Um resumo por IP de origem. Os pedidos do Home Assistant e do Nginx Proxy Manager são combinados.",
     "npm_error": "A atividade do Nginx Proxy Manager não está disponível: {error}",
-    "none": "Sem atividade recente.",
+    "none": "Sem atividade de entrada.",
     "request_count": "Pedidos: {count}",
-    "recent": "Recente",
-    "history": "Histórico",
     "retention": "O histórico é guardado durante {hours} horas.",
     "clear": "Limpar histórico",
-    "clear_confirm": "Limpar o histórico guardado? A atividade recente continuará visível.",
+    "clear_confirm": "Limpar o histórico de atividade guardado?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

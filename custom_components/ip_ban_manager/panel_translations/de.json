@@ -211,13 +211,11 @@
     "title": "Eingehende Aktivität",
     "hint": "Eine Zusammenfassung pro Quell-IP. Anfragen von Home Assistant und Nginx Proxy Manager werden zusammengeführt.",
     "npm_error": "Nginx-Proxy-Manager-Aktivität nicht verfügbar: {error}",
-    "none": "Keine kürzliche Aktivität.",
+    "none": "Keine eingehende Aktivität.",
     "request_count": "Anfragen: {count}",
-    "recent": "Zuletzt",
-    "history": "Verlauf",
     "retention": "Der Verlauf wird {hours} Stunden gespeichert.",
     "clear": "Verlauf löschen",
-    "clear_confirm": "Gespeicherten Verlauf löschen? Kürzliche Aktivität bleibt sichtbar.",
+    "clear_confirm": "Gespeicherten Aktivitätsverlauf löschen?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

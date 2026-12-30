@@ -211,13 +211,11 @@
     "title": "Вхідна активність",
     "hint": "Один підсумок для кожної IP-адреси джерела. Запити Home Assistant і Nginx Proxy Manager об’єднуються.",
     "npm_error": "Активність Nginx Proxy Manager недоступна: {error}",
-    "none": "Немає нещодавньої активності.",
+    "none": "Немає вхідної активності.",
     "request_count": "Запити: {count}",
-    "recent": "Останні",
-    "history": "Історія",
     "retention": "Історія зберігається {hours} годин.",
     "clear": "Очистити історію",
-    "clear_confirm": "Очистити збережену історію? Нещодавня активність залишиться видимою.",
+    "clear_confirm": "Очистити збережену історію активності?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

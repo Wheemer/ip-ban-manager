@@ -4,6 +4,7 @@ This page is the quick release map. Click any version for the full notes in [CHA
 
 | Release | Highlights |
 | --- | --- |
+| [v1.13.0](CHANGELOG.md#v1130) | Incoming Activity is one retained list, without the Recent and History tabs. |
 | [v1.12.4](CHANGELOG.md#v1124) | Region-list automation, certificate travel, a Public Region Lock switch, and sensors for saved countries and enrolled phones. |
 | [v1.12.3](CHANGELOG.md#v1123) | Lighter panel refreshes and diagnostic sensors, non-blocking NPM activity collection, and cached Companion device lookups. |
 | [v1.12.2](CHANGELOG.md#v1122) | Count-only diagnostic sensors and a fresh-setup fallback for invalid legacy allowlists. |

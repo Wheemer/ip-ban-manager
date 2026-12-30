@@ -65,7 +65,7 @@ that entry or its files.
 
 | Tab | Controls |
 | --- | --- |
-| Activity | Incoming activity, Recent requests, and local History. |
+| Activity | Incoming activity and local history. |
 | Allowed IPs | Trusted addresses, networks, DNS hostnames, and silenced-login addresses. |
 | Blocking | Exact IP bans, blocked networks, and Public Region Lock. |
 | Notifications | Ban alerts, allowlisted-login alerts, and optional blocked-request logging. |

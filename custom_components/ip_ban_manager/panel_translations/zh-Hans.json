@@ -211,13 +211,11 @@
     "title": "传入活动",
     "hint": "每个来源 IP 显示一份摘要，合并 Home Assistant 和 Nginx Proxy Manager 的请求。",
     "npm_error": "无法获取 Nginx Proxy Manager 活动：{error}",
-    "none": "没有最近的活动。",
+    "none": "没有传入活动。",
     "request_count": "请求数：{count}",
-    "recent": "最近",
-    "history": "历史",
     "retention": "历史记录保留 {hours} 小时。",
     "clear": "清除历史",
-    "clear_confirm": "清除已保存的活动历史？最近的活动仍会显示。",
+    "clear_confirm": "清除已保存的活动历史记录？",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

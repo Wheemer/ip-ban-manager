@@ -1119,9 +1119,6 @@ class IPBanManagerPanel extends HTMLElement {
         .activity-row-actions { display: grid; justify-items: end; gap: 8px; flex: 0 0 auto; }
         .activity-location { margin-top: 2px; }
         .activity-detail { margin-top: 4px; color: var(--secondary-text-color); font-size: 13px; overflow-wrap: anywhere; }
-        .activity-tabs { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--divider-color); }
-        .activity-tabs button { min-height: 44px; padding: 10px 16px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; color: var(--secondary-text-color); cursor: pointer; }
-        .activity-tabs button.active { border-bottom-color: var(--primary-color); color: var(--primary-color); }
         .activity-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
         .activity-retention { margin: 12px 0 0; color: var(--secondary-text-color); font-size: 13px; }
         .empty { color: var(--secondary-text-color); }
@@ -1604,9 +1601,6 @@ class IPBanManagerPanel extends HTMLElement {
         .activity-location { display: flex; align-items: center; gap: 4px; margin-top: 7px; }
         .activity-location ha-icon { --mdc-icon-size: 15px; }
         .activity-detail { margin-top: 7px; font-family: var(--ha-font-family-code, monospace); font-size: 12px; line-height: 1.6; }
-        .activity-tabs { display: inline-flex; width: auto; padding: 3px; gap: 3px; border: 1px solid var(--divider-color); border-radius: 7px; background: var(--secondary-background-color); }
-        .activity-tabs button { border: 0; border-radius: 4px; min-height: 44px; padding: 6px 16px; transition: background-color 140ms ease, color 140ms ease; }
-        .activity-tabs button.active { color: var(--primary-color); background: var(--card-background-color); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
         .row { padding: 6px 10px; background: color-mix(in srgb, var(--primary-text-color) 3%, var(--card-background-color)); border-color: color-mix(in srgb, var(--divider-color) 75%, transparent); }
         .row code { font-size: 13px; line-height: 1.6; }
         .row .meta { margin-top: 5px; font-size: 12px; line-height: 1.5; }
@@ -1641,11 +1635,11 @@ class IPBanManagerPanel extends HTMLElement {
         button.secondary:not(:disabled), ha-button.secondary:not([disabled])::part(base) { background: color-mix(in srgb, var(--primary-color) 5%, var(--card-background-color)); }
         button.blocking:not(:disabled), ha-button.blocking:not([disabled])::part(base) { background: color-mix(in srgb, var(--warning-color, #f9a825) 7%, var(--card-background-color)); border-color: color-mix(in srgb, var(--warning-color, #f9a825) 60%, var(--divider-color)); }
         .command-icon { --mdc-icon-size: 18px; margin-inline-end: 6px; vertical-align: middle; flex: 0 0 18px; }
-        a[href], .activity-tabs button.active { color: var(--ipbm-action-ink); }
+        a[href] { color: var(--ipbm-action-ink); }
         button.danger:not([role="tab"]):not([data-toast-close]), ha-button.danger::part(base) { color: var(--ipbm-danger-ink); }
         button.secondary:not([role="tab"]):not([data-toast-close]), ha-button.secondary::part(base) { color: var(--ipbm-action-ink); }
         ha-switch { flex: 0 0 auto; --switch-unchecked-track-color: var(--secondary-text-color); --switch-unchecked-button-color: var(--card-background-color); }
-        .panel-tabs button, .activity-tabs button { scroll-margin: 8px; }
+        .panel-tabs button { scroll-margin: 8px; }
         .tab-page input, .tab-page select, .tab-page ha-switch, .tab-page button, .tab-page ha-button, .tab-page a { scroll-margin-block: 88px 24px; }
         @media (hover: hover) { button.danger:not([role="tab"]):not([data-toast-close]):not(:disabled):hover, ha-button.danger:not([disabled]):hover::part(base) { background: var(--ipbm-danger-fill); border-color: var(--ipbm-danger-fill); color: #fff; } button[role="tab"]:not(:disabled):hover, a[href]:hover { color: var(--ipbm-action-ink); } }
         @container (min-width: 1040px) { #page-settings { columns: 2; column-gap: 12px; } #page-settings > section { break-inside: avoid; } #page-settings .npm-configured-layout { grid-template-columns: 1fr; } }
@@ -1659,7 +1653,6 @@ class IPBanManagerPanel extends HTMLElement {
           ha-button::part(base) { min-height: 32px; }
           .row { min-height: 44px; }
           input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]), select { min-height: 32px; height: 32px; padding-block: 3px; }
-          .activity-tabs button { min-height: 32px; height: 32px; padding-block: 4px; }
           .icon-command .command-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
           button.icon-command:not([role="tab"]), ha-button.icon-command::part(base) { width: 32px; min-width: 32px; padding-inline: 0; }
           ha-button.icon-command { width: 32px; }
@@ -1871,8 +1864,7 @@ class IPBanManagerPanel extends HTMLElement {
   }
 
   _activitySection(recentEvents, historyEvents, npm) {
-    const history = this._activityView === "history";
-    const events = history ? historyEvents : recentEvents;
+    const events = historyEvents || [];
     const rows = (events || []).map((event) => {
       const request = [event.method, event.path].filter(Boolean).join(" ");
       const requestCount = Number(event.request_count) || 1;
@@ -1901,38 +1893,17 @@ class IPBanManagerPanel extends HTMLElement {
         <div class="body">
           <p class="hint">${this._t("activity.hint")}</p>
           ${npm.activity_error ? `<div class="health warn" role="alert">${this._escape(this._t("activity.npm_error", { error: npm.activity_error }))}</div>` : ""}
-          ${history && this._data?.activity_history_error ? `<div class="health warn" role="alert">${this._escape(this._t("request_failed"))} ${this._escape(this._data.activity_history_error)}</div>` : ""}
-          <div class="activity-tabs" role="tablist" aria-label="${this._escape(this._t("activity.title"))}">
-            <button type="button" id="activity-tab-recent" class="${history ? "" : "active"}" data-activity-view="recent" role="tab" aria-controls="activity-results" aria-selected="${!history}" tabindex="${history ? -1 : 0}">${this._t("activity.recent")}</button>
-            <button type="button" id="activity-tab-history" class="${history ? "active" : ""}" data-activity-view="history" role="tab" aria-controls="activity-results" aria-selected="${history}" tabindex="${history ? 0 : -1}">${this._t("activity.history")}</button>
+          ${this._data?.activity_history_error ? `<div class="health warn" role="alert">${this._escape(this._t("request_failed"))} ${this._escape(this._data.activity_history_error)}</div>` : ""}
+          <div id="activity-results">${rows || `<div class="empty"><ha-icon icon="mdi:shield-check-outline" aria-hidden="true"></ha-icon><span>${this._t("activity.none")}</span></div>`}</div>
+          <div class="activity-actions">
+            <p class="activity-retention">${this._t("activity.retention", { hours: this._data?.settings?.activity_history_hours ?? 24 })}</p>
+            <button type="button" class="danger" data-action="clear_activity_history" data-confirm="${this._escape(this._t("activity.clear_confirm"))}">${this._t("activity.clear")}</button>
           </div>
-          <div id="activity-results" role="tabpanel" aria-labelledby="activity-tab-${history ? "history" : "recent"}">${rows || `<div class="empty"><ha-icon icon="mdi:shield-check-outline" aria-hidden="true"></ha-icon><span>${this._t("activity.none")}</span></div>`}</div>
-          ${history ? `
-            <div class="activity-actions">
-              <p class="activity-retention">${this._t("activity.retention", { hours: this._data?.settings?.activity_history_hours ?? 24 })}</p>
-              <button type="button" class="danger" data-action="clear_activity_history" data-confirm="${this._escape(this._t("activity.clear_confirm"))}">${this._t("activity.clear")}</button>
-            </div>
-          ` : ""}
         </div>
       </section>
     `;
   }
 
-  _showActivityView(view, focus = false) {
-    if (this._activityView === view) return;
-    this._activityView = view;
-    const previous = this.shadowRoot.querySelector(".activity-section");
-    if (!previous) return;
-    const html = this._activitySection(this._data.activity || [], this._data.activity_history || [], this._data.nginx_proxy_manager || {});
-    const template = document.createElement("template");
-    template.innerHTML = html;
-    const next = template.content.firstElementChild;
-    previous.replaceWith(next);
-    this._sectionMarkup?.set("activity-section", html);
-    this._enhanceCommands(next);
-    this._wireEvents({ getElementById: id => next.querySelector(`#${id}`), querySelectorAll: selector => next.querySelectorAll(selector) });
-    if (focus) next.querySelector(`[data-activity-view="${view}"]`).focus({ preventScroll: true });
-  }
 
   _sectionHasDraft(section) {
     return [...section.querySelectorAll("input, select, ha-switch")].some(input => this._controlChanged(input));
@@ -2559,18 +2530,6 @@ class IPBanManagerPanel extends HTMLElement {
         event.preventDefault();
         this._selectPanelTab(tabs[next].dataset.panelTab, true);
         tabs[next].focus();
-      });
-    });
-    root.querySelectorAll("button[data-activity-view]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const view = button.dataset.activityView === "history" ? "history" : "recent";
-        this._showActivityView(view, true);
-      });
-      button.addEventListener("keydown", event => {
-        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-        event.preventDefault();
-        const view = event.key === "Home" ? "recent" : event.key === "End" ? "history" : button.dataset.activityView === "history" ? "recent" : "history";
-        this._showActivityView(view, true);
       });
     });
     const npmConnect = root.getElementById("npm-connect-form");

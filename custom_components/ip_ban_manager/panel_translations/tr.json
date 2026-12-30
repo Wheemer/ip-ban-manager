@@ -211,13 +211,11 @@
     "title": "Gelen etkinlik",
     "hint": "Her kaynak IP için bir özet gösterilir. Home Assistant ve Nginx Proxy Manager istekleri birleştirilir.",
     "npm_error": "Nginx Proxy Manager etkinliği kullanılamıyor: {error}",
-    "none": "Son etkinlik yok.",
+    "none": "Gelen etkinlik yok.",
     "request_count": "İstekler: {count}",
-    "recent": "Son",
-    "history": "Geçmiş",
     "retention": "Geçmiş {hours} saat saklanır.",
     "clear": "Geçmişi temizle",
-    "clear_confirm": "Kayıtlı geçmiş temizlensin mi? Son etkinlik görünür kalacaktır.",
+    "clear_confirm": "Kayıtlı etkinlik geçmişi silinsin mi?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
