@@ -211,13 +211,11 @@
     "title": "Příchozí aktivita",
     "hint": "Jeden souhrn pro každou zdrojovou IP. Požadavky Home Assistant a Nginx Proxy Manager se slučují.",
     "npm_error": "Aktivita Nginx Proxy Manager není dostupná: {error}",
-    "none": "Žádná nedávná aktivita.",
+    "none": "Žádná příchozí aktivita.",
     "request_count": "Požadavky: {count}",
-    "recent": "Nedávné",
-    "history": "Historie",
     "retention": "Historie se uchovává {hours} hodin.",
     "clear": "Vymazat historii",
-    "clear_confirm": "Vymazat uloženou historii? Nedávná aktivita zůstane viditelná.",
+    "clear_confirm": "Vymazat uloženou historii aktivity?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

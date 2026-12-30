@@ -211,13 +211,11 @@
     "title": "Bejövő aktivitás",
     "hint": "Forrás-IP-nként egy összesítés. A Home Assistant és az Nginx Proxy Manager kérései összevonva jelennek meg.",
     "npm_error": "Az Nginx Proxy Manager aktivitása nem érhető el: {error}",
-    "none": "Nincs friss aktivitás.",
+    "none": "Nincs bejövő tevékenység.",
     "request_count": "Kérések: {count}",
-    "recent": "Legutóbbi",
-    "history": "Előzmények",
     "retention": "Az előzmények {hours} órán át maradnak meg.",
     "clear": "Előzmények törlése",
-    "clear_confirm": "Törli a mentett előzményeket? A legutóbbi aktivitás látható marad.",
+    "clear_confirm": "Törli a mentett tevékenységi előzményeket?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

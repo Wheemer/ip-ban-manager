@@ -157,7 +157,6 @@ def test_supported_panel_locales_preserve_placeholders_and_translate_prose() -> 
             for path, value in locale.items()
             if value == english[path]
             and path not in ALLOWED_ENGLISH_PANEL_PATHS
-            and not (language in {"nl", "ca"} and path == "activity.recent")
         }
         assert not untranslated, (
             f"panel/{language}.json contains unexpected English values: "

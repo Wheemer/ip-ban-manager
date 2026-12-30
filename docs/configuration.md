@@ -52,7 +52,7 @@ remove access through **Configure**.
 
 The panel has five tabs:
 
-- **Activity:** incoming traffic, with Recent and History views.
+- **Activity:** incoming traffic and retained history.
 - **Allowed IPs:** trusted addresses and silenced-login notifications.
 - **Blocking:** Blocked IPs, Blocked Networks, and Public Region Lock.
 - **Notifications:** ban alerts, allowlisted-login alerts, and activity logging.
@@ -82,9 +82,9 @@ still require their own allowed entries.
 
 ### Incoming activity
 
-**Incoming Activity** groups requests by source IP and updates automatically. **Recent**
-covers the last 15 minutes; **History** retains up to 1,000 sanitized events for 24 hours by default,
-with up to 200 grouped rows displayed. Allowed IPs are excluded from both views.
+**Incoming Activity** groups requests by source IP and updates automatically. It
+shows the retained history: up to 1,000 sanitized events for 24 hours by default,
+with up to 200 grouped rows displayed. Allowed IPs are excluded.
 
 Set **History retention (hours)** under **Settings** to choose 1-168 hours.
 The 1,000-event limit still applies. Shortening retention deletes older history;
@@ -96,7 +96,7 @@ requests. It is not a complete access log or a list of logged-in sessions. Conne
 NGINX Proxy Manager adds access-log entries from the managed proxy hosts.
 
 By default, requests rejected by the current IP Ban Manager policy are hidden. Turn on
-**Show blocked requests** to include them in both tabs and log HA-side denials. This
+**Show blocked requests** to include them in Incoming Activity and log HA-side denials. This
 records the effective client IP, reason, method, and path. Repeated HA log messages for
 the same IP and reason are rate-limited. Requests rejected before the integration's
 HTTP hook cannot be recorded by that hook.

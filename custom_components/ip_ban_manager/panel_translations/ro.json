@@ -211,13 +211,11 @@
     "title": "Activitate de intrare",
     "hint": "Un rezumat pentru fiecare IP sursă. Cererile Home Assistant și Nginx Proxy Manager sunt combinate.",
     "npm_error": "Activitatea Nginx Proxy Manager nu este disponibilă: {error}",
-    "none": "Nicio activitate recentă.",
+    "none": "Nicio activitate de intrare.",
     "request_count": "Cereri: {count}",
-    "recent": "Recentă",
-    "history": "Istoric",
     "retention": "Istoricul este păstrat {hours} ore.",
     "clear": "Șterge istoricul",
-    "clear_confirm": "Ștergeți istoricul salvat? Activitatea recentă va rămâne vizibilă.",
+    "clear_confirm": "Ștergeți istoricul de activitate salvat?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

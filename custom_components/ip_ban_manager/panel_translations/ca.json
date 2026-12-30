@@ -211,13 +211,11 @@
     "title": "Activitat entrant",
     "hint": "Un resum per IP d’origen. Es combinen les peticions de Home Assistant i Nginx Proxy Manager.",
     "npm_error": "L’activitat de Nginx Proxy Manager no està disponible: {error}",
-    "none": "No hi ha activitat recent.",
+    "none": "Cap activitat d'entrada.",
     "request_count": "Peticions: {count}",
-    "recent": "Recent",
-    "history": "Historial",
     "retention": "L’historial es conserva durant {hours} hores.",
     "clear": "Esborra l’historial",
-    "clear_confirm": "Voleu esborrar l’historial desat? L’activitat recent continuarà visible.",
+    "clear_confirm": "Voleu esborrar l'historial d'activitat desat?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

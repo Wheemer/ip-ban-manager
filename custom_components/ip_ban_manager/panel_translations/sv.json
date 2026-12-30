@@ -211,13 +211,11 @@
     "title": "Inkommande aktivitet",
     "hint": "En sammanfattning per käll-IP. Förfrågningar från Home Assistant och Nginx Proxy Manager slås samman.",
     "npm_error": "Aktivitet från Nginx Proxy Manager är inte tillgänglig: {error}",
-    "none": "Ingen nylig aktivitet.",
+    "none": "Ingen inkommande aktivitet.",
     "request_count": "Förfrågningar: {count}",
-    "recent": "Senaste",
-    "history": "Historik",
     "retention": "Historiken sparas i {hours} timmar.",
     "clear": "Rensa historik",
-    "clear_confirm": "Rensa sparad historik? Den senaste aktiviteten förblir synlig.",
+    "clear_confirm": "Rensa den sparade aktivitetshistoriken?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

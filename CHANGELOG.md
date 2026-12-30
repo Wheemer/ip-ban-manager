@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.13.0
+
+### Incoming Activity
+
+- Show Incoming Activity as one retained list. The Recent and History tabs are gone.
+- Keep events for the configured history retention, 24 hours by default, so a login attempt from earlier in that window stays on the Activity page.
+
 ## v1.12.4
 
 ### Public Region Lock

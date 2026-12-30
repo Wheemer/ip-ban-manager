@@ -211,13 +211,11 @@
     "title": "Inkomende activiteit",
     "hint": "Eén overzicht per bron-IP. Verzoeken van Home Assistant en Nginx Proxy Manager worden samengevoegd.",
     "npm_error": "Activiteit van Nginx Proxy Manager is niet beschikbaar: {error}",
-    "none": "Geen recente activiteit.",
+    "none": "Geen inkomende activiteit.",
     "request_count": "Verzoeken: {count}",
-    "recent": "Recent",
-    "history": "Geschiedenis",
     "retention": "De geschiedenis wordt {hours} uur bewaard.",
     "clear": "Geschiedenis wissen",
-    "clear_confirm": "Opgeslagen geschiedenis wissen? Recente activiteit blijft zichtbaar.",
+    "clear_confirm": "Opgeslagen activiteitsgeschiedenis wissen?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

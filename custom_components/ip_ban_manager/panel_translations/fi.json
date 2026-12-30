@@ -211,13 +211,11 @@
     "title": "Saapuva liikenne",
     "hint": "Yksi yhteenveto kutakin lähde-IP:tä kohden. Home Assistantin ja Nginx Proxy Managerin pyynnöt yhdistetään.",
     "npm_error": "Nginx Proxy Managerin toiminta ei ole saatavilla: {error}",
-    "none": "Ei viimeaikaista toimintaa.",
+    "none": "Ei saapuvaa toimintaa.",
     "request_count": "Pyynnöt: {count}",
-    "recent": "Viimeisimmät",
-    "history": "Historia",
     "retention": "Historia säilytetään {hours} tuntia.",
     "clear": "Tyhjennä historia",
-    "clear_confirm": "Tyhjennetäänkö tallennettu historia? Viimeaikainen toiminta jää näkyviin.",
+    "clear_confirm": "Tyhjennetäänkö tallennettu toimintohistoria?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"

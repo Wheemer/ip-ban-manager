@@ -211,13 +211,11 @@
     "title": "Ruch przychodzący",
     "hint": "Jedno podsumowanie na źródłowy adres IP. Żądania Home Assistant i Nginx Proxy Manager są łączone.",
     "npm_error": "Aktywność Nginx Proxy Manager jest niedostępna: {error}",
-    "none": "Brak ostatniej aktywności.",
+    "none": "Brak aktywności przychodzącej.",
     "request_count": "Żądania: {count}",
-    "recent": "Ostatnie",
-    "history": "Historia",
     "retention": "Historia jest przechowywana przez {hours} godzin.",
     "clear": "Wyczyść historię",
-    "clear_confirm": "Wyczyścić zapisaną historię? Ostatnia aktywność pozostanie widoczna.",
+    "clear_confirm": "Wyczyścić zapisaną historię aktywności?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
