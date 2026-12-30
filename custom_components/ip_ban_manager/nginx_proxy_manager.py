@@ -884,7 +884,9 @@ async def async_npm_activity(
         hass.data[key] = hass.async_create_task(
             collect(), "IP Ban Manager NPM activity"
         )
-    previous = hass.data.get(KEY_ACTIVITY_NPM_CACHE, {})
+    previous = hass.data.get(KEY_ACTIVITY_NPM_CACHE)
+    if not isinstance(previous, Mapping):
+        return []
     return [dict(row) for row in previous.get("events", []) if isinstance(row, dict)]
 
 

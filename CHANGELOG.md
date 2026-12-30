@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.13.1
+
+### Panel
+
+- Fix a panel load failure when NGINX Proxy Manager activity cache is unset, including after clearing Incoming Activity history.
+
+
 ## v1.13.0
 
 ### Incoming Activity
