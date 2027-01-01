@@ -10,7 +10,7 @@
       },
       "user": {
         "title": "Set up IP Ban Manager",
-        "description": "Choose safe starting defaults. After setup, use the IP Ban Manager panel for day-to-day work. Integration Configure keeps the same safety and behavior options reachable even if the panel does not load.",
+        "description": "Choose safe starting defaults. After setup, use the IP Ban Manager panel or Configure screen to manage live bans, blocked networks, default-deny mode, and notification behavior.",
         "data": {
           "login_attempts_threshold": "Login attempts threshold",
           "auto_ban_enabled": "Automatic bans",
@@ -41,7 +41,7 @@
     "step": {
       "init": {
         "title": "Manage IP Ban Manager",
-        "description": "Manage allowlists, blocking, and safety options here if the panel is unavailable. Submit applies changes immediately; no Home Assistant restart is needed.",
+        "description": "Manage the live allowlist and ban list. Submit applies changes immediately; no Home Assistant restart is needed.",
         "sections": {
           "allowed_ips": {
             "name": "Allowed IPs",
@@ -60,21 +60,11 @@
               "advanced_ban_options": "Advanced",
               "login_attempts_threshold": "Login attempts threshold",
               "banned_ips": "Blocked entries",
-              "blocked_networks": "Blocked networks",
-              "activity_history_hours": "Activity history retention (hours)",
-              "blocked_request_logging_enabled": "Log blocked HTTP requests",
-              "geoip_auto_update": "Keep GeoIP database up to date automatically",
-              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
-              "public_region_enabled": "Public Region Lock enabled"
+              "blocked_networks": "Blocked networks"
             },
             "data_description": {
               "banned_ips": "Currently blocked exact IPv4/IPv6 addresses. Existing rows show the block time for review; new rows can be just an IP. Leave this empty to clear all blocked IPs.",
-              "blocked_networks": "IPv4/IPv6 CIDR networks or IPv4/IPv6 wildcard networks to block without writing them to Home Assistant's ip_bans.yaml. Allowed entries still win.",
-              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
-              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
-              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
-              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
-              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
+              "blocked_networks": "IPv4/IPv6 CIDR networks or IPv4/IPv6 wildcard networks to block without writing them to Home Assistant's ip_bans.yaml. Allowed entries still win."
             }
           }
         }
@@ -96,10 +86,7 @@
       "unsafe_allowlist_network": "That allowlist entry would trust every IP address and effectively disable IP banning.",
       "banned_ip_allowlisted": "An IP cannot be both allowed and banned. Remove it from one list and try again.",
       "confirmation_required": "Check the confirmation box before clearing every blocked IP.",
-      "geoip_required": "Turn off regional rules before disabling GeoIP.",
-      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
-      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
-      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
+      "geoip_required": "Turn off regional rules before disabling GeoIP."
     }
   },
   "exceptions": {
@@ -108,9 +95,6 @@
     },
     "invalid_network": {
       "message": "{network} is not a valid IP address, CIDR network, or wildcard network."
-    },
-    "invalid_asn": {
-      "message": "{asn} is not a valid autonomous system number."
     },
     "ip_address_allowlisted": {
       "message": "{ip_address} is allowlisted, so it was not banned."
@@ -199,9 +183,6 @@
       },
       "blocked_networks": {
         "name": "Blocked networks"
-      },
-      "blocked_asns": {
-        "name": "Blocked ASNs"
       },
       "failed_login_sources": {
         "name": "Failed login sources"
