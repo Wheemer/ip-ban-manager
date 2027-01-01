@@ -64,7 +64,16 @@ vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname, '../cust
   assert.match(panel._loadingMarkup(), /aria-hidden="true"/);
   assert.equal(panel._handleInitialAction(), false);
   assert.equal(panel._panelTab, 'blocking');
+  browser.location = new URL('https://ha.example/ip_ban_manager?config_entry=abc123');
+  panel._lastPanelSearch = '';
+  assert.equal(panel._handleInitialAction(), false);
+  assert.equal(panel._panelTab, 'settings');
+  browser.location = new URL('https://ha.example/ip_ban_manager?config_entry=abc123&tab=activity');
+  panel._lastPanelSearch = '';
+  assert.equal(panel._handleInitialAction(), false);
+  assert.equal(panel._panelTab, 'activity');
   browser.location = new URL('https://ha.example/ip_ban_manager?action=silence_allowlisted_login&ip_address=192.168.1.1');
+  panel._lastPanelSearch = '';
   let posts = 0;
   panel._post = async (action, payload) => {
     posts++;
