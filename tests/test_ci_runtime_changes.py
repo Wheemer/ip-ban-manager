@@ -5,7 +5,12 @@ import subprocess
 from unittest import TestCase
 from unittest.mock import patch
 
-from scripts.ci_runtime_changes import documentation_only, runtime_required
+from scripts.ci_runtime_changes import (
+    change_profile,
+    documentation_only,
+    locale_only,
+    runtime_required,
+)
 
 
 class TestRuntimeScope(TestCase):
@@ -16,6 +21,34 @@ class TestRuntimeScope(TestCase):
         self.assertTrue(
             documentation_only(
                 ["README.md", "docs/configuration.md", "docs/images/setup-flow.png"]
+            )
+        )
+
+    def test_locale_only_translation_changes(self):
+        """Narrow pytest when only shipped locale files change."""
+        paths = [
+            "custom_components/ip_ban_manager/panel_translations/ca.json",
+            "scripts/translation_overlays/fr.json",
+            "tests/ip_ban_manager/test_locale_parity.py",
+        ]
+        self.assertTrue(locale_only(paths))
+        result = subprocess.CompletedProcess(
+            [], 0, os.fsencode("\0".join(paths) + "\0")
+        )
+        with patch("scripts.ci_runtime_changes.subprocess.run", return_value=result):
+            self.assertEqual(
+                change_profile("pull_request", "a" * 40, "b" * 40), "locale"
+            )
+            self.assertTrue(runtime_required("pull_request", "a" * 40, "b" * 40))
+
+    def test_locale_only_does_not_include_runtime_code(self):
+        """Panel logic changes still require the full unit suite."""
+        self.assertFalse(
+            locale_only(
+                [
+                    "custom_components/ip_ban_manager/panel_translations/en.json",
+                    "custom_components/ip_ban_manager/panel.js",
+                ]
             )
         )
 
