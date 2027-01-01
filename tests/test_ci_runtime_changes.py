@@ -6,10 +6,10 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from scripts.ci_runtime_changes import (
+    change_profile,
     documentation_only,
     locale_only,
     runtime_required,
-    change_profile,
 )
 
 
