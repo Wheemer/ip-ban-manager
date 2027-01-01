@@ -2888,10 +2888,36 @@ class IPBanManagerPanel extends HTMLElement {
     this._npmCertificatePane = null;
   }
 
+  _linkKeyProfileIds() {
+    return ["rsa_2048", "rsa_3072", "rsa_4096", "ec_p384", "ec_p256"];
+  }
+
+  _linkKeyProfileMarkup(state, fieldId = "link-key-profile") {
+    const authority = state || { key_profile: "rsa_2048", key_profile_selectable: true };
+    const profile = authority.key_profile || "rsa_2048";
+    const profiles = this._linkKeyProfileIds();
+    if (!authority.key_profile_selectable) {
+      const label = this._t(`link_certificate.profiles.${profile}`, profile);
+      return `<p class="hint">${this._t("link_certificate.ca_locked", { profile: label })}</p>`;
+    }
+    const options = profiles.map((id) => {
+      const label = this._t(`link_certificate.profiles.${id}`, id);
+      return `<option value="${id}"${id === profile ? " selected" : ""}>${this._escape(label)}</option>`;
+    }).join("");
+    return `
+      <label for="${fieldId}">${this._t("link_certificate.key_profile_label")}</label>
+      <select id="${fieldId}">${options}</select>
+      <p class="hint">${this._t("link_certificate.key_profile_hint")}</p>`;
+  }
+
   _mountNpmCertificateSetup(mount) {
     const saved = this._data?.nginx_proxy_manager?.client_certificates || {};
     let probePath = saved.listener_probe ? `/_ipbm_npm_tls_${saved.listener_probe}` : "";
     let enabled = saved.exception_enabled === true;
+    const npmKeyState = {
+      key_profile: saved.key_profile || "ec_p384",
+      key_profile_selectable: !probePath && !saved.wizard_peer_ca && !saved.key_profile,
+    };
     const enrollmentKey = "ip_ban_manager.npm_enrollment";
     let enrollmentId = this._npmEnrollmentId;
     try {
@@ -2902,6 +2928,7 @@ class IPBanManagerPanel extends HTMLElement {
     const pane = document.createElement("div");
     pane.innerHTML = `
       <p role="status">${enabled ? "Checking this device..." : ""}</p>
+      <div id="npm-key-profile-block" ${probePath ? "hidden" : ""}>${this._linkKeyProfileMarkup(npmKeyState, "npm-key-profile")}</div>
       <button type="button" id="npm-issue-device" ${enabled || enrollmentId ? "hidden" : ""}>${enabled ? "Set up this device" : "Generate device certificate"}</button>
       <div id="npm-device-download" hidden>
         <button type="button" id="npm-download-certificate">
@@ -3010,8 +3037,14 @@ class IPBanManagerPanel extends HTMLElement {
       })();
       this._npmEnrollmentId = enrollmentId;
       try { localStorage.setItem(enrollmentKey, enrollmentId); } catch {}
-      const result = await action(downloadAction(), { enrollment_id: enrollmentId });
+      const request = { enrollment_id: enrollmentId };
+      const profileSelect = pane.querySelector("#npm-key-profile");
+      if (profileSelect && downloadAction() === "npm_prepare_certificate") {
+        request.key_profile = profileSelect.value;
+      }
+      const result = await action(downloadAction(), request);
       renderCredential(result);
+      pane.querySelector("#npm-key-profile-block")?.setAttribute("hidden", "");
       this._scheduleLoad();
     }));
     enable.addEventListener("click", () => busy(enable, async () => {
@@ -3058,11 +3091,18 @@ class IPBanManagerPanel extends HTMLElement {
   }
 
   _openLinkCertificateSetup() {
+    const rawAuthority = this._data?.settings?.link_certificate || {};
+    const authority = {
+      ...rawAuthority,
+      key_profile: rawAuthority.key_profile || "ec_p384",
+      key_profile_selectable: rawAuthority.key_profile_selectable !== false && !rawAuthority.present,
+    };
     const dialog = document.createElement("dialog");
     dialog.innerHTML = `
-      <h3>Home Assistant Link client certificate</h3>
-      <p>Create and import a certificate on each device before enabling the requirement.</p>
-      <button type="button" id="issue-link-certificate">Generate device certificate</button>
+      <h3>${this._t("link_certificate.title")}</h3>
+      <p>${this._t("link_certificate.intro")}</p>
+      <div id="link-key-profile-block">${this._linkKeyProfileMarkup(authority)}</div>
+      <button type="button" id="issue-link-certificate">${this._t("link_certificate.generate")}</button>
       <p role="status"></p>
       <div hidden id="link-certificate-result">
         <p><a download="ip-ban-manager-link-device.p12">Download device certificate</a></p>
@@ -3084,9 +3124,14 @@ class IPBanManagerPanel extends HTMLElement {
     const status = dialog.querySelector('[role="status"]');
     issue.addEventListener("click", async () => {
       issue.disabled = true;
-      status.textContent = "Generating certificate...";
+      status.textContent = this._t("link_certificate.generating");
       try {
-        const result = await this._api("POST", "ip_ban_manager/manage", { action: "issue_link_certificate" });
+        const payload = { action: "issue_link_certificate" };
+        const profileSelect = dialog.querySelector("#link-key-profile");
+        if (profileSelect && !profileSelect.disabled) {
+          payload.key_profile = profileSelect.value;
+        }
+        const result = await this._api("POST", "ip_ban_manager/manage", payload);
         if (!dialog.open) return;
         const bytes = Uint8Array.from(atob(result.bundle), character => character.charCodeAt(0));
         url = URL.createObjectURL(new Blob([bytes], { type: "application/x-pkcs12" }));
@@ -3094,7 +3139,7 @@ class IPBanManagerPanel extends HTMLElement {
         dialog.querySelector("#link-import-password").textContent = result.password;
         dialog.querySelector("#link-trust-path").textContent = result.trust_path;
         dialog.querySelector("#link-certificate-result").hidden = false;
-        status.textContent = "Device certificate ready.";
+        status.textContent = this._t("link_certificate.ready");
       } catch (error) {
         status.textContent = error.message || this._requestFailedMessage();
         issue.disabled = false;

@@ -557,8 +557,11 @@ async def async_handle_manage_post(
                         )
                     if action == "npm_prepare_certificate":
                         async with configuration_transaction(hass):
+                            wizard_options = {
+                                "key_profile": data.get("key_profile"),
+                            }
                             credential = await async_set_npm_mtls(
-                                hass, None, prepare_wizard=True
+                                hass, wizard_options, prepare_wizard=True
                             )
                     elif settings.get("host_id") == host_id and (
                         settings.get("wizard_peer_ca") or settings.get("listener_probe")
@@ -604,9 +607,15 @@ async def async_handle_manage_post(
                 )
             try:
                 credential = await hass.async_add_executor_job(
-                    issue_link_certificate, hass.config.config_dir
+                    issue_link_certificate,
+                    hass.config.config_dir,
+                    "link",
+                    "Home Assistant Link",
+                    data.get("key_profile"),
                 )
             except (OSError, ValueError) as err:
+                if isinstance(err, ValueError):
+                    raise HomeAssistantError(str(err)) from err
                 raise HomeAssistantError(
                     "Could not prepare Link certificates. Check the existing certificate files."
                 ) from err
