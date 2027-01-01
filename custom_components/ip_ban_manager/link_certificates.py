@@ -8,11 +8,29 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from cryptography import x509
-from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import ec, rsa
 from cryptography.hazmat.primitives.serialization import pkcs12
 from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 from homeassistant.core import HomeAssistant, callback
+
+from .link_key_profiles import (
+    DEFAULT_LINK_KEY_PROFILE,
+    LinkPrivateKey,
+    generate_link_private_key,
+    link_certificate_authority_state,
+    link_key_profile_for_private_key,
+    parse_link_key_profile,
+    read_issuer_key_profile,
+    signature_hash_for_private_key,
+    write_issuer_key_profile,
+)
+
+__all__ = [
+    "issue_link_certificate",
+    "link_certificate_authority_state",
+    "link_certificate_setup_available",
+]
 
 
 @callback
@@ -44,25 +62,45 @@ def _publish_once(path: Path, contents: bytes) -> None:
             except FileExistsError:
                 pass
         finally:
-            temporary.unlink()
+            temporary.unlink(missing_ok=True)
+
+
+def _certificate_directory(config_dir: str, namespace: str) -> Path:
+    directory = (
+        Path(config_dir) / ".storage" / f"ip_ban_manager_{namespace}_certificates"
+    )
+    directory.parent.mkdir(mode=0o700, exist_ok=True)
+    directory.mkdir(mode=0o700, exist_ok=True)
+    return directory
+
+
+def _load_ca_material(identity: Path) -> tuple[x509.Certificate, LinkPrivateKey, str]:
+    raw = identity.read_bytes()
+    ca = x509.load_pem_x509_certificate(raw)
+    loaded_key = serialization.load_pem_private_key(raw, password=None)
+    if not isinstance(loaded_key, (rsa.RSAPrivateKey, ec.EllipticCurvePrivateKey)):
+        raise ValueError("Unsupported private key type for Link certificates.")
+    profile = read_issuer_key_profile(identity.parent)
+    if profile is None:
+        profile = link_key_profile_for_private_key(loaded_key)
+    return ca, loaded_key, profile
 
 
 def issue_link_certificate(
     config_dir: str,
     namespace: str = "link",
     label: str = "Home Assistant Link",
+    key_profile: str | None = None,
 ) -> dict[str, str]:
     """Create a dedicated CA once and issue a unique device key on demand."""
-    directory = (
-        Path(config_dir) / ".storage" / f"ip_ban_manager_{namespace}_certificates"
-    )
-    directory.parent.mkdir(mode=0o700, exist_ok=True)
-    directory.mkdir(mode=0o700, exist_ok=True)
+    directory = _certificate_directory(config_dir, namespace)
     identity = directory / "issuer.pem"
     trust = directory / "client-ca.pem"
     now = datetime.now(UTC)
     if not identity.exists():
-        key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        profile = parse_link_key_profile(key_profile)
+        key = generate_link_private_key(profile)
+        sign_hash = signature_hash_for_private_key(key)
         name = x509.Name(
             [
                 x509.NameAttribute(
@@ -75,7 +113,7 @@ def issue_link_certificate(
                 )
             ]
         )
-        ca = (
+        ca_cert = (
             x509.CertificateBuilder()
             .subject_name(name)
             .issuer_name(name)
@@ -84,23 +122,30 @@ def issue_link_certificate(
             .not_valid_before(now - timedelta(minutes=5))
             .not_valid_after(now + timedelta(days=3650))
             .add_extension(x509.BasicConstraints(ca=True, path_length=0), critical=True)
-            .sign(key, hashes.SHA256())
+            .sign(key, sign_hash)
         )
         _publish_once(
             identity,
-            ca.public_bytes(serialization.Encoding.PEM)
+            ca_cert.public_bytes(serialization.Encoding.PEM)
             + key.private_bytes(
                 serialization.Encoding.PEM,
                 serialization.PrivateFormat.PKCS8,
                 serialization.NoEncryption(),
             ),
         )
-    raw = identity.read_bytes()
-    ca = x509.load_pem_x509_certificate(raw)
-    loaded_key = serialization.load_pem_private_key(raw, password=None)
-    if not isinstance(loaded_key, rsa.RSAPrivateKey):
-        raise ValueError("The existing certificate authority must use an RSA key.")
-    key = loaded_key
+        identity.chmod(0o600)
+        write_issuer_key_profile(directory, profile)
+    else:
+        ca, key, ca_profile = _load_ca_material(identity)
+        if key_profile not in (None, ""):
+            requested = parse_link_key_profile(key_profile)
+            if requested != ca_profile:
+                raise ValueError(
+                    "The certificate authority already exists with a different key "
+                    f"profile ({ca_profile}). Remove the existing CA files before "
+                    "choosing a new key type."
+                )
+    ca, key, ca_profile = _load_ca_material(identity)
     trust_pem = ca.public_bytes(serialization.Encoding.PEM)
     _publish_once(trust, trust_pem)
     if trust.read_bytes() != trust_pem or key.public_key() != ca.public_key():
@@ -108,7 +153,8 @@ def issue_link_certificate(
     expires = min(now + timedelta(days=365), ca.not_valid_after_utc)
     if expires <= now:
         raise ValueError("The Link certificate authority has expired.")
-    device_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    device_key = generate_link_private_key(ca_profile)
+    sign_hash = signature_hash_for_private_key(key)
     device = (
         x509.CertificateBuilder()
         .subject_name(
@@ -123,7 +169,7 @@ def issue_link_certificate(
         .add_extension(
             x509.ExtendedKeyUsage([ExtendedKeyUsageOID.CLIENT_AUTH]), critical=False
         )
-        .sign(key, hashes.SHA256())
+        .sign(key, sign_hash)
     )
     password = secrets.token_urlsafe(18)
     bundle = pkcs12.serialize_key_and_certificates(
@@ -137,4 +183,6 @@ def issue_link_certificate(
         "trust_path": str(trust),
         "password": password,
         "bundle": base64.b64encode(bundle).decode("ascii"),
+        "key_profile": ca_profile,
+        "default_key_profile": DEFAULT_LINK_KEY_PROFILE,
     }
