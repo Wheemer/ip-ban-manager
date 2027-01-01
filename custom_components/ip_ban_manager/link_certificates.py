@@ -9,13 +9,14 @@ from tempfile import NamedTemporaryFile
 
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric.types import PrivateKeyTypes
+from cryptography.hazmat.primitives.asymmetric import ec, rsa
 from cryptography.hazmat.primitives.serialization import pkcs12
 from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 from homeassistant.core import HomeAssistant, callback
 
 from .link_key_profiles import (
     DEFAULT_LINK_KEY_PROFILE,
+    LinkPrivateKey,
     generate_link_private_key,
     link_certificate_authority_state,
     link_key_profile_for_private_key,
@@ -73,10 +74,12 @@ def _certificate_directory(config_dir: str, namespace: str) -> Path:
     return directory
 
 
-def _load_ca_material(identity: Path) -> tuple[x509.Certificate, PrivateKeyTypes, str]:
+def _load_ca_material(identity: Path) -> tuple[x509.Certificate, LinkPrivateKey, str]:
     raw = identity.read_bytes()
     ca = x509.load_pem_x509_certificate(raw)
     loaded_key = serialization.load_pem_private_key(raw, password=None)
+    if not isinstance(loaded_key, (rsa.RSAPrivateKey, ec.EllipticCurvePrivateKey)):
+        raise ValueError("Unsupported private key type for Link certificates.")
     profile = read_issuer_key_profile(identity.parent)
     if profile is None:
         profile = link_key_profile_for_private_key(loaded_key)

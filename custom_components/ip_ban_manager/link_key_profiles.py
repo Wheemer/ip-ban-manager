@@ -8,7 +8,9 @@ from typing import Any
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec, rsa
-from cryptography.hazmat.primitives.asymmetric.types import PrivateKeyTypes
+
+LinkPrivateKey = rsa.RSAPrivateKey | ec.EllipticCurvePrivateKey
+LinkSignHash = hashes.SHA256 | hashes.SHA384
 
 DEFAULT_LINK_KEY_PROFILE = "rsa_2048"
 LINK_KEY_PROFILES: frozenset[str] = frozenset(
@@ -31,7 +33,7 @@ def parse_link_key_profile(value: object | None) -> str:
     return profile
 
 
-def generate_link_private_key(profile: str) -> PrivateKeyTypes:
+def generate_link_private_key(profile: str) -> LinkPrivateKey:
     """Generate a private key for the given profile id."""
     profile = parse_link_key_profile(profile)
     if profile == "rsa_2048":
@@ -45,7 +47,7 @@ def generate_link_private_key(profile: str) -> PrivateKeyTypes:
     return ec.generate_private_key(ec.SECP384R1())
 
 
-def link_key_profile_for_private_key(key: PrivateKeyTypes) -> str:
+def link_key_profile_for_private_key(key: LinkPrivateKey) -> str:
     """Infer the closest profile id from an existing private key."""
     if isinstance(key, rsa.RSAPrivateKey):
         size = key.key_size
@@ -61,7 +63,7 @@ def link_key_profile_for_private_key(key: PrivateKeyTypes) -> str:
     raise ValueError("Unsupported private key type for Link certificates.")
 
 
-def signature_hash_for_private_key(key: PrivateKeyTypes) -> hashes.HashAlgorithm:
+def signature_hash_for_private_key(key: LinkPrivateKey) -> LinkSignHash:
     """Pick a signature hash appropriate for the signing key."""
     if isinstance(key, ec.EllipticCurvePrivateKey):
         if key.curve.name == "secp384r1":
@@ -115,7 +117,10 @@ def link_certificate_authority_state(
     from cryptography.hazmat.primitives import serialization
 
     raw = identity.read_bytes()
-    key = serialization.load_pem_private_key(raw, password=None)
+    loaded = serialization.load_pem_private_key(raw, password=None)
+    if not isinstance(loaded, (rsa.RSAPrivateKey, ec.EllipticCurvePrivateKey)):
+        raise ValueError("Unsupported private key type for Link certificates.")
+    key = loaded
     profile = read_issuer_key_profile(directory) or link_key_profile_for_private_key(
         key
     )

@@ -41,10 +41,8 @@ from .live_settings import async_require_saved_settings
 from .metrics import metric_increment
 from .network_policy import (
     async_add_allowlist_network,
-    async_add_blocked_asn,
     async_add_blocked_network,
     async_remove_allowlist_network,
-    async_remove_blocked_asn,
     async_remove_blocked_network,
 )
 from .nginx_proxy_manager import (
@@ -637,10 +635,6 @@ async def async_handle_manage_post(
             await async_add_blocked_network(hass, value, SOURCE_PANEL)
         elif action == "remove_blocked_network":
             await async_remove_blocked_network(hass, value, SOURCE_PANEL)
-        elif action == "add_blocked_asn":
-            await async_add_blocked_asn(hass, value, SOURCE_PANEL)
-        elif action == "remove_blocked_asn":
-            await async_remove_blocked_asn(hass, value, SOURCE_PANEL)
         elif action == "set_options":
             await async_panel_set_options(
                 hass,
