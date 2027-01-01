@@ -908,7 +908,10 @@ class IPBanManagerPanel extends HTMLElement {
 
     const params = new URLSearchParams(search);
     const action = params.get("action");
-    const tab = action === "silence_allowlisted_login" ? "allowed" : params.get("tab");
+    let tab = action === "silence_allowlisted_login" ? "allowed" : params.get("tab");
+    if (!tab && params.get("config_entry")) {
+      tab = "settings";
+    }
     if (tab) {
       this._selectPanelTab(tab);
     }
