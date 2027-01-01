@@ -144,8 +144,8 @@
     "download": "Stiahnuť",
     "downloading": "Sťahuje sa databáza GeoIP...",
     "update": "Aktualizovať",
-    "update_available": "Dostupná aktualizácia",
-    "auto_update": "Automaticky aktualizovať databázu GeoIP",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
     "auto_update_hint": "Po prvom stiahnutí inštalujte nové vydania DB-IP City a ASN na pozadí."
   },
   "regional_thresholds": {
@@ -226,9 +226,7 @@
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    },
-    "recent": "Nedávne",
-    "history": "História"
+    }
   },
   "tabs": {
     "activity": "Aktivita",

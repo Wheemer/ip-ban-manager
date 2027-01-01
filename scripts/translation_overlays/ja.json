@@ -374,8 +374,6 @@
       "npm_error": "Nginx Proxy Manager のアクティビティを取得できません: {error}",
       "none": "最近のアクティビティはありません。",
       "request_count": "リクエスト数: {count}",
-      "recent": "最近",
-      "history": "履歴",
       "clear": "履歴を消去",
       "clear_confirm": "保存した履歴を消去しますか？最近のアクティビティは引き続き表示されます。"
     },

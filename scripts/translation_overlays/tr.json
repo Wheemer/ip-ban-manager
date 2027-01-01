@@ -374,8 +374,6 @@
       "npm_error": "Nginx Proxy Manager etkinliği kullanılamıyor: {error}",
       "none": "Son etkinlik yok.",
       "request_count": "İstekler: {count}",
-      "recent": "Son",
-      "history": "Geçmiş",
       "clear": "Geçmişi temizle",
       "clear_confirm": "Kayıtlı geçmiş temizlensin mi? Son etkinlik görünür kalacaktır."
     },

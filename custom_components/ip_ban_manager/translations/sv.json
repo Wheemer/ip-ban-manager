@@ -60,21 +60,11 @@
               "advanced_ban_options": "Avancerat",
               "login_attempts_threshold": "Tröskelvärde för inloggningsförsök",
               "banned_ips": "Blockerade poster",
-              "blocked_networks": "Blockerade nätverk",
-              "activity_history_hours": "Activity history retention (hours)",
-              "blocked_request_logging_enabled": "Log blocked HTTP requests",
-              "geoip_auto_update": "Keep GeoIP database up to date automatically",
-              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
-              "public_region_enabled": "Public Region Lock enabled"
+              "blocked_networks": "Blockerade nätverk"
             },
             "data_description": {
               "banned_ips": "För närvarande blockerade exakta IPv4-/IPv6-adresser. Befintliga rader visar spärrtid för granskning; nya rader kan vara bara en IP. Lämna tomt för att rensa alla blockerade IP.",
-              "blocked_networks": "IPv4-/IPv6-CIDR-nätverk eller jokernätverk som blockeras utan att skrivas till Home Assistants ip_bans.yaml. Tillåtna poster vinner fortfarande.",
-              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
-              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
-              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
-              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
-              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
+              "blocked_networks": "IPv4-/IPv6-CIDR-nätverk eller jokernätverk som blockeras utan att skrivas till Home Assistants ip_bans.yaml. Tillåtna poster vinner fortfarande."
             }
           }
         }
@@ -96,10 +86,7 @@
       "unsafe_allowlist_network": "Det allowlist-värdet skulle lita på varje IP-adress och i praktiken inaktivera IP-spärrar.",
       "banned_ip_allowlisted": "En IP kan inte vara både tillåten och spärrad. Ta bort den från en lista och försök igen.",
       "confirmation_required": "Markera bekräftelserutan innan du rensar alla blockerade IP.",
-      "geoip_required": "Stäng av regionala regler innan du inaktiverar GeoIP.",
-      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
-      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
-      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
+      "geoip_required": "Stäng av regionala regler innan du inaktiverar GeoIP."
     }
   },
   "exceptions": {

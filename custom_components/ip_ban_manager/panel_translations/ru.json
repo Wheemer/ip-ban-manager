@@ -144,8 +144,8 @@
     "download": "Скачать",
     "downloading": "Загрузка базы данных GeoIP...",
     "update": "Обновить",
-    "update_available": "Доступно обновление",
-    "auto_update": "Автоматически обновлять базу данных GeoIP",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
     "auto_update_hint": "Устанавливайте новые выпуски DB-IP City и ASN в фоне после первой загрузки."
   },
   "regional_thresholds": {
@@ -226,9 +226,7 @@
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    },
-    "recent": "Недавние",
-    "history": "История"
+    }
   },
   "tabs": {
     "activity": "Активность",

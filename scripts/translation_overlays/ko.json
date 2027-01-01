@@ -374,8 +374,6 @@
       "npm_error": "Nginx Proxy Manager 활동을 사용할 수 없습니다: {error}",
       "none": "최근 활동이 없습니다.",
       "request_count": "요청: {count}",
-      "recent": "최근",
-      "history": "기록",
       "clear": "기록 지우기",
       "clear_confirm": "저장된 기록을 지울까요? 최근 활동은 계속 표시됩니다."
     },

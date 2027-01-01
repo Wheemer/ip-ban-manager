@@ -60,21 +60,11 @@
               "advanced_ban_options": "Gelişmiş",
               "login_attempts_threshold": "Giriş denemesi eşiği",
               "banned_ips": "Engellenen girişler",
-              "blocked_networks": "Engellenen ağlar",
-              "activity_history_hours": "Activity history retention (hours)",
-              "blocked_request_logging_enabled": "Log blocked HTTP requests",
-              "geoip_auto_update": "Keep GeoIP database up to date automatically",
-              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
-              "public_region_enabled": "Public Region Lock enabled"
+              "blocked_networks": "Engellenen ağlar"
             },
             "data_description": {
               "banned_ips": "Şu anda engellenen tam IPv4/IPv6 adresleri. Mevcut satırlar inceleme için engel zamanını gösterir; yeni satırlar yalnızca bir IP olabilir. Tüm engellenen IP'leri temizlemek için boş bırakın.",
-              "blocked_networks": "Home Assistant ip_bans.yaml dosyasına yazmadan engellenecek IPv4/IPv6 CIDR ağları veya joker ağlar. İzin verilen girişler yine önceliklidir.",
-              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
-              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
-              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
-              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
-              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
+              "blocked_networks": "Home Assistant ip_bans.yaml dosyasına yazmadan engellenecek IPv4/IPv6 CIDR ağları veya joker ağlar. İzin verilen girişler yine önceliklidir."
             }
           }
         }
@@ -96,10 +86,7 @@
       "unsafe_allowlist_network": "Bu allowlist girişi her IP adresine güvenirdi ve IP yasaklarını fiilen devre dışı bırakırdı.",
       "banned_ip_allowlisted": "Bir IP hem izin verilen hem yasaklı olamaz. Bir listeden kaldırın ve tekrar deneyin.",
       "confirmation_required": "Tüm engellenen IP'leri temizlemeden önce onay kutusunu işaretleyin.",
-      "geoip_required": "GeoIP özelliğini kapatmadan önce bölgesel kuralları kapatın.",
-      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
-      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
-      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
+      "geoip_required": "GeoIP özelliğini kapatmadan önce bölgesel kuralları kapatın."
     }
   },
   "exceptions": {

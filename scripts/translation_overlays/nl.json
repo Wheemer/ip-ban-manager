@@ -374,8 +374,6 @@
       "npm_error": "Activiteit van Nginx Proxy Manager is niet beschikbaar: {error}",
       "none": "Geen recente activiteit.",
       "request_count": "Verzoeken: {count}",
-      "recent": "Recent",
-      "history": "Geschiedenis",
       "clear": "Geschiedenis wissen",
       "clear_confirm": "Opgeslagen geschiedenis wissen? Recente activiteit blijft zichtbaar."
     },

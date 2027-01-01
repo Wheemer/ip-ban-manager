@@ -144,8 +144,8 @@
     "download": "ダウンロード",
     "downloading": "GeoIP データベースをダウンロードしています...",
     "update": "更新",
-    "update_available": "更新があります",
-    "auto_update": "GeoIP データベースを自動更新",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
     "auto_update_hint": "初回ダウンロード後に DB-IP City と ASN の新版をバックグラウンドでインストールします。"
   },
   "regional_thresholds": {
@@ -226,9 +226,7 @@
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    },
-    "recent": "最近",
-    "history": "履歴"
+    }
   },
   "tabs": {
     "activity": "アクティビティ",

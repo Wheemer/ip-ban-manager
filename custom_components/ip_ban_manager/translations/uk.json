@@ -60,21 +60,11 @@
               "advanced_ban_options": "Додатково",
               "login_attempts_threshold": "Поріг спроб входу",
               "banned_ips": "Заблоковані записи",
-              "blocked_networks": "Заблоковані мережі",
-              "activity_history_hours": "Activity history retention (hours)",
-              "blocked_request_logging_enabled": "Log blocked HTTP requests",
-              "geoip_auto_update": "Keep GeoIP database up to date automatically",
-              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
-              "public_region_enabled": "Public Region Lock enabled"
+              "blocked_networks": "Заблоковані мережі"
             },
             "data_description": {
               "banned_ips": "Поточні заблоковані точні IPv4/IPv6 адреси. Наявні рядки показують час блокування для перевірки; нові рядки можуть містити лише IP. Залиште порожнім, щоб очистити всі заблоковані IP.",
-              "blocked_networks": "IPv4/IPv6 CIDR-мережі або шаблонні мережі для блокування без запису в ip_bans.yaml Home Assistant. Дозволені записи все одно мають пріоритет.",
-              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
-              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
-              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
-              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
-              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
+              "blocked_networks": "IPv4/IPv6 CIDR-мережі або шаблонні мережі для блокування без запису в ip_bans.yaml Home Assistant. Дозволені записи все одно мають пріоритет."
             }
           }
         }
@@ -96,10 +86,7 @@
       "unsafe_allowlist_network": "Цей запис allowlist довіряв би кожній IP-адресі та фактично вимкнув би IP-блокування.",
       "banned_ip_allowlisted": "IP не може бути одночасно дозволеним і заблокованим. Видаліть його з одного списку та спробуйте знову.",
       "confirmation_required": "Поставте прапорець підтвердження перед очищенням усіх заблокованих IP.",
-      "geoip_required": "Вимкніть регіональні правила перед вимкненням GeoIP.",
-      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
-      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
-      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
+      "geoip_required": "Вимкніть регіональні правила перед вимкненням GeoIP."
     }
   },
   "exceptions": {

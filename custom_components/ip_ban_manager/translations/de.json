@@ -60,21 +60,11 @@
               "advanced_ban_options": "Erweitert",
               "login_attempts_threshold": "Schwellwert für Login-Versuche",
               "banned_ips": "Blockierte Einträge",
-              "blocked_networks": "Blockierte Netzwerke",
-              "activity_history_hours": "Activity history retention (hours)",
-              "blocked_request_logging_enabled": "Log blocked HTTP requests",
-              "geoip_auto_update": "Keep GeoIP database up to date automatically",
-              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
-              "public_region_enabled": "Public Region Lock enabled"
+              "blocked_networks": "Blockierte Netzwerke"
             },
             "data_description": {
               "banned_ips": "Derzeit blockierte exakte IPv4-/IPv6-Adressen. Bestehende Zeilen zeigen die Sperrzeit zur Prüfung; neue Zeilen können nur eine IP sein. Leer lassen, um alle blockierten IPs zu löschen.",
-              "blocked_networks": "IPv4-/IPv6-CIDR-Netzwerke oder Platzhalternetzwerke, die ohne Eintrag in Home Assistants ip_bans.yaml blockiert werden. Erlaubte Einträge haben weiterhin Vorrang.",
-              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
-              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
-              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
-              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
-              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
+              "blocked_networks": "IPv4-/IPv6-CIDR-Netzwerke oder Platzhalternetzwerke, die ohne Eintrag in Home Assistants ip_bans.yaml blockiert werden. Erlaubte Einträge haben weiterhin Vorrang."
             }
           }
         }
@@ -96,10 +86,7 @@
       "unsafe_allowlist_network": "Dieser Allowlist-Eintrag würde jeder IP-Adresse vertrauen und IP-Sperren praktisch deaktivieren.",
       "banned_ip_allowlisted": "Eine IP kann nicht gleichzeitig erlaubt und gesperrt sein. Entfernen Sie sie aus einer Liste und versuchen Sie es erneut.",
       "confirmation_required": "Aktivieren Sie das Bestätigungsfeld, bevor Sie alle blockierten IPs löschen.",
-      "geoip_required": "Deaktivieren Sie die regionalen Regeln, bevor Sie GeoIP deaktivieren.",
-      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
-      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
-      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
+      "geoip_required": "Deaktivieren Sie die regionalen Regeln, bevor Sie GeoIP deaktivieren."
     }
   },
   "exceptions": {

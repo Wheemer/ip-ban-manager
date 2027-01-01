@@ -60,21 +60,11 @@
               "advanced_ban_options": "Avansert",
               "login_attempts_threshold": "Grense for innloggingsforsøk",
               "banned_ips": "Blokkerte oppføringer",
-              "blocked_networks": "Blokkerte nettverk",
-              "activity_history_hours": "Activity history retention (hours)",
-              "blocked_request_logging_enabled": "Log blocked HTTP requests",
-              "geoip_auto_update": "Keep GeoIP database up to date automatically",
-              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
-              "public_region_enabled": "Public Region Lock enabled"
+              "blocked_networks": "Blokkerte nettverk"
             },
             "data_description": {
               "banned_ips": "Nåværende blokkerte eksakte IPv4-/IPv6-adresser. Eksisterende rader viser blokkeringstidspunkt for gjennomgang; nye rader kan være bare en IP. La stå tom for å fjerne alle blokkerte IP-er.",
-              "blocked_networks": "IPv4-/IPv6-CIDR-nettverk eller jokernettverk som blokkeres uten å skrives til Home Assistants ip_bans.yaml. Tillatte oppføringer vinner fortsatt.",
-              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
-              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
-              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
-              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
-              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
+              "blocked_networks": "IPv4-/IPv6-CIDR-nettverk eller jokernettverk som blokkeres uten å skrives til Home Assistants ip_bans.yaml. Tillatte oppføringer vinner fortsatt."
             }
           }
         }
@@ -96,10 +86,7 @@
       "unsafe_allowlist_network": "Det tillatte listeelementet ville ha stolt på alle IP-adresser og i praksis deaktivere IP-utestengelse.",
       "banned_ip_allowlisted": "En IP kan ikke være både tillatt og utestengt. Fjern den fra én liste og prøv igjen.",
       "confirmation_required": "Merk av i bekreftelsesboksen før du fjerner alle blokkerte IP-er.",
-      "geoip_required": "Slå av regionale regler før du deaktiverer GeoIP.",
-      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
-      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
-      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
+      "geoip_required": "Slå av regionale regler før du deaktiverer GeoIP."
     }
   },
   "exceptions": {

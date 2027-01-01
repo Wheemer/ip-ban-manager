@@ -374,8 +374,6 @@
       "npm_error": "Aktivita Nginx Proxy Manager nie je dostupná: {error}",
       "none": "Žiadna nedávna aktivita.",
       "request_count": "Požiadavky: {count}",
-      "recent": "Nedávne",
-      "history": "História",
       "clear": "Vymazať históriu",
       "clear_confirm": "Vymazať uloženú históriu? Nedávna aktivita zostane viditeľná."
     },

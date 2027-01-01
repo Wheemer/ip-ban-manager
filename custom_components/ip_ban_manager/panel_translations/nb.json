@@ -144,8 +144,8 @@
     "download": "Last ned",
     "downloading": "Laster ned GeoIP-database...",
     "update": "Oppdater",
-    "update_available": "Oppdatering tilgjengelig",
-    "auto_update": "Oppdater GeoIP-databasen automatisk",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
     "auto_update_hint": "Installer nye DB-IP City- og ASN-utgaver i bakgrunnen etter første nedlasting."
   },
   "regional_thresholds": {
@@ -226,9 +226,7 @@
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    },
-    "recent": "Nylig",
-    "history": "Historikk"
+    }
   },
   "tabs": {
     "activity": "Aktivitet",

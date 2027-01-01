@@ -374,8 +374,6 @@
       "npm_error": "Az Nginx Proxy Manager aktivitása nem érhető el: {error}",
       "none": "Nincs friss aktivitás.",
       "request_count": "Kérések: {count}",
-      "recent": "Legutóbbi",
-      "history": "Előzmények",
       "clear": "Előzmények törlése",
       "clear_confirm": "Törli a mentett előzményeket? A legutóbbi aktivitás látható marad."
     },

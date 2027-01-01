@@ -60,21 +60,11 @@
               "advanced_ban_options": "Speciális",
               "login_attempts_threshold": "Bejelentkezési kísérletek küszöbértéke",
               "banned_ips": "Blokkolt bejegyzések",
-              "blocked_networks": "Blokkolt hálózatok",
-              "activity_history_hours": "Activity history retention (hours)",
-              "blocked_request_logging_enabled": "Log blocked HTTP requests",
-              "geoip_auto_update": "Keep GeoIP database up to date automatically",
-              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
-              "public_region_enabled": "Public Region Lock enabled"
+              "blocked_networks": "Blokkolt hálózatok"
             },
             "data_description": {
               "banned_ips": "Jelenleg blokkolt pontos IPv4/IPv6 címek. A meglévő sorok a tiltás idejét mutatják ellenőrzéshez; az új sorok lehetnek csak IP-címek. Hagyja üresen az összes blokkolt IP törléséhez.",
-              "blocked_networks": "IPv4/IPv6 CIDR-hálózatok vagy helyettesítő hálózatok blokkolása anélkül, hogy a Home Assistant ip_bans.yaml fájljába írná őket. Az engedélyezett bejegyzések továbbra is elsőbbséget élveznek.",
-              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
-              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
-              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
-              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
-              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
+              "blocked_networks": "IPv4/IPv6 CIDR-hálózatok vagy helyettesítő hálózatok blokkolása anélkül, hogy a Home Assistant ip_bans.yaml fájljába írná őket. Az engedélyezett bejegyzések továbbra is elsőbbséget élveznek."
             }
           }
         }
@@ -96,10 +86,7 @@
       "unsafe_allowlist_network": "Ez az engedélyezési lista bejegyzés minden IP-címet megbízhatónak tekintene, és gyakorlatilag kikapcsolná az IP-tiltást.",
       "banned_ip_allowlisted": "Egy IP nem lehet egyszerre engedélyezett és tiltott. Távolítsa el az egyik listáról, és próbálja újra.",
       "confirmation_required": "Jelölje be a megerősítő jelölőnégyzetet az összes blokkolt IP törlése előtt.",
-      "geoip_required": "A GeoIP kikapcsolása előtt kapcsolja ki a regionális szabályokat.",
-      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
-      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
-      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
+      "geoip_required": "A GeoIP kikapcsolása előtt kapcsolja ki a regionális szabályokat."
     }
   },
   "exceptions": {

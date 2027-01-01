@@ -60,21 +60,11 @@
               "advanced_ban_options": "Pokročilé",
               "login_attempts_threshold": "Prah pokusov o prihlásenie",
               "banned_ips": "Blokované položky",
-              "blocked_networks": "Blokované siete",
-              "activity_history_hours": "Activity history retention (hours)",
-              "blocked_request_logging_enabled": "Log blocked HTTP requests",
-              "geoip_auto_update": "Keep GeoIP database up to date automatically",
-              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
-              "public_region_enabled": "Public Region Lock enabled"
+              "blocked_networks": "Blokované siete"
             },
             "data_description": {
               "banned_ips": "Aktuálne blokované presné IPv4/IPv6 adresy. Existujúce riadky zobrazujú čas zákazu na kontrolu; nové riadky môžu byť len IP. Nechajte prázdne na vymazanie všetkých blokovaných IP.",
-              "blocked_networks": "IPv4/IPv6 CIDR siete alebo zástupné siete na blokovanie bez zápisu do ip_bans.yaml Home Assistant. Povolené položky stále majú prednosť.",
-              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
-              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
-              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
-              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
-              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
+              "blocked_networks": "IPv4/IPv6 CIDR siete alebo zástupné siete na blokovanie bez zápisu do ip_bans.yaml Home Assistant. Povolené položky stále majú prednosť."
             }
           }
         }
@@ -96,10 +86,7 @@
       "unsafe_allowlist_network": "Táto položka zoznamu povolených by dôverovala každej IP adrese a v podstate by vypnula IP zákazy.",
       "banned_ip_allowlisted": "IP nemôže byť súčasne povolená aj zakázaná. Odstráňte ju z jedného zoznamu a skúste znova.",
       "confirmation_required": "Pred vymazaním všetkých blokovaných IP zaškrtnite potvrdzovacie políčko.",
-      "geoip_required": "Pred vypnutím GeoIP vypnite regionálne pravidlá.",
-      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
-      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
-      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
+      "geoip_required": "Pred vypnutím GeoIP vypnite regionálne pravidlá."
     }
   },
   "exceptions": {

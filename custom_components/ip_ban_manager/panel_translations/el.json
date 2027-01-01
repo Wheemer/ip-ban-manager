@@ -144,8 +144,8 @@
     "download": "Λήψη",
     "downloading": "Λήψη βάσης δεδομένων GeoIP...",
     "update": "Ενημέρωση",
-    "update_available": "Διαθέσιμη ενημέρωση",
-    "auto_update": "Αυτόματη ενημέρωση της βάσης GeoIP",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
     "auto_update_hint": "Εγκαταστήστε εκδόσεις DB-IP City και ASN στο παρασκήνιο μετά την πρώτη λήψη."
   },
   "regional_thresholds": {
@@ -226,9 +226,7 @@
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    },
-    "recent": "Πρόσφατα",
-    "history": "Ιστορικό"
+    }
   },
   "tabs": {
     "activity": "Δραστηριότητα",

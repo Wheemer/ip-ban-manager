@@ -144,8 +144,8 @@
     "download": "Descarregar",
     "downloading": "S'està baixant la base de dades GeoIP...",
     "update": "Actualitza",
-    "update_available": "Actualització disponible",
-    "auto_update": "Actualitza automàticament la base de dades GeoIP",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
     "auto_update_hint": "Instal·leu edicions DB-IP City i ASN en segon pla després de la primera baixada."
   },
   "regional_thresholds": {
@@ -226,9 +226,7 @@
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    },
-    "recent": "Recent",
-    "history": "Historial"
+    }
   },
   "tabs": {
     "activity": "Activitat",

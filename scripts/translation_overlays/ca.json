@@ -374,8 +374,6 @@
       "npm_error": "L’activitat de Nginx Proxy Manager no està disponible: {error}",
       "none": "No hi ha activitat recent.",
       "request_count": "Peticions: {count}",
-      "recent": "Recent",
-      "history": "Historial",
       "clear": "Esborra l’historial",
       "clear_confirm": "Voleu esborrar l’historial desat? L’activitat recent continuarà visible."
     },

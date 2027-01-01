@@ -374,8 +374,6 @@
       "npm_error": "Aktivitet från Nginx Proxy Manager är inte tillgänglig: {error}",
       "none": "Ingen nylig aktivitet.",
       "request_count": "Förfrågningar: {count}",
-      "recent": "Senaste",
-      "history": "Historik",
       "clear": "Rensa historik",
       "clear_confirm": "Rensa sparad historik? Den senaste aktiviteten förblir synlig."
     },

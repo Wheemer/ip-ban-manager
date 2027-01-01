@@ -144,8 +144,8 @@
     "download": "Letöltés",
     "downloading": "GeoIP adatbázis letöltése...",
     "update": "Frissítés",
-    "update_available": "Frissítés érhető el",
-    "auto_update": "A GeoIP-adatbázis automatikus frissítése",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
     "auto_update_hint": "Az első letöltés után telepítse a DB-IP City és ASN kiadásokat a háttérben."
   },
   "regional_thresholds": {
@@ -226,9 +226,7 @@
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    },
-    "recent": "Legutóbbi",
-    "history": "Előzmények"
+    }
   },
   "tabs": {
     "activity": "Tevékenység",

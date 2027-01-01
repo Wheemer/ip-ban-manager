@@ -371,8 +371,6 @@
       "npm_error": "Activité de Nginx Proxy Manager indisponible : {error}",
       "none": "Aucune activité récente.",
       "request_count": "Requêtes : {count}",
-      "recent": "Récente",
-      "history": "Historique",
       "clear": "Effacer l’historique",
       "clear_confirm": "Effacer l’historique enregistré ? L’activité récente restera visible."
     },

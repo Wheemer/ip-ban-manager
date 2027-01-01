@@ -60,21 +60,11 @@
               "advanced_ban_options": "高级",
               "login_attempts_threshold": "登录尝试阈值",
               "banned_ips": "已阻止的条目",
-              "blocked_networks": "已阻止的网络",
-              "activity_history_hours": "Activity history retention (hours)",
-              "blocked_request_logging_enabled": "Log blocked HTTP requests",
-              "geoip_auto_update": "Keep GeoIP database up to date automatically",
-              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
-              "public_region_enabled": "Public Region Lock enabled"
+              "blocked_networks": "已阻止的网络"
             },
             "data_description": {
               "banned_ips": "当前被阻止的精确 IPv4/IPv6 地址。现有行显示封禁时间供审查；新行可以只是 IP。留空可清除所有已阻止的 IP。",
-              "blocked_networks": "IPv4/IPv6 CIDR 网络或通配符网络，可在不写入 Home Assistant 的 ip_bans.yaml 的情况下阻止。允许的条目仍然优先。",
-              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
-              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
-              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
-              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
-              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
+              "blocked_networks": "IPv4/IPv6 CIDR 网络或通配符网络，可在不写入 Home Assistant 的 ip_bans.yaml 的情况下阻止。允许的条目仍然优先。"
             }
           }
         }
@@ -96,10 +86,7 @@
       "unsafe_allowlist_network": "该白名单条目会信任所有 IP 地址，从而实际上禁用 IP 封禁。",
       "banned_ip_allowlisted": "一个 IP 不能同时处于允许和封禁状态。请从一个列表中移除后重试。",
       "confirmation_required": "在清除所有已阻止的 IP 之前，请勾选确认框。",
-      "geoip_required": "请先关闭区域规则，再禁用 GeoIP。",
-      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
-      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
-      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
+      "geoip_required": "请先关闭区域规则，再禁用 GeoIP。"
     }
   },
   "exceptions": {

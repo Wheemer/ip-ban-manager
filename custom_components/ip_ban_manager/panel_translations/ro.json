@@ -144,8 +144,8 @@
     "download": "Descărcați",
     "downloading": "Se descarcă baza de date GeoIP...",
     "update": "Actualizează",
-    "update_available": "Actualizare disponibilă",
-    "auto_update": "Actualizează automat baza de date GeoIP",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
     "auto_update_hint": "Instalați ediții DB-IP City și ASN în fundal după prima descărcare."
   },
   "regional_thresholds": {
@@ -226,9 +226,7 @@
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    },
-    "recent": "Recentă",
-    "history": "Istoric"
+    }
   },
   "tabs": {
     "activity": "Activitate",

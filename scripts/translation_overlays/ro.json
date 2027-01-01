@@ -374,8 +374,6 @@
       "npm_error": "Activitatea Nginx Proxy Manager nu este disponibilă: {error}",
       "none": "Nicio activitate recentă.",
       "request_count": "Cereri: {count}",
-      "recent": "Recentă",
-      "history": "Istoric",
       "clear": "Șterge istoricul",
       "clear_confirm": "Ștergeți istoricul salvat? Activitatea recentă va rămâne vizibilă."
     },

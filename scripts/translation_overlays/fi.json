@@ -374,8 +374,6 @@
       "npm_error": "Nginx Proxy Managerin toiminta ei ole saatavilla: {error}",
       "none": "Ei viimeaikaista toimintaa.",
       "request_count": "Pyynnöt: {count}",
-      "recent": "Viimeisimmät",
-      "history": "Historia",
       "clear": "Tyhjennä historia",
       "clear_confirm": "Tyhjennetäänkö tallennettu historia? Viimeaikainen toiminta jää näkyviin."
     },

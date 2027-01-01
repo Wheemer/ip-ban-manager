@@ -375,8 +375,6 @@
       "npm_error": "無法取得 Nginx Proxy Manager 活動：{error}",
       "none": "沒有最近的活動。",
       "request_count": "請求數：{count}",
-      "recent": "最近",
-      "history": "歷史",
       "clear": "清除歷史",
       "clear_confirm": "清除已儲存的活動歷史？最近的活動仍會顯示。"
     },

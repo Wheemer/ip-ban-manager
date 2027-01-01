@@ -144,8 +144,8 @@
     "download": "İndir",
     "downloading": "GeoIP veritabanı indiriliyor...",
     "update": "Güncelle",
-    "update_available": "Güncelleme mevcut",
-    "auto_update": "GeoIP veritabanını otomatik güncelle",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
     "auto_update_hint": "İlk indirmeden sonra yeni DB-IP City ve ASN sürümlerini arka planda kurun."
   },
   "regional_thresholds": {
@@ -226,9 +226,7 @@
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    },
-    "recent": "Son",
-    "history": "Geçmiş"
+    }
   },
   "tabs": {
     "activity": "Etkinlik",

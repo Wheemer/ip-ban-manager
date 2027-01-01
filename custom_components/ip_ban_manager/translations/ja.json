@@ -60,21 +60,11 @@
               "advanced_ban_options": "詳細",
               "login_attempts_threshold": "ログイン試行のしきい値",
               "banned_ips": "ブロックエントリ",
-              "blocked_networks": "ブロックされたネットワーク",
-              "activity_history_hours": "Activity history retention (hours)",
-              "blocked_request_logging_enabled": "Log blocked HTTP requests",
-              "geoip_auto_update": "Keep GeoIP database up to date automatically",
-              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
-              "public_region_enabled": "Public Region Lock enabled"
+              "blocked_networks": "ブロックされたネットワーク"
             },
             "data_description": {
               "banned_ips": "現在ブロックされている正確な IPv4/IPv6 アドレス。既存行には確認用のブロック時刻が表示されます。新規行は IP のみでも構いません。すべてのブロック IP を消去する場合は空のままにしてください。",
-              "blocked_networks": "Home Assistant の ip_bans.yaml に書き込まずにブロックする IPv4/IPv6 CIDR ネットワークまたはワイルドカードネットワーク。許可エントリが常に優先されます。",
-              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
-              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
-              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
-              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
-              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
+              "blocked_networks": "Home Assistant の ip_bans.yaml に書き込まずにブロックする IPv4/IPv6 CIDR ネットワークまたはワイルドカードネットワーク。許可エントリが常に優先されます。"
             }
           }
         }
@@ -96,10 +86,7 @@
       "unsafe_allowlist_network": "その許可リストエントリはすべての IP アドレスを信頼し、事実上 IP BAN を無効にします。",
       "banned_ip_allowlisted": "IP は許可と BAN の両方にできません。どちらか一方のリストから削除して再試行してください。",
       "confirmation_required": "すべてのブロック IP を消去する前に確認チェックボックスをオンにしてください。",
-      "geoip_required": "GeoIP を無効にする前に地域ルールを無効にしてください。",
-      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
-      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
-      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
+      "geoip_required": "GeoIP を無効にする前に地域ルールを無効にしてください。"
     }
   },
   "exceptions": {

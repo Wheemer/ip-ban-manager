@@ -144,8 +144,8 @@
     "download": "Lataa",
     "downloading": "Ladataan GeoIP-tietokantaa...",
     "update": "Päivitä",
-    "update_available": "Päivitys saatavilla",
-    "auto_update": "Päivitä GeoIP-tietokanta automaattisesti",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
     "auto_update_hint": "Asenna uudet DB-IP City- ja ASN-julkaisut taustalla ensimmäisen latauksen jälkeen."
   },
   "regional_thresholds": {
@@ -226,9 +226,7 @@
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    },
-    "recent": "Viimeisimmät",
-    "history": "Historia"
+    }
   },
   "tabs": {
     "activity": "Toiminta",

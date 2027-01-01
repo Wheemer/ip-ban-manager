@@ -144,8 +144,8 @@
     "download": "下载",
     "downloading": "正在下载 GeoIP 数据库...",
     "update": "更新",
-    "update_available": "有可用更新",
-    "auto_update": "自动更新 GeoIP 数据库",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
     "auto_update_hint": "首次下载后在后台安装新的 DB-IP City 与 ASN 版本。"
   },
   "regional_thresholds": {
@@ -226,9 +226,7 @@
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    },
-    "recent": "最近",
-    "history": "历史"
+    }
   },
   "tabs": {
     "activity": "活动",

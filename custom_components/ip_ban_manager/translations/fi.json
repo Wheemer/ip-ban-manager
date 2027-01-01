@@ -60,21 +60,11 @@
               "advanced_ban_options": "Lisäasetukset",
               "login_attempts_threshold": "Kirjautumisyritysten kynnysarvo",
               "banned_ips": "Estetyt merkinnät",
-              "blocked_networks": "Estetyt verkot",
-              "activity_history_hours": "Activity history retention (hours)",
-              "blocked_request_logging_enabled": "Log blocked HTTP requests",
-              "geoip_auto_update": "Keep GeoIP database up to date automatically",
-              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
-              "public_region_enabled": "Public Region Lock enabled"
+              "blocked_networks": "Estetyt verkot"
             },
             "data_description": {
               "banned_ips": "Tällä hetkellä estetyt tarkat IPv4-/IPv6-osoitteet. Olemassa olevat rivit näyttävät estoajan tarkistusta varten; uudet rivit voivat olla pelkkä IP. Jätä tyhjäksi tyhjentääksesi kaikki estetyt IP-osoitteet.",
-              "blocked_networks": "IPv4-/IPv6-CIDR-verkot tai jokeriverkot, jotka estetään kirjoittamatta niitä Home Assistantin ip_bans.yaml-tiedostoon. Sallitut merkinnät voittavat silti.",
-              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
-              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
-              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
-              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
-              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
+              "blocked_networks": "IPv4-/IPv6-CIDR-verkot tai jokeriverkot, jotka estetään kirjoittamatta niitä Home Assistantin ip_bans.yaml-tiedostoon. Sallitut merkinnät voittavat silti."
             }
           }
         }
@@ -96,10 +86,7 @@
       "unsafe_allowlist_network": "Tämä sallituslistan merkintä luottaisi jokaiseen IP-osoitteeseen ja käytännössä poistaisi IP-estot käytöstä.",
       "banned_ip_allowlisted": "IP-osoite ei voi olla sekä sallittu että estetty. Poista se jostakin listasta ja yritä uudelleen.",
       "confirmation_required": "Valitse vahvistusruutu ennen kaikkien estettyjen IP-osoitteiden tyhjentämistä.",
-      "geoip_required": "Poista alueelliset säännöt käytöstä ennen GeoIP:n poistamista käytöstä.",
-      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
-      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
-      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
+      "geoip_required": "Poista alueelliset säännöt käytöstä ennen GeoIP:n poistamista käytöstä."
     }
   },
   "exceptions": {
