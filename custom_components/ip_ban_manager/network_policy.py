@@ -4,65 +4,107 @@ from __future__ import annotations
 
 from ipaddress import IPv4Network, IPv6Network
 
-from homeassistant.components.http.ban import (KEY_BAN_MANAGER,
-                                               KEY_LOGIN_THRESHOLD,
-                                               NOTIFICATION_ID_BAN,
-                                               NOTIFICATION_ID_LOGIN)
+from homeassistant.components.http.ban import (
+    KEY_BAN_MANAGER,
+    KEY_LOGIN_THRESHOLD,
+    NOTIFICATION_ID_BAN,
+    NOTIFICATION_ID_LOGIN,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.http import current_request
 
 from .activity import record_activity
-from .audit import (record_allowlist_network_added,
-                    record_allowlist_network_removed, record_blocked_asn_added,
-                    record_blocked_asn_removed, record_blocked_network_added,
-                    record_blocked_network_removed)
-from .ban_lookup import (BlockedRequestObserver, NetworkAwareBanLookup,
-                         _supervisor_internal_networks,
-                         protected_callback_path)
+from .audit import (
+    record_allowlist_network_added,
+    record_allowlist_network_removed,
+    record_blocked_asn_added,
+    record_blocked_asn_removed,
+    record_blocked_network_added,
+    record_blocked_network_removed,
+)
+from .ban_lookup import (
+    BlockedRequestObserver,
+    NetworkAwareBanLookup,
+    _supervisor_internal_networks,
+    protected_callback_path,
+)
 from .ban_ops import ban_manager
-from .blocked_asn import (blocked_asn_strings, normalize_blocked_asn,
-                          parse_blocked_asns)
-from .blocked_request_log import (clear_blocked_request_log_state,
-                                  log_blocked_request)
+from .blocked_asn import blocked_asn_strings, normalize_blocked_asn, parse_blocked_asns
+from .blocked_request_log import clear_blocked_request_log_state, log_blocked_request
 from .companion_name import companion_name_observer
 from .configuration_transaction import configuration_transaction
-from .const import (ALLOWED_REGION_ANYWHERE, ATTR_ASN, ATTR_NETWORK,
-                    ATTR_SOURCE, CONF_ALLOWLIST_ENTRY_META,
-                    CONF_BLOCKED_ASN_ENTRY_META, CONF_BLOCKED_ASNS,
-                    CONF_BLOCKED_NETWORK_ENTRY_META, CONF_BLOCKED_NETWORKS,
-                    CONF_IP_ADDRESSES, CONF_IPV6_LOCAL_DEFAULTS_MIGRATED,
-                    CONF_NABU_CASA_DEFAULT_DENY_EXCEPTION, DOMAIN,
-                    SOURCE_DETECTED, SOURCE_PANEL, SOURCE_SERVICE)
+from .const import (
+    ALLOWED_REGION_ANYWHERE,
+    ATTR_ASN,
+    ATTR_NETWORK,
+    ATTR_SOURCE,
+    CONF_ALLOWLIST_ENTRY_META,
+    CONF_BLOCKED_ASN_ENTRY_META,
+    CONF_BLOCKED_ASNS,
+    CONF_BLOCKED_NETWORK_ENTRY_META,
+    CONF_BLOCKED_NETWORKS,
+    CONF_IP_ADDRESSES,
+    CONF_IPV6_LOCAL_DEFAULTS_MIGRATED,
+    CONF_NABU_CASA_DEFAULT_DENY_EXCEPTION,
+    DOMAIN,
+    SOURCE_DETECTED,
+    SOURCE_PANEL,
+    SOURCE_SERVICE,
+)
 from .dns_allowlist import async_refresh_dns_allowlist
-from .entry_helpers import (effective_login_threshold,
-                            entry_allowed_region_country,
-                            entry_allowed_region_mode,
-                            entry_allowed_region_subdivision,
-                            entry_ban_notifications_enabled,
-                            entry_blocked_asns, entry_blocked_networks,
-                            entry_blocked_request_logging_enabled,
-                            entry_default_deny_enabled, entry_ip_addresses,
-                            native_ip_banning_enabled, parse_allowlist,
-                            parse_blocked_networks, update_entry_options)
-from .entry_meta import (entry_allowlist_meta, entry_blocked_asn_meta,
-                         entry_blocked_network_meta, sync_network_list_meta)
-from .geoip import (asn_resolver, async_prepare_asn_reader,
-                    geoip_region_allows_ip, geoip_regions_allow_ip)
+from .entry_helpers import (
+    effective_login_threshold,
+    entry_allowed_region_country,
+    entry_allowed_region_mode,
+    entry_allowed_region_subdivision,
+    entry_ban_notifications_enabled,
+    entry_blocked_asns,
+    entry_blocked_networks,
+    entry_blocked_request_logging_enabled,
+    entry_default_deny_enabled,
+    entry_ip_addresses,
+    native_ip_banning_enabled,
+    parse_allowlist,
+    parse_blocked_networks,
+    update_entry_options,
+)
+from .entry_meta import (
+    entry_allowlist_meta,
+    entry_blocked_asn_meta,
+    entry_blocked_network_meta,
+    sync_network_list_meta,
+)
+from .geoip import (
+    asn_resolver,
+    async_prepare_asn_reader,
+    geoip_region_allows_ip,
+    geoip_regions_allow_ip,
+)
 from .internal_networks import (
     async_home_assistant_allowlist_safe_defaults,
     async_home_assistant_internal_allowlist_networks,
-    async_home_assistant_self_networks)
-from .ip_utils import (is_allowlist_hostname, normalize_allowlist_entry,
-                       parse_allowlist_network)
-from .region_rules import (entry_public_region_settings,
-                           has_public_region_settings)
+    async_home_assistant_self_networks,
+)
+from .ip_utils import (
+    is_allowlist_hostname,
+    normalize_allowlist_entry,
+    parse_allowlist_network,
+)
+from .region_rules import entry_public_region_settings, has_public_region_settings
 from .runtime_options import entry_callback_route_protection_enabled
-from .storage_keys import (KEY_ALLOWLIST, KEY_BLOCKED_ASNS,
-                           KEY_BLOCKED_NETWORKS, KEY_CONFIG_ENTRY,
-                           KEY_DEFAULT_DENY, KEY_INTERNAL_BYPASS_NETWORKS,
-                           KEY_ORIGINAL_LOGIN_THRESHOLD, IPAddress, IPNetwork)
+from .storage_keys import (
+    KEY_ALLOWLIST,
+    KEY_BLOCKED_ASNS,
+    KEY_BLOCKED_NETWORKS,
+    KEY_CONFIG_ENTRY,
+    KEY_DEFAULT_DENY,
+    KEY_INTERNAL_BYPASS_NETWORKS,
+    KEY_ORIGINAL_LOGIN_THRESHOLD,
+    IPAddress,
+    IPNetwork,
+)
 
 
 def _config_entry(hass: HomeAssistant) -> ConfigEntry:
@@ -452,9 +494,11 @@ async def async_validate_panel_network_safety(
     """Validate panel network edits against detected local access paths."""
     await async_update_internal_bypass_networks(hass)
 
-    from .config_flow import (UnprotectedLocalBlockError,
-                              _async_detect_home_assistant_subnets,
-                              _validate_local_block_safety)
+    from .config_flow import (
+        UnprotectedLocalBlockError,
+        _async_detect_home_assistant_subnets,
+        _validate_local_block_safety,
+    )
 
     try:
         _validate_local_block_safety(

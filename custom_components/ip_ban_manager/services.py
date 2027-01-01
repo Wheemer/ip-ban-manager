@@ -17,31 +17,48 @@ from voluptuous.validators import In, Length
 
 from .audit import mutation_source, record_geoip_updated
 from .backup import async_export_config, async_import_config
-from .ban_ops import (async_add_ip_ban, async_remove_all_ip_bans,
-                      async_remove_ip_ban)
+from .ban_ops import async_add_ip_ban, async_remove_all_ip_bans, async_remove_ip_ban
 from .configuration_transaction import configuration_transaction
-from .const import (ATTR_ASN, ATTR_CONFIRM, ATTR_IP_ADDRESS, ATTR_NETWORK,
-                    CONF_PUBLIC_REGION_ENABLED, CONF_PUBLIC_REGION_RULES,
-                    DOMAIN, EVENT_PUBLIC_REGION_LOCK_REGIONS_UPDATED,
-                    MAX_REGIONAL_LOGIN_THRESHOLDS,
-                    SERVICE_ADD_ALLOWLIST_NETWORK, SERVICE_ADD_BLOCKED_ASN,
-                    SERVICE_ADD_BLOCKED_NETWORK, SERVICE_ADD_IP_BAN,
-                    SERVICE_EXPORT_CONFIG, SERVICE_IMPORT_CONFIG,
-                    SERVICE_REMOVE_ALL_IP_BANS,
-                    SERVICE_REMOVE_ALLOWLIST_NETWORK,
-                    SERVICE_REMOVE_BLOCKED_ASN, SERVICE_REMOVE_BLOCKED_NETWORK,
-                    SERVICE_REMOVE_IP_BAN, SERVICE_UPDATE_GEOIP,
-                    SOURCE_SERVICE)
+from .const import (
+    ATTR_ASN,
+    ATTR_CONFIRM,
+    ATTR_IP_ADDRESS,
+    ATTR_NETWORK,
+    CONF_PUBLIC_REGION_ENABLED,
+    CONF_PUBLIC_REGION_RULES,
+    DOMAIN,
+    EVENT_PUBLIC_REGION_LOCK_REGIONS_UPDATED,
+    MAX_REGIONAL_LOGIN_THRESHOLDS,
+    SERVICE_ADD_ALLOWLIST_NETWORK,
+    SERVICE_ADD_BLOCKED_ASN,
+    SERVICE_ADD_BLOCKED_NETWORK,
+    SERVICE_ADD_IP_BAN,
+    SERVICE_EXPORT_CONFIG,
+    SERVICE_IMPORT_CONFIG,
+    SERVICE_REMOVE_ALL_IP_BANS,
+    SERVICE_REMOVE_ALLOWLIST_NETWORK,
+    SERVICE_REMOVE_BLOCKED_ASN,
+    SERVICE_REMOVE_BLOCKED_NETWORK,
+    SERVICE_REMOVE_IP_BAN,
+    SERVICE_UPDATE_GEOIP,
+    SOURCE_SERVICE,
+)
 from .entry_helpers import entry_login_threshold
 from .geoip import async_download_geoip_database
 from .live_settings import async_require_saved_settings
-from .network_policy import (async_add_allowlist_network,
-                             async_add_blocked_asn, async_add_blocked_network,
-                             async_remove_allowlist_network,
-                             async_remove_blocked_asn,
-                             async_remove_blocked_network)
-from .region_rules import (entry_public_region_settings, merge_service_regions,
-                           normalize_service_regions)
+from .network_policy import (
+    async_add_allowlist_network,
+    async_add_blocked_asn,
+    async_add_blocked_network,
+    async_remove_allowlist_network,
+    async_remove_blocked_asn,
+    async_remove_blocked_network,
+)
+from .region_rules import (
+    entry_public_region_settings,
+    merge_service_regions,
+    normalize_service_regions,
+)
 from .runtime_lifecycle import runtime_operation
 from .storage_keys import KEY_CONFIG_ENTRY
 

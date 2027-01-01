@@ -10,73 +10,125 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import yaml
-from homeassistant.components.http.ban import (ATTR_BANNED_AT, KEY_BAN_MANAGER,
-                                               KEY_FAILED_LOGIN_ATTEMPTS,
-                                               IpBan)
+from homeassistant.components.http.ban import (
+    ATTR_BANNED_AT,
+    KEY_BAN_MANAGER,
+    KEY_FAILED_LOGIN_ATTEMPTS,
+    IpBan,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import dt as dt_util
 
-from .ban_ops import (async_commit_ip_bans, ban_manager,
-                      dismiss_ban_notification_for_ips,
-                      ip_ban_chronological_key, ip_ban_file_payload,
-                      normalize_exact_bans)
+from .ban_ops import (
+    async_commit_ip_bans,
+    ban_manager,
+    dismiss_ban_notification_for_ips,
+    ip_ban_chronological_key,
+    ip_ban_file_payload,
+    normalize_exact_bans,
+)
 from .blocked_asn import validate_blocked_asns
-from .const import (ALLOWED_REGION_ANYWHERE, ATTR_BANNED_IPS,
-                    CONF_ACTIVITY_HISTORY_HOURS, CONF_ALLOWED_REGION_COUNTRY,
-                    CONF_ALLOWED_REGION_MODE, CONF_ALLOWED_REGION_SUBDIVISION,
-                    CONF_ALLOWLIST_ENTRY_META,
-                    CONF_ALLOWLISTED_LOGIN_NOTIFICATIONS_ENABLED,
-                    CONF_ALLOWLISTED_LOGINS_CAN_BAN, CONF_AUTO_BAN_ENABLED,
-                    CONF_BAN_NOTIFICATIONS_ENABLED,
-                    CONF_BLOCKED_ASN_ENTRY_META, CONF_BLOCKED_ASNS,
-                    CONF_BLOCKED_NETWORK_ENTRY_META, CONF_BLOCKED_NETWORKS,
-                    CONF_BLOCKED_REQUEST_LOGGING_ENABLED,
-                    CONF_DEFAULT_DENY_ENABLED, CONF_GEOIP_ENABLED,
-                    CONF_IP_ADDRESSES, CONF_IPV6_LOCAL_DEFAULTS_MIGRATED,
-                    CONF_LOGIN_ATTEMPTS_THRESHOLD,
-                    CONF_NABU_CASA_DEFAULT_DENY_EXCEPTION, CONF_NPM,
-                    CONF_REGIONAL_LOGIN_THRESHOLDS, CONF_SIDEBAR_PANEL_ENABLED,
-                    CONF_SILENCED_ALLOWLISTED_LOGIN_IPS, DOMAIN, SOURCE_IMPORT)
+from .const import (
+    ALLOWED_REGION_ANYWHERE,
+    ATTR_BANNED_IPS,
+    CONF_ACTIVITY_HISTORY_HOURS,
+    CONF_ALLOWED_REGION_COUNTRY,
+    CONF_ALLOWED_REGION_MODE,
+    CONF_ALLOWED_REGION_SUBDIVISION,
+    CONF_ALLOWLIST_ENTRY_META,
+    CONF_ALLOWLISTED_LOGIN_NOTIFICATIONS_ENABLED,
+    CONF_ALLOWLISTED_LOGINS_CAN_BAN,
+    CONF_AUTO_BAN_ENABLED,
+    CONF_BAN_NOTIFICATIONS_ENABLED,
+    CONF_BLOCKED_ASN_ENTRY_META,
+    CONF_BLOCKED_ASNS,
+    CONF_BLOCKED_NETWORK_ENTRY_META,
+    CONF_BLOCKED_NETWORKS,
+    CONF_BLOCKED_REQUEST_LOGGING_ENABLED,
+    CONF_DEFAULT_DENY_ENABLED,
+    CONF_GEOIP_ENABLED,
+    CONF_IP_ADDRESSES,
+    CONF_IPV6_LOCAL_DEFAULTS_MIGRATED,
+    CONF_LOGIN_ATTEMPTS_THRESHOLD,
+    CONF_NABU_CASA_DEFAULT_DENY_EXCEPTION,
+    CONF_NPM,
+    CONF_REGIONAL_LOGIN_THRESHOLDS,
+    CONF_SIDEBAR_PANEL_ENABLED,
+    CONF_SILENCED_ALLOWLISTED_LOGIN_IPS,
+    DOMAIN,
+    SOURCE_IMPORT,
+)
 from .dns_allowlist import async_refresh_dns_allowlist
-from .entry_helpers import (coerce_allowed_region_options,
-                            entry_activity_history_hours,
-                            entry_allowed_region_country,
-                            entry_allowed_region_mode,
-                            entry_allowed_region_subdivision,
-                            entry_allowlisted_login_notifications_enabled,
-                            entry_allowlisted_logins_can_ban,
-                            entry_auto_ban_enabled,
-                            entry_ban_notifications_enabled,
-                            entry_blocked_asns, entry_blocked_networks,
-                            entry_blocked_request_logging_enabled,
-                            entry_default_deny_enabled, entry_geoip_enabled,
-                            entry_ip_addresses, entry_login_threshold,
-                            entry_regional_login_thresholds,
-                            entry_sidebar_panel_enabled,
-                            normalize_activity_history_hours,
-                            normalize_login_attempts_threshold,
-                            normalize_regional_login_thresholds,
-                            parse_allowlist, update_entry_options)
-from .entry_meta import (entry_allowlist_meta, entry_blocked_asn_meta,
-                         entry_blocked_network_meta, merge_imported_meta)
-from .file_store import (CONFIG_EXPORT_FILENAME, atomic_write_text,
-                         config_export_path, geoip_database_path, path_is_file)
-from .geoip import (CONF_GEOIP_AUTO_UPDATE, async_prepare_geoip_reader,
-                    close_geoip_reader, geoip_reader)
-from .network_policy import (apply_ban_settings, apply_blocked_networks,
-                             async_validate_panel_network_safety)
-from .nginx_proxy_manager import (KEY_NPM_RUNTIME, KEY_NPM_SYNC_TASK,
-                                  async_disable_npm, entry_npm_config,
-                                  normalize_npm_url, schedule_npm_sync)
+from .entry_helpers import (
+    coerce_allowed_region_options,
+    entry_activity_history_hours,
+    entry_allowed_region_country,
+    entry_allowed_region_mode,
+    entry_allowed_region_subdivision,
+    entry_allowlisted_login_notifications_enabled,
+    entry_allowlisted_logins_can_ban,
+    entry_auto_ban_enabled,
+    entry_ban_notifications_enabled,
+    entry_blocked_asns,
+    entry_blocked_networks,
+    entry_blocked_request_logging_enabled,
+    entry_default_deny_enabled,
+    entry_geoip_enabled,
+    entry_ip_addresses,
+    entry_login_threshold,
+    entry_regional_login_thresholds,
+    entry_sidebar_panel_enabled,
+    normalize_activity_history_hours,
+    normalize_login_attempts_threshold,
+    normalize_regional_login_thresholds,
+    parse_allowlist,
+    update_entry_options,
+)
+from .entry_meta import (
+    entry_allowlist_meta,
+    entry_blocked_asn_meta,
+    entry_blocked_network_meta,
+    merge_imported_meta,
+)
+from .file_store import (
+    CONFIG_EXPORT_FILENAME,
+    atomic_write_text,
+    config_export_path,
+    geoip_database_path,
+    path_is_file,
+)
+from .geoip import (
+    CONF_GEOIP_AUTO_UPDATE,
+    async_prepare_geoip_reader,
+    close_geoip_reader,
+    geoip_reader,
+)
+from .network_policy import (
+    apply_ban_settings,
+    apply_blocked_networks,
+    async_validate_panel_network_safety,
+)
+from .nginx_proxy_manager import (
+    KEY_NPM_RUNTIME,
+    KEY_NPM_SYNC_TASK,
+    async_disable_npm,
+    entry_npm_config,
+    normalize_npm_url,
+    schedule_npm_sync,
+)
 from .notifications import entry_silenced_allowlisted_login_ip_strings
 from .panel import async_register_panel
-from .region_rules import (entry_public_region_settings,
-                           legacy_public_region_settings,
-                           normalize_public_region_settings)
-from .runtime_options import (CONF_CALLBACK_ROUTE_PROTECTION_ENABLED,
-                              entry_callback_route_protection_enabled)
+from .region_rules import (
+    entry_public_region_settings,
+    legacy_public_region_settings,
+    normalize_public_region_settings,
+)
+from .runtime_options import (
+    CONF_CALLBACK_ROUTE_PROTECTION_ENABLED,
+    entry_callback_route_protection_enabled,
+)
 from .storage_keys import KEY_ALLOWLIST, KEY_CONFIG_ENTRY
 
 CONFIG_EXPORT_FORMAT_VERSION = 3
@@ -395,10 +447,14 @@ async def _async_apply_config_backup_payload(
 
     entry = hass.http.app[KEY_CONFIG_ENTRY]
     imported_npm = _npm_from_import(settings)
-    from .config_flow import (BannedAllowlistedIPError, UnsafeAllowlistError,
-                              UnsafeBlockedNetworkError, _validate_ban_safety,
-                              _validate_blocked_networks,
-                              _validate_ip_addresses)
+    from .config_flow import (
+        BannedAllowlistedIPError,
+        UnsafeAllowlistError,
+        UnsafeBlockedNetworkError,
+        _validate_ban_safety,
+        _validate_blocked_networks,
+        _validate_ip_addresses,
+    )
 
     imported_allowlist = _list_from_import(settings, CONF_IP_ADDRESSES)
     imported_blocked_networks = _list_from_import(settings, CONF_BLOCKED_NETWORKS)

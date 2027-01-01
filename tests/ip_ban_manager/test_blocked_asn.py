@@ -3,6 +3,7 @@
 from ipaddress import IPv4Address
 from types import SimpleNamespace
 from typing import Any, cast
+
 from homeassistant.helpers.http import current_request
 
 from custom_components.ip_ban_manager.ban_lookup import NetworkAwareBanLookup
