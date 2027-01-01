@@ -9,7 +9,7 @@ from scripts.ci_runtime_changes import (
     documentation_only,
     locale_only,
     runtime_required,
-    test_profile,
+    change_profile,
 )
 
 
@@ -35,11 +35,9 @@ class TestRuntimeScope(TestCase):
         result = subprocess.CompletedProcess(
             [], 0, os.fsencode("\0".join(paths) + "\0")
         )
-        with patch(
-            "scripts.ci_runtime_changes.subprocess.run", return_value=result
-        ):
+        with patch("scripts.ci_runtime_changes.subprocess.run", return_value=result):
             self.assertEqual(
-                test_profile("pull_request", "a" * 40, "b" * 40), "locale"
+                change_profile("pull_request", "a" * 40, "b" * 40), "locale"
             )
             self.assertTrue(runtime_required("pull_request", "a" * 40, "b" * 40))
 

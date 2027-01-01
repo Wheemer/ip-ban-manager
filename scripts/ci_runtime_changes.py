@@ -123,7 +123,7 @@ def runtime_required(event: str, base: str, head: str) -> bool:
     return not documentation_only(paths)
 
 
-def test_profile(event: str, base: str, head: str) -> str:
+def change_profile(event: str, base: str, head: str) -> str:
     """Return docs, locale, or full for pytest/cjs selection in CI."""
     paths = _git_changed_paths(event, base, head)
     if paths is None:
@@ -141,7 +141,7 @@ def main() -> None:
     base = os.getenv("CI_BASE_SHA", "")
     head = os.getenv("CI_HEAD_SHA", "")
     required = runtime_required(event, base, head)
-    profile = test_profile(event, base, head)
+    profile = change_profile(event, base, head)
     print(f"runtime={str(required).lower()}")
     print(f"test_profile={profile}")
 
