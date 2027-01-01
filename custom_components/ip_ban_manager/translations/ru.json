@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Import Allowed IPs from Ban Allowlist",
-        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
+        "title": "Импорт разрешённых IP-адресов",
+        "description": "Разрешённые IP-адреса: {allowed_ips}. Установите флажок для копирования или оставьте его снятым для новой настройки. Ban Allowlist не изменится.",
         "data": {
-          "confirm_import": "Copy these Allowed IPs"
+          "confirm_import": "Скопировать эти разрешённые IP-адреса"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
+      "invalid_legacy_allowlist": "В старом списке есть недопустимая запись. Начните заново и введите IP-адреса вручную.",
       "already_configured": "IP Ban Manager уже настроен.",
       "unsafe_allowlist_network": "Импортированный allowlist содержит запись, которая доверяла бы каждому IP-адресу."
     }
@@ -96,9 +96,6 @@
     "invalid_network": {
       "message": "{network} не является допустимым IP-адресом, CIDR-сетью или шаблонной сетью."
     },
-    "invalid_asn": {
-      "message": "{asn} не является допустимым номером автономной системы."
-    },
     "ip_address_allowlisted": {
       "message": "{ip_address} в allowlist, поэтому не был заблокирован."
     },
@@ -116,12 +113,15 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Установите confirm в true перед очисткой всех IP-блокировок."
+    },
+    "invalid_asn": {
+      "message": "{asn} не является допустимым номером автономной системы."
     }
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Remove the old Ban Allowlist integration",
-      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
+      "title": "Удалите старую интеграцию Ban Allowlist",
+      "description": "Проверьте разрешённые IP-адреса, удалите Ban Allowlist из раздела «Устройства и службы» и деинсталлируйте её в HACS либо удалите папку ручной установки. Перезапустите Home Assistant."
     },
     "ip_ban_disabled": {
       "title": "Включить HTTP IP-блокировки",
@@ -133,7 +133,7 @@
     },
     "legacy_yaml_present": {
       "title": "Удалить старый ban_allowlist YAML",
-      "description": "IP Ban Manager уже импортировал старые настройки `ban_allowlist:` YAML в UI-запись конфигурации.\n\nУдалите старый блок `ban_allowlist:` из `configuration.yaml` и перезапустите Home Assistant. Интеграция продолжит использовать импортированные UI-настройки."
+      "description": "Удалите старый блок `ban_allowlist:` из `configuration.yaml` и перезапустите Home Assistant."
     },
     "legacy_folder_cleanup_failed": {
       "title": "Legacy-очистка требует внимания",
@@ -144,8 +144,8 @@
       "description": "IP Ban Manager обнаружил одну или несколько проблем настройки, которые могут повлиять на управление активными блокировками:\n\n{issues}\n\nПосле исправления откройте панель IP Ban Manager, чтобы обновить проверку состояния."
     },
     "link_certificate_setup": {
-      "title": "Finish setting up Home Assistant Link client certificates",
-      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
+      "title": "Завершите настройку клиентских сертификатов Home Assistant Link",
+      "description": "Исключение Link включено, но для удалённого доступа не требуются клиентские сертификаты. Зарегистрируйте устройство и включите это требование в настройках HTTP или отключите исключение."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · Запрос не выполнен.",
@@ -171,7 +171,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost (127.0.0.1 and ::1)",
+        "localhost": "Localhost 127.0.0.1",
         "local_network": "Обнаруженные локальные сети"
       }
     }
@@ -191,10 +191,10 @@
         "name": "Источники неудачных входов"
       },
       "public_region_lock_regions": {
-        "name": "Public Region Lock regions"
+        "name": "Регионы публичной региональной блокировки"
       },
       "enrolled_certificate_devices": {
-        "name": "Enrolled certificate devices"
+        "name": "Зарегистрированные устройства с сертификатом"
       },
       "blocked_asns": {
         "name": "Заблокированные ASN"

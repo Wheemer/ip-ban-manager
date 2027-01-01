@@ -72,11 +72,6 @@
     "hint": "Управляемые IPv4/IPv6 CIDR или шаблонные сети, применяемые без записи диапазонов в ip_bans.yaml.",
     "placeholder": "CIDR или шаблонная сеть"
   },
-  "blocked_asns": {
-    "title": "Заблокированные ASN",
-    "hint": "Блокируйте публичные IP, чей ASN (автономная система) в списке. Нужна база DB-IP ASN Lite (загружается с обновлением GeoIP). Неизвестные ASN пропускаются.",
-    "placeholder": "ASN, напр. 13335 или AS13335"
-  },
   "silenced_logins": {
     "title": "Отключённые уведомления о входе из allowlist",
     "hint": "Адреса, для которых отключены оповещения о входе из allowlist."
@@ -134,19 +129,19 @@
     "upload_confirm": "Загрузить {filename} и заменить текущие настройки IP Ban Manager и точные IP-блокировки?"
   },
   "geoip": {
+    "update_available": "Доступно обновление",
+    "auto_update": "Автоматически обновлять базу данных GeoIP",
+    "auto_update_hint": "Устанавливайте новые выпуски DB-IP City и ASN в фоне после первой загрузки.",
     "title": "База GeoIP",
     "not_installed": "Не установлена",
     "installed": "Установлена - {date}",
-    "asn_installed": "База ASN установлена - {date}",
-    "asn_not_installed": "База ASN не установлена",
     "download_hint": "Включите GeoIP и нажмите Применить для загрузки",
     "attribution": "Данные о местоположении:",
     "download": "Скачать",
     "downloading": "Загрузка базы данных GeoIP...",
     "update": "Обновить",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
-    "auto_update_hint": "Устанавливайте новые выпуски DB-IP City и ASN в фоне после первой загрузки."
+    "asn_installed": "База ASN установлена - {date}",
+    "asn_not_installed": "База ASN не установлена"
   },
   "regional_thresholds": {
     "title": "Региональные запреты входа в систему",
@@ -218,11 +213,11 @@
     "title": "Входящая активность",
     "hint": "Одна сводка для каждого IP-источника. Запросы Home Assistant и Nginx Proxy Manager объединяются.",
     "npm_error": "Активность Nginx Proxy Manager недоступна: {error}",
-    "none": "Недавней активности нет.",
+    "none": "Нет входящей активности.",
     "request_count": "Запросы: {count}",
     "retention": "История хранится {hours} часов.",
     "clear": "Очистить историю",
-    "clear_confirm": "Очистить сохранённую историю? Недавняя активность останется видимой.",
+    "clear_confirm": "Очистить сохранённую историю активности?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
@@ -242,21 +237,9 @@
     "continue": "Продолжить",
     "dismiss": "Закрыть"
   },
-  "link_certificate": {
-    "title": "Home Assistant Link client certificate",
-    "intro": "Create and import a certificate on each device before enabling the requirement.",
-    "generate": "Generate device certificate",
-    "generating": "Generating certificate...",
-    "ready": "Device certificate ready.",
-    "key_profile_label": "CA and device key type",
-    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
-    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
-    "profiles": {
-      "rsa_2048": "RSA 2048 (legacy default)",
-      "rsa_3072": "RSA 3072",
-      "rsa_4096": "RSA 4096",
-      "ec_p256": "EC P-256",
-      "ec_p384": "EC P-384 (recommended)"
-    }
+  "blocked_asns": {
+    "title": "Заблокированные ASN",
+    "hint": "Блокируйте публичные IP, чей ASN (автономная система) в списке. Нужна база DB-IP ASN Lite (загружается с обновлением GeoIP). Неизвестные ASN пропускаются.",
+    "placeholder": "ASN, напр. 13335 или AS13335"
   }
 }

@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Import Allowed IPs from Ban Allowlist",
-        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
+        "title": "Importar IP permitidas",
+        "description": "IP permitidas: {allowed_ips}. Marca la casilla para copiarlas o déjala desmarcada para empezar de cero. Ban Allowlist no se modificará.",
         "data": {
-          "confirm_import": "Copy these Allowed IPs"
+          "confirm_import": "Copiar estas IP permitidas"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
+      "invalid_legacy_allowlist": "La lista anterior contiene una entrada no válida. Empieza de cero e introduce las IP manualmente.",
       "already_configured": "IP Ban Manager ya está configurado.",
       "unsafe_allowlist_network": "La lista permitida importada contiene una entrada que confiaría en cada dirección IP."
     }
@@ -96,9 +96,6 @@
     "invalid_network": {
       "message": "{network} no es una dirección IP, red CIDR o red comodín válida."
     },
-    "invalid_asn": {
-      "message": "{asn} no es un número de sistema autónomo válido."
-    },
     "ip_address_allowlisted": {
       "message": "{ip_address} está en la lista permitida, por lo que no se bloqueó."
     },
@@ -116,12 +113,15 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Establezca confirm en true antes de borrar todos los bloqueos IP."
+    },
+    "invalid_asn": {
+      "message": "{asn} no es un número de sistema autónomo válido."
     }
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Remove the old Ban Allowlist integration",
-      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
+      "title": "Elimina la integración anterior Ban Allowlist",
+      "description": "Revisa las IP permitidas, elimina Ban Allowlist de Dispositivos y servicios y desinstálala en HACS o elimina su carpeta si la instalaste manualmente. Reinicia Home Assistant."
     },
     "ip_ban_disabled": {
       "title": "Activar bloqueo IP HTTP",
@@ -133,7 +133,7 @@
     },
     "legacy_yaml_present": {
       "title": "Eliminar el YAML antiguo ban_allowlist",
-      "description": "IP Ban Manager ya importó la configuración YAML antigua `ban_allowlist:` en la entrada de configuración de la UI.\n\nElimine el bloque antiguo `ban_allowlist:` de `configuration.yaml` y reinicie Home Assistant. La integración seguirá usando la configuración importada de la UI."
+      "description": "Elimine el bloque antiguo `ban_allowlist:` de `configuration.yaml` y reinicie Home Assistant."
     },
     "legacy_folder_cleanup_failed": {
       "title": "La limpieza heredada requiere atención",
@@ -144,8 +144,8 @@
       "description": "IP Ban Manager encontró uno o más problemas de configuración que pueden afectar la gestión de bloqueos en vivo:\n\n{issues}\n\nAbra el panel IP Ban Manager tras corregirlos para actualizar la comprobación."
     },
     "link_certificate_setup": {
-      "title": "Finish setting up Home Assistant Link client certificates",
-      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
+      "title": "Completa la configuración de certificados de cliente de Home Assistant Link",
+      "description": "La excepción de Link está activa, pero el acceso remoto no exige certificados de cliente. Registra un dispositivo y activa el requisito en los ajustes HTTP, o desactiva la excepción."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · La solicitud falló.",
@@ -171,7 +171,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost (127.0.0.1 and ::1)",
+        "localhost": "Localhost 127.0.0.1",
         "local_network": "Red(es) local(es) detectada(s)"
       }
     }
@@ -191,10 +191,10 @@
         "name": "Orígenes de inicio de sesión fallidos"
       },
       "public_region_lock_regions": {
-        "name": "Public Region Lock regions"
+        "name": "Regiones del bloqueo regional público"
       },
       "enrolled_certificate_devices": {
-        "name": "Enrolled certificate devices"
+        "name": "Dispositivos con certificado inscritos"
       },
       "blocked_asns": {
         "name": "ASNs bloqueadas"

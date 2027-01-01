@@ -72,11 +72,6 @@
     "hint": "管理された IPv4/IPv6 CIDR またはワイルドカードネットワーク。ip_bans.yaml に範囲を書き込まずに適用されます。",
     "placeholder": "CIDR またはワイルドカードネットワーク"
   },
-  "blocked_asns": {
-    "title": "ブロックされたASN",
-    "hint": "リストされた ASN（自律システム番号）の公網 IP をブロックします。DB-IP ASN Lite データベースが必要です（GeoIP 更新で取得）。不明な ASN は許可されます。",
-    "placeholder": "ASN（例: 13335 または AS13335）"
-  },
   "silenced_logins": {
     "title": "ミュートされた許可リストログイン通知",
     "hint": "許可リストログインアラートをミュートしたアドレス。"
@@ -134,19 +129,19 @@
     "upload_confirm": "{filename} をアップロードし、現在の IP Ban Manager 設定と正確な IP BAN を置き換えますか？"
   },
   "geoip": {
+    "update_available": "更新があります",
+    "auto_update": "GeoIP データベースを自動更新",
+    "auto_update_hint": "初回ダウンロード後に DB-IP City と ASN の新版をバックグラウンドでインストールします。",
     "title": "GeoIP データベース",
     "not_installed": "未インストール",
     "installed": "インストール済み - {date}",
-    "asn_installed": "ASN データベースをインストール済み - {date}",
-    "asn_not_installed": "ASN データベース未インストール",
     "download_hint": "GeoIP を有効にして適用するとダウンロードします",
     "attribution": "位置データ:",
     "download": "ダウンロード",
     "downloading": "GeoIP データベースをダウンロードしています...",
     "update": "更新",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
-    "auto_update_hint": "初回ダウンロード後に DB-IP City と ASN の新版をバックグラウンドでインストールします。"
+    "asn_installed": "ASN データベースをインストール済み - {date}",
+    "asn_not_installed": "ASN データベース未インストール"
   },
   "regional_thresholds": {
     "title": "地域ごとのログイン禁止",
@@ -218,11 +213,11 @@
     "title": "受信アクティビティ",
     "hint": "送信元 IP ごとにまとめて表示します。Home Assistant と Nginx Proxy Manager のリクエストを統合します。",
     "npm_error": "Nginx Proxy Manager のアクティビティを取得できません: {error}",
-    "none": "最近のアクティビティはありません。",
+    "none": "受信アクティビティはありません。",
     "request_count": "リクエスト数: {count}",
     "retention": "履歴は {hours} 時間保存されます。",
     "clear": "履歴を消去",
-    "clear_confirm": "保存した履歴を消去しますか？最近のアクティビティは引き続き表示されます。",
+    "clear_confirm": "保存されたアクティビティ履歴を消去しますか？",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
@@ -242,21 +237,9 @@
     "continue": "続行",
     "dismiss": "閉じる"
   },
-  "link_certificate": {
-    "title": "Home Assistant Link client certificate",
-    "intro": "Create and import a certificate on each device before enabling the requirement.",
-    "generate": "Generate device certificate",
-    "generating": "Generating certificate...",
-    "ready": "Device certificate ready.",
-    "key_profile_label": "CA and device key type",
-    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
-    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
-    "profiles": {
-      "rsa_2048": "RSA 2048 (legacy default)",
-      "rsa_3072": "RSA 3072",
-      "rsa_4096": "RSA 4096",
-      "ec_p256": "EC P-256",
-      "ec_p384": "EC P-384 (recommended)"
-    }
+  "blocked_asns": {
+    "title": "ブロックされたASN",
+    "hint": "リストされた ASN（自律システム番号）の公網 IP をブロックします。DB-IP ASN Lite データベースが必要です（GeoIP 更新で取得）。不明な ASN は許可されます。",
+    "placeholder": "ASN（例: 13335 または AS13335）"
   }
 }

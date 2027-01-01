@@ -72,11 +72,6 @@
     "hint": "Redes CIDR IPv4/IPv6 ou redes com wildcard gerenciadas, aplicadas sem gravar intervalos em ip_bans.yaml.",
     "placeholder": "Rede CIDR ou wildcard"
   },
-  "blocked_asns": {
-    "title": "ASNs bloqueadas",
-    "hint": "Bloqueie IPs públicos cujo ASN (sistema autônomo) esteja na lista. Requer o banco DB-IP ASN Lite (baixado com a atualização GeoIP). ASNs desconhecidos são permitidos.",
-    "placeholder": "ASN, ex. 13335 ou AS13335"
-  },
   "silenced_logins": {
     "title": "Notificações de login Allowlist silenciadas",
     "hint": "Endereços silenciados dos alertas de login Allowlist."
@@ -134,19 +129,19 @@
     "upload_confirm": "Enviar {filename} e substituir as configurações atuais do IP Ban Manager e bloqueios IP exatos?"
   },
   "geoip": {
+    "update_available": "Atualização disponível",
+    "auto_update": "Atualizar automaticamente o banco de dados GeoIP",
+    "auto_update_hint": "Instale edições DB-IP City e ASN em segundo plano após o primeiro download.",
     "title": "Banco de dados GeoIP",
     "not_installed": "Não instalado",
     "installed": "Instalado - {date}",
-    "asn_installed": "Banco ASN instalado - {date}",
-    "asn_not_installed": "Banco ASN não instalado",
     "download_hint": "Ativar GeoIP e Aplicar para baixar",
     "attribution": "Dados de localização:",
     "download": "Baixar",
     "downloading": "Baixando banco de dados GeoIP...",
     "update": "Atualizar",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
-    "auto_update_hint": "Instale edições DB-IP City e ASN em segundo plano após o primeiro download."
+    "asn_installed": "Banco ASN instalado - {date}",
+    "asn_not_installed": "Banco ASN não instalado"
   },
   "regional_thresholds": {
     "title": "Proibições regionais de login",
@@ -218,11 +213,11 @@
     "title": "Atividade recebida",
     "hint": "Um resumo por IP de origem. As solicitações do Home Assistant e do Nginx Proxy Manager são combinadas.",
     "npm_error": "A atividade do Nginx Proxy Manager não está disponível: {error}",
-    "none": "Nenhuma atividade recente.",
+    "none": "Nenhuma atividade recebida.",
     "request_count": "Solicitações: {count}",
     "retention": "O histórico é mantido por {hours} horas.",
     "clear": "Limpar histórico",
-    "clear_confirm": "Limpar o histórico salvo? A atividade recente continuará visível.",
+    "clear_confirm": "Limpar o histórico de atividade salvo?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
@@ -242,21 +237,9 @@
     "continue": "Continuar",
     "dismiss": "Fechar"
   },
-  "link_certificate": {
-    "title": "Home Assistant Link client certificate",
-    "intro": "Create and import a certificate on each device before enabling the requirement.",
-    "generate": "Generate device certificate",
-    "generating": "Generating certificate...",
-    "ready": "Device certificate ready.",
-    "key_profile_label": "CA and device key type",
-    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
-    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
-    "profiles": {
-      "rsa_2048": "RSA 2048 (legacy default)",
-      "rsa_3072": "RSA 3072",
-      "rsa_4096": "RSA 4096",
-      "ec_p256": "EC P-256",
-      "ec_p384": "EC P-384 (recommended)"
-    }
+  "blocked_asns": {
+    "title": "ASNs bloqueadas",
+    "hint": "Bloqueie IPs públicos cujo ASN (sistema autônomo) esteja na lista. Requer o banco DB-IP ASN Lite (baixado com a atualização GeoIP). ASNs desconhecidos são permitidos.",
+    "placeholder": "ASN, ex. 13335 ou AS13335"
   }
 }

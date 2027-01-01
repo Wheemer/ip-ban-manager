@@ -72,11 +72,6 @@
     "hint": "Hallitut IPv4-/IPv6-CIDR- tai jokeriverkot, joita valvotaan kirjoittamatta alueita ip_bans.yaml-tiedostoon.",
     "placeholder": "CIDR- tai jokeriverkko"
   },
-  "blocked_asns": {
-    "title": "Estetyt ASN",
-    "hint": "Estä julkiset IP-osoitteet, joiden ASN (autonominen järjestelmä) on listalla. Vaatii DB-IP ASN Lite -tietokannan (ladattu GeoIP-päivityksessä). Tuntemattomat ASN sallitaan.",
-    "placeholder": "ASN, esim. 13335 tai AS13335"
-  },
   "silenced_logins": {
     "title": "Mykistetyt sallittujen kirjautumisten ilmoitukset",
     "hint": "Osoitteet, joille sallittujen kirjautumisten hälytykset on mykistetty."
@@ -134,19 +129,19 @@
     "upload_confirm": "Lähetetäänkö {filename} ja korvataanko nykyiset IP Ban Manager -asetukset ja tarkat IP-estot?"
   },
   "geoip": {
+    "update_available": "Päivitys saatavilla",
+    "auto_update": "Päivitä GeoIP-tietokanta automaattisesti",
+    "auto_update_hint": "Asenna uudet DB-IP City- ja ASN-julkaisut taustalla ensimmäisen latauksen jälkeen.",
     "title": "GeoIP-tietokanta",
     "not_installed": "Ei asennettu",
     "installed": "Asennettu - {date}",
-    "asn_installed": "ASN-tietokanta asennettu - {date}",
-    "asn_not_installed": "ASN-tietokantaa ei ole asennettu",
     "download_hint": "Ota GeoIP käyttöön ja Käytä lataamaan",
     "attribution": "Sijaintitiedot:",
     "download": "Lataa",
     "downloading": "Ladataan GeoIP-tietokantaa...",
     "update": "Päivitä",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
-    "auto_update_hint": "Asenna uudet DB-IP City- ja ASN-julkaisut taustalla ensimmäisen latauksen jälkeen."
+    "asn_installed": "ASN-tietokanta asennettu - {date}",
+    "asn_not_installed": "ASN-tietokantaa ei ole asennettu"
   },
   "regional_thresholds": {
     "title": "Alueelliset kirjautumiskiellot",
@@ -218,11 +213,11 @@
     "title": "Saapuva liikenne",
     "hint": "Yksi yhteenveto kutakin lähde-IP:tä kohden. Home Assistantin ja Nginx Proxy Managerin pyynnöt yhdistetään.",
     "npm_error": "Nginx Proxy Managerin toiminta ei ole saatavilla: {error}",
-    "none": "Ei viimeaikaista toimintaa.",
+    "none": "Ei saapuvaa toimintaa.",
     "request_count": "Pyynnöt: {count}",
     "retention": "Historia säilytetään {hours} tuntia.",
     "clear": "Tyhjennä historia",
-    "clear_confirm": "Tyhjennetäänkö tallennettu historia? Viimeaikainen toiminta jää näkyviin.",
+    "clear_confirm": "Tyhjennetäänkö tallennettu toimintohistoria?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
@@ -242,21 +237,9 @@
     "continue": "Jatka",
     "dismiss": "Sulje"
   },
-  "link_certificate": {
-    "title": "Home Assistant Link client certificate",
-    "intro": "Create and import a certificate on each device before enabling the requirement.",
-    "generate": "Generate device certificate",
-    "generating": "Generating certificate...",
-    "ready": "Device certificate ready.",
-    "key_profile_label": "CA and device key type",
-    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
-    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
-    "profiles": {
-      "rsa_2048": "RSA 2048 (legacy default)",
-      "rsa_3072": "RSA 3072",
-      "rsa_4096": "RSA 4096",
-      "ec_p256": "EC P-256",
-      "ec_p384": "EC P-384 (recommended)"
-    }
+  "blocked_asns": {
+    "title": "Estetyt ASN",
+    "hint": "Estä julkiset IP-osoitteet, joiden ASN (autonominen järjestelmä) on listalla. Vaatii DB-IP ASN Lite -tietokannan (ladattu GeoIP-päivityksessä). Tuntemattomat ASN sallitaan.",
+    "placeholder": "ASN, esim. 13335 tai AS13335"
   }
 }

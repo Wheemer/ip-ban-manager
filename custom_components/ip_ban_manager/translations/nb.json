@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Import Allowed IPs from Ban Allowlist",
-        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
+        "title": "Importer tillatte IP-adresser",
+        "description": "Tillatte IP-adresser: {allowed_ips}. Merk av for å kopiere dem, eller la feltet stå tomt for å starte på nytt. Ban Allowlist endres ikke.",
         "data": {
-          "confirm_import": "Copy these Allowed IPs"
+          "confirm_import": "Kopier disse tillatte IP-adressene"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
+      "invalid_legacy_allowlist": "Den gamle listen inneholder en ugyldig oppføring. Start på nytt og legg inn IP-adressene manuelt.",
       "already_configured": "IP Ban Manager er allerede konfigurert.",
       "unsafe_allowlist_network": "Den importerte tillatte listen inneholder et element som ville ha stolt på alle IP-adresser."
     }
@@ -96,9 +96,6 @@
     "invalid_network": {
       "message": "{network} er ikke en gyldig IP-adresse, CIDR-nettverk eller jokernettverk."
     },
-    "invalid_asn": {
-      "message": "{asn} er ikke et gyldig autonomt systemnummer."
-    },
     "ip_address_allowlisted": {
       "message": "{ip_address} står på tillatt liste og ble ikke utestengt."
     },
@@ -116,12 +113,15 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Sett confirm til true før du fjerner alle IP-utestengelser."
+    },
+    "invalid_asn": {
+      "message": "{asn} er ikke et gyldig autonomt systemnummer."
     }
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Remove the old Ban Allowlist integration",
-      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
+      "title": "Fjern den gamle Ban Allowlist-integrasjonen",
+      "description": "Se over de tillatte IP-adressene, fjern Ban Allowlist fra Enheter og tjenester, og avinstaller den i HACS eller fjern den manuelt installerte mappen. Start Home Assistant på nytt."
     },
     "ip_ban_disabled": {
       "title": "Aktiver HTTP IP-utestengelse",
@@ -133,7 +133,7 @@
     },
     "legacy_yaml_present": {
       "title": "Fjern gammel ban_allowlist-YAML",
-      "description": "IP Ban Manager har allerede importert de gamle `ban_allowlist:`-YAML-innstillingene til UI-konfigurasjonsoppføringen.\n\nFjern den gamle `ban_allowlist:`-blokken fra `configuration.yaml`, og start Home Assistant på nytt. Integrasjonen fortsetter å bruke de importerte UI-innstillingene."
+      "description": "Fjern den gamle `ban_allowlist:`-blokken fra `configuration.yaml`, og start Home Assistant på nytt."
     },
     "legacy_folder_cleanup_failed": {
       "title": "Legacy-opprydding krever oppmerksomhet",
@@ -144,8 +144,8 @@
       "description": "IP Ban Manager fant ett eller flere oppsettsproblemer som kan påvirke live utestengelsesadministrasjon:\n\n{issues}\n\nÅpne IP Ban Manager-panelet etter at du har rettet disse for å oppdatere helsesjekken."
     },
     "link_certificate_setup": {
-      "title": "Finish setting up Home Assistant Link client certificates",
-      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
+      "title": "Fullfør oppsettet av klientsertifikater for Home Assistant Link",
+      "description": "Link-unntaket er aktivt, men ekstern tilgang krever ikke klientsertifikater. Registrer en enhet og aktiver kravet i HTTP-innstillingene, eller slå av unntaket."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · Forespørselen mislyktes.",
@@ -171,7 +171,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost (127.0.0.1 and ::1)",
+        "localhost": "Localhost 127.0.0.1",
         "local_network": "Oppdaget(e) lokale nettverk"
       }
     }
@@ -191,10 +191,10 @@
         "name": "Mislykkede innloggingskilder"
       },
       "public_region_lock_regions": {
-        "name": "Public Region Lock regions"
+        "name": "Regioner for offentlig regionlås"
       },
       "enrolled_certificate_devices": {
-        "name": "Enrolled certificate devices"
+        "name": "Registrerte sertifikatenheter"
       },
       "blocked_asns": {
         "name": "Blokkerte ASN"

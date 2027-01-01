@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Import Allowed IPs from Ban Allowlist",
-        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
+        "title": "匯入允許的 IP 位址",
+        "description": "允許的 IP 位址：{allowed_ips}。勾選即可複製這些位址，或保持未勾選以重新設定。Ban Allowlist 不會變更。",
         "data": {
-          "confirm_import": "Copy these Allowed IPs"
+          "confirm_import": "複製這些允許的 IP 位址"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
+      "invalid_legacy_allowlist": "舊清單含有無效項目。請重新設定並手動輸入 IP 位址。",
       "already_configured": "IP Ban Manager 已設定。",
       "unsafe_allowlist_network": "匯入的白名單包含一个会信任所有 IP 地址的條目。"
     }
@@ -96,9 +96,6 @@
     "invalid_network": {
       "message": "{network} 不是有效的 IP 地址、CIDR 網絡或通配符網絡。"
     },
-    "invalid_asn": {
-      "message": "{asn} 不是有效的自治系統號。"
-    },
     "ip_address_allowlisted": {
       "message": "{ip_address} 在白名單中，因此未被封鎖。"
     },
@@ -116,12 +113,15 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "在清除所有 IP 封鎖之前，請將 confirm 設置為 true。"
+    },
+    "invalid_asn": {
+      "message": "{asn} 不是有效的自治系統號。"
     }
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Remove the old Ban Allowlist integration",
-      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
+      "title": "移除舊版 Ban Allowlist 整合",
+      "description": "檢查允許的 IP 位址，從「裝置與服務」移除 Ban Allowlist，再透過 HACS 解除安裝，或刪除手動安裝的資料夾。重新啟動 Home Assistant。"
     },
     "ip_ban_disabled": {
       "title": "啟用 HTTP IP 封鎖",
@@ -133,7 +133,7 @@
     },
     "legacy_yaml_present": {
       "title": "移除舊的 ban_allowlist YAML",
-      "description": "IP Ban Manager 已將舊的 `ban_allowlist:` YAML 設置匯入 UI 設定條目。\n\n請從 `configuration.yaml` 中移除舊的 `ban_allowlist:` 塊，然后重新啟動 Home Assistant。集成將继续使用已匯入的 UI 設置。"
+      "description": "請從 `configuration.yaml` 中移除舊的 `ban_allowlist:` 塊，然后重新啟動 Home Assistant。"
     },
     "legacy_folder_cleanup_failed": {
       "title": "舊版清理需要關注",
@@ -144,8 +144,8 @@
       "description": "IP Ban Manager 發現一个或多个可能影響實時封鎖管理的設置問題：\n\n{issues}\n\n修複這些問題后，請打開 IP Ban Manager 面板以刷新健康檢查。"
     },
     "link_certificate_setup": {
-      "title": "Finish setting up Home Assistant Link client certificates",
-      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
+      "title": "完成 Home Assistant Link 用戶端憑證設定",
+      "description": "Link 例外已啟用，但遠端存取尚未要求用戶端憑證。請註冊裝置並在 HTTP 設定中啟用憑證要求，或關閉此例外。"
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · 請求失敗。",
@@ -171,7 +171,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost (127.0.0.1 and ::1)",
+        "localhost": "Localhost 127.0.0.1",
         "local_network": "偵測到的本地網絡"
       }
     }
@@ -191,10 +191,10 @@
         "name": "登入失敗來源"
       },
       "public_region_lock_regions": {
-        "name": "Public Region Lock regions"
+        "name": "公共區域鎖定的地區"
       },
       "enrolled_certificate_devices": {
-        "name": "Enrolled certificate devices"
+        "name": "已登記的憑證裝置"
       },
       "blocked_asns": {
         "name": "已封鎖的網絡 (ASN)"

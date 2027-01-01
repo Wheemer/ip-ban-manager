@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Import Allowed IPs from Ban Allowlist",
-        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
+        "title": "Erlaubte IP-Adressen importieren",
+        "description": "Erlaubte IP-Adressen: {allowed_ips}. Aktiviere das Kontrollkästchen, um sie zu kopieren, oder lasse es für eine Neueinrichtung leer. Ban Allowlist bleibt unverändert.",
         "data": {
-          "confirm_import": "Copy these Allowed IPs"
+          "confirm_import": "Diese erlaubten IP-Adressen kopieren"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
+      "invalid_legacy_allowlist": "Die alte Liste enthält einen ungültigen Eintrag. Beginne neu und trage die IP-Adressen manuell ein.",
       "already_configured": "IP Ban Manager ist bereits konfiguriert.",
       "unsafe_allowlist_network": "Die importierte Allowlist enthält einen Eintrag, der jeder IP-Adresse vertrauen würde."
     }
@@ -96,9 +96,6 @@
     "invalid_network": {
       "message": "{network} ist keine gültige IP-Adresse, kein CIDR-Netzwerk und kein Platzhalternetzwerk."
     },
-    "invalid_asn": {
-      "message": "{asn} ist keine gültige Autonomous-System-Nummer."
-    },
     "ip_address_allowlisted": {
       "message": "{ip_address} steht auf der Allowlist und wurde nicht gesperrt."
     },
@@ -116,12 +113,15 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Setzen Sie confirm auf true, bevor Sie alle IP-Sperren löschen."
+    },
+    "invalid_asn": {
+      "message": "{asn} ist keine gültige Autonomous-System-Nummer."
     }
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Remove the old Ban Allowlist integration",
-      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
+      "title": "Alte Ban Allowlist-Integration entfernen",
+      "description": "Prüfe die erlaubten IP-Adressen, entferne Ban Allowlist unter Geräte und Dienste und deinstalliere sie in HACS oder entferne ihren manuell installierten Ordner. Starte Home Assistant neu."
     },
     "ip_ban_disabled": {
       "title": "HTTP-IP-Sperren aktivieren",
@@ -133,7 +133,7 @@
     },
     "legacy_yaml_present": {
       "title": "Altes ban_allowlist-YAML entfernen",
-      "description": "IP Ban Manager hat die alten `ban_allowlist:`-YAML-Einstellungen bereits in den UI-Konfigurationseintrag importiert.\n\nEntfernen Sie den alten `ban_allowlist:`-Block aus `configuration.yaml` und starten Sie Home Assistant neu. Die Integration verwendet weiterhin die importierten UI-Einstellungen."
+      "description": "Entfernen Sie den alten `ban_allowlist:`-Block aus `configuration.yaml` und starten Sie Home Assistant neu."
     },
     "legacy_folder_cleanup_failed": {
       "title": "Legacy-Bereinigung erfordert Aufmerksamkeit",
@@ -144,8 +144,8 @@
       "description": "IP Ban Manager hat ein oder mehrere Setup-Probleme gefunden, die die Live-Sperrverwaltung beeinträchtigen können:\n\n{issues}\n\nÖffnen Sie nach der Behebung das IP-Ban-Manager-Panel, um die Integritätsprüfung zu aktualisieren."
     },
     "link_certificate_setup": {
-      "title": "Finish setting up Home Assistant Link client certificates",
-      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
+      "title": "Einrichtung der Home Assistant Link-Clientzertifikate abschließen",
+      "description": "Die Link-Ausnahme ist aktiv, aber der Fernzugriff erfordert keine Clientzertifikate. Registriere ein Gerät und aktiviere die Anforderung in den HTTP-Einstellungen oder deaktiviere die Ausnahme."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · Anfrage fehlgeschlagen.",
@@ -171,7 +171,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost (127.0.0.1 and ::1)",
+        "localhost": "Localhost 127.0.0.1",
         "local_network": "Erkannte lokale Netzwerk(e)"
       }
     }
@@ -191,10 +191,10 @@
         "name": "Fehlgeschlagene Login-Quellen"
       },
       "public_region_lock_regions": {
-        "name": "Public Region Lock regions"
+        "name": "Regionen der öffentlichen Regionssperre"
       },
       "enrolled_certificate_devices": {
-        "name": "Enrolled certificate devices"
+        "name": "Registrierte Zertifikatsgeräte"
       },
       "blocked_asns": {
         "name": "Blockierte ASNs"

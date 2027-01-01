@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Import Allowed IPs from Ban Allowlist",
-        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
+        "title": "Importă adresele IP permise",
+        "description": "Adrese IP permise: {allowed_ips}. Bifează caseta pentru a le copia sau las-o nebifată pentru a începe de la zero. Ban Allowlist rămâne neschimbată.",
         "data": {
-          "confirm_import": "Copy these Allowed IPs"
+          "confirm_import": "Copiază aceste adrese IP permise"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
+      "invalid_legacy_allowlist": "Lista veche conține o intrare nevalidă. Începe de la zero și introdu manual adresele IP.",
       "already_configured": "IP Ban Manager este deja configurat.",
       "unsafe_allowlist_network": "Lista permisă importată conține o intrare care ar avea încredere în fiecare adresă IP."
     }
@@ -96,9 +96,6 @@
     "invalid_network": {
       "message": "{network} nu este o adresă IP, rețea CIDR sau rețea wildcard validă."
     },
-    "invalid_asn": {
-      "message": "{asn} nu este un număr de sistem autonom valid."
-    },
     "ip_address_allowlisted": {
       "message": "{ip_address} este pe lista permisă, deci nu a fost interzisă."
     },
@@ -116,12 +113,15 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Setează confirm la true înainte de a șterge toate interdicțiile IP."
+    },
+    "invalid_asn": {
+      "message": "{asn} nu este un număr de sistem autonom valid."
     }
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Remove the old Ban Allowlist integration",
-      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
+      "title": "Elimină integrarea veche Ban Allowlist",
+      "description": "Verifică adresele IP permise, elimină Ban Allowlist din Dispozitive și servicii și dezinstaleaz-o din HACS sau șterge folderul instalat manual. Repornește Home Assistant."
     },
     "ip_ban_disabled": {
       "title": "Activează interdicțiile IP HTTP",
@@ -133,7 +133,7 @@
     },
     "legacy_yaml_present": {
       "title": "Elimină YAML-ul vechi ban_allowlist",
-      "description": "IP Ban Manager a importat deja setările vechi `ban_allowlist:` YAML în intrarea de configurare UI.\n\nElimină blocul vechi `ban_allowlist:` din `configuration.yaml`, apoi repornește Home Assistant. Integrarea va continua să folosească setările UI importate."
+      "description": "Elimină blocul vechi `ban_allowlist:` din `configuration.yaml`, apoi repornește Home Assistant."
     },
     "legacy_folder_cleanup_failed": {
       "title": "Curățarea legacy necesită atenție",
@@ -144,8 +144,8 @@
       "description": "IP Ban Manager a găsit una sau mai multe probleme de configurare care pot afecta gestionarea interdicțiilor live:\n\n{issues}\n\nDeschide panoul IP Ban Manager după remediere pentru a reîmprospăta verificarea stării."
     },
     "link_certificate_setup": {
-      "title": "Finish setting up Home Assistant Link client certificates",
-      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
+      "title": "Finalizează configurarea certificatelor de client pentru Home Assistant Link",
+      "description": "Excepția Link este activă, dar accesul de la distanță nu necesită certificate de client. Înregistrează un dispozitiv și activează cerința în setările HTTP sau dezactivează excepția."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · Cererea a eșuat.",
@@ -171,7 +171,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost (127.0.0.1 and ::1)",
+        "localhost": "Localhost 127.0.0.1",
         "local_network": "Rețea/rețele locală(e) detectată(e)"
       }
     }
@@ -191,10 +191,10 @@
         "name": "Surse de autentificare eșuate"
       },
       "public_region_lock_regions": {
-        "name": "Public Region Lock regions"
+        "name": "Regiuni pentru blocarea regională publică"
       },
       "enrolled_certificate_devices": {
-        "name": "Enrolled certificate devices"
+        "name": "Dispozitive cu certificat înscrise"
       },
       "blocked_asns": {
         "name": "ASN blocate"

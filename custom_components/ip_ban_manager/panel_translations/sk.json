@@ -72,11 +72,6 @@
     "hint": "Spravované IPv4/IPv6 CIDR alebo zástupné siete, vynucované bez zápisu rozsahov do ip_bans.yaml.",
     "placeholder": "CIDR alebo zástupná sieť"
   },
-  "blocked_asns": {
-    "title": "Blokované siete (ASN)",
-    "hint": "Blokujte verejné IP adresy, ktorých ASN (autonómny systém) je v zozname. Vyžaduje databázu DB-IP ASN Lite (stiahnutú pri aktualizácii GeoIP). Neznáme ASN sú povolené.",
-    "placeholder": "ASN, napr. 13335 alebo AS13335"
-  },
   "silenced_logins": {
     "title": "Stlmené upozornenia na prihlásenia zo zoznamu povolených",
     "hint": "Adresy stlmené z upozornení na prihlásenia zo zoznamu povolených."
@@ -134,19 +129,19 @@
     "upload_confirm": "Nahrať {filename} a nahradiť aktuálne nastavenia IP Ban Manager a presné IP zákazy?"
   },
   "geoip": {
+    "update_available": "Dostupná aktualizácia",
+    "auto_update": "Automaticky aktualizovať databázu GeoIP",
+    "auto_update_hint": "Po prvom stiahnutí inštalujte nové vydania DB-IP City a ASN na pozadí.",
     "title": "GeoIP databáza",
     "not_installed": "Nie je nainštalovaná",
     "installed": "Nainštalovaná - {date}",
-    "asn_installed": "Databáza ASN nainštalovaná - {date}",
-    "asn_not_installed": "Databáza ASN nie je nainštalovaná",
     "download_hint": "Povoľte GeoIP a Použiť na stiahnutie",
     "attribution": "Údaje o polohe:",
     "download": "Stiahnuť",
     "downloading": "Sťahuje sa databáza GeoIP...",
     "update": "Aktualizovať",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
-    "auto_update_hint": "Po prvom stiahnutí inštalujte nové vydania DB-IP City a ASN na pozadí."
+    "asn_installed": "Databáza ASN nainštalovaná - {date}",
+    "asn_not_installed": "Databáza ASN nie je nainštalovaná"
   },
   "regional_thresholds": {
     "title": "Regionálne zákazy prihlásenia",
@@ -218,11 +213,11 @@
     "title": "Prichádzajúca aktivita",
     "hint": "Jeden súhrn pre každú zdrojovú IP. Požiadavky Home Assistant a Nginx Proxy Manager sa spájajú.",
     "npm_error": "Aktivita Nginx Proxy Manager nie je dostupná: {error}",
-    "none": "Žiadna nedávna aktivita.",
+    "none": "Žiadna prichádzajúca aktivita.",
     "request_count": "Požiadavky: {count}",
     "retention": "História sa uchováva {hours} hodín.",
     "clear": "Vymazať históriu",
-    "clear_confirm": "Vymazať uloženú históriu? Nedávna aktivita zostane viditeľná.",
+    "clear_confirm": "Vymazať uloženú históriu aktivity?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
@@ -242,21 +237,9 @@
     "continue": "Pokračovať",
     "dismiss": "Zavrieť"
   },
-  "link_certificate": {
-    "title": "Home Assistant Link client certificate",
-    "intro": "Create and import a certificate on each device before enabling the requirement.",
-    "generate": "Generate device certificate",
-    "generating": "Generating certificate...",
-    "ready": "Device certificate ready.",
-    "key_profile_label": "CA and device key type",
-    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
-    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
-    "profiles": {
-      "rsa_2048": "RSA 2048 (legacy default)",
-      "rsa_3072": "RSA 3072",
-      "rsa_4096": "RSA 4096",
-      "ec_p256": "EC P-256",
-      "ec_p384": "EC P-384 (recommended)"
-    }
+  "blocked_asns": {
+    "title": "Blokované siete (ASN)",
+    "hint": "Blokujte verejné IP adresy, ktorých ASN (autonómny systém) je v zozname. Vyžaduje databázu DB-IP ASN Lite (stiahnutú pri aktualizácii GeoIP). Neznáme ASN sú povolené.",
+    "placeholder": "ASN, napr. 13335 alebo AS13335"
   }
 }

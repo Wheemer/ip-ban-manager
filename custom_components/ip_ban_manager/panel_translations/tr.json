@@ -72,11 +72,6 @@
     "hint": "Yönetilen IPv4/IPv6 CIDR veya joker ağlar, aralıkları ip_bans.yaml dosyasına yazmadan uygulanır.",
     "placeholder": "CIDR veya joker ağ"
   },
-  "blocked_asns": {
-    "title": "Engellenen ASNlar",
-    "hint": "ASN'si (otonom sistem) listede olan genel IP'leri engelleyin. DB-IP ASN Lite veritabanı gerekir (GeoIP güncellemesiyle indirilir). Bilinmeyen ASN'lere izin verilir.",
-    "placeholder": "ASN, örn. 13335 veya AS13335"
-  },
   "silenced_logins": {
     "title": "Sessize alınmış allowlist giriş bildirimleri",
     "hint": "Allowlist giriş uyarılarından sessize alınmış adresler."
@@ -134,19 +129,19 @@
     "upload_confirm": "{filename} yüklensin ve mevcut IP Ban Manager ayarları ile tam IP yasakları değiştirilsin mi?"
   },
   "geoip": {
+    "update_available": "Güncelleme mevcut",
+    "auto_update": "GeoIP veritabanını otomatik güncelle",
+    "auto_update_hint": "İlk indirmeden sonra yeni DB-IP City ve ASN sürümlerini arka planda kurun.",
     "title": "GeoIP veritabanı",
     "not_installed": "Kurulu değil",
     "installed": "Kurulu - {date}",
-    "asn_installed": "ASN veritabanı kurulu - {date}",
-    "asn_not_installed": "ASN veritabanı kurulu değil",
     "download_hint": "GeoIP'yi etkinleştirin ve indirmek için Uygula'ya basın",
     "attribution": "Konum verileri:",
     "download": "İndir",
     "downloading": "GeoIP veritabanı indiriliyor...",
     "update": "Güncelle",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
-    "auto_update_hint": "İlk indirmeden sonra yeni DB-IP City ve ASN sürümlerini arka planda kurun."
+    "asn_installed": "ASN veritabanı kurulu - {date}",
+    "asn_not_installed": "ASN veritabanı kurulu değil"
   },
   "regional_thresholds": {
     "title": "Bölgesel giriş yasakları",
@@ -218,11 +213,11 @@
     "title": "Gelen etkinlik",
     "hint": "Her kaynak IP için bir özet gösterilir. Home Assistant ve Nginx Proxy Manager istekleri birleştirilir.",
     "npm_error": "Nginx Proxy Manager etkinliği kullanılamıyor: {error}",
-    "none": "Son etkinlik yok.",
+    "none": "Gelen etkinlik yok.",
     "request_count": "İstekler: {count}",
     "retention": "Geçmiş {hours} saat saklanır.",
     "clear": "Geçmişi temizle",
-    "clear_confirm": "Kayıtlı geçmiş temizlensin mi? Son etkinlik görünür kalacaktır.",
+    "clear_confirm": "Kayıtlı etkinlik geçmişi silinsin mi?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
@@ -242,21 +237,9 @@
     "continue": "Devam et",
     "dismiss": "Kapat"
   },
-  "link_certificate": {
-    "title": "Home Assistant Link client certificate",
-    "intro": "Create and import a certificate on each device before enabling the requirement.",
-    "generate": "Generate device certificate",
-    "generating": "Generating certificate...",
-    "ready": "Device certificate ready.",
-    "key_profile_label": "CA and device key type",
-    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
-    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
-    "profiles": {
-      "rsa_2048": "RSA 2048 (legacy default)",
-      "rsa_3072": "RSA 3072",
-      "rsa_4096": "RSA 4096",
-      "ec_p256": "EC P-256",
-      "ec_p384": "EC P-384 (recommended)"
-    }
+  "blocked_asns": {
+    "title": "Engellenen ASNlar",
+    "hint": "ASN'si (otonom sistem) listede olan genel IP'leri engelleyin. DB-IP ASN Lite veritabanı gerekir (GeoIP güncellemesiyle indirilir). Bilinmeyen ASN'lere izin verilir.",
+    "placeholder": "ASN, örn. 13335 veya AS13335"
   }
 }

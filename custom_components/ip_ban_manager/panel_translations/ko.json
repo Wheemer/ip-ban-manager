@@ -72,11 +72,6 @@
     "hint": "관리되는 IPv4/IPv6 CIDR 또는 와일드카드 네트워크로, ip_bans.yaml에 범위를 기록하지 않고 적용됩니다.",
     "placeholder": "CIDR 또는 와일드카드 네트워크"
   },
-  "blocked_asns": {
-    "title": "차단된 네트워크 (ASN)",
-    "hint": "목록에 있는 ASN(자율 시스템)의 공인 IP를 차단합니다. DB-IP ASN Lite 데이터베이스가 필요합니다(GeoIP 업데이트 시 다운로드). 알 수 없는 ASN은 허용됩니다.",
-    "placeholder": "ASN, 예: 13335 또는 AS13335"
-  },
   "silenced_logins": {
     "title": "음소거된 허용 목록 로그인 알림",
     "hint": "허용 목록 로그인 알림이 음소거된 주소입니다."
@@ -134,19 +129,19 @@
     "upload_confirm": "{filename}을(를) 업로드하고 현재 IP Ban Manager 설정 및 정확한 IP 차단을 교체할까요?"
   },
   "geoip": {
+    "update_available": "업데이트 사용 가능",
+    "auto_update": "GeoIP 데이터베이스 자동 업데이트",
+    "auto_update_hint": "첫 다운로드 후 DB-IP City 및 ASN 새 버전을 백그라운드에서 설치합니다.",
     "title": "GeoIP 데이터베이스",
     "not_installed": "설치되지 않음",
     "installed": "설치됨 - {date}",
-    "asn_installed": "ASN 데이터베이스 설치됨 - {date}",
-    "asn_not_installed": "ASN 데이터베이스 미설치",
     "download_hint": "GeoIP를 활성화하고 적용하여 다운로드",
     "attribution": "위치 데이터:",
     "download": "다운로드",
     "downloading": "GeoIP 데이터베이스 다운로드 중...",
     "update": "업데이트",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
-    "auto_update_hint": "첫 다운로드 후 DB-IP City 및 ASN 새 버전을 백그라운드에서 설치합니다."
+    "asn_installed": "ASN 데이터베이스 설치됨 - {date}",
+    "asn_not_installed": "ASN 데이터베이스 미설치"
   },
   "regional_thresholds": {
     "title": "지역 로그인 금지",
@@ -218,11 +213,11 @@
     "title": "수신 활동",
     "hint": "출발지 IP별로 요약합니다. Home Assistant와 Nginx Proxy Manager 요청을 합쳐 표시합니다.",
     "npm_error": "Nginx Proxy Manager 활동을 사용할 수 없습니다: {error}",
-    "none": "최근 활동이 없습니다.",
+    "none": "수신 활동이 없습니다.",
     "request_count": "요청: {count}",
     "retention": "기록은 {hours}시간 동안 보관됩니다.",
     "clear": "기록 지우기",
-    "clear_confirm": "저장된 기록을 지울까요? 최근 활동은 계속 표시됩니다.",
+    "clear_confirm": "저장된 활동 기록을 지우시겠습니까?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
@@ -242,21 +237,9 @@
     "continue": "계속",
     "dismiss": "닫기"
   },
-  "link_certificate": {
-    "title": "Home Assistant Link client certificate",
-    "intro": "Create and import a certificate on each device before enabling the requirement.",
-    "generate": "Generate device certificate",
-    "generating": "Generating certificate...",
-    "ready": "Device certificate ready.",
-    "key_profile_label": "CA and device key type",
-    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
-    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
-    "profiles": {
-      "rsa_2048": "RSA 2048 (legacy default)",
-      "rsa_3072": "RSA 3072",
-      "rsa_4096": "RSA 4096",
-      "ec_p256": "EC P-256",
-      "ec_p384": "EC P-384 (recommended)"
-    }
+  "blocked_asns": {
+    "title": "차단된 네트워크 (ASN)",
+    "hint": "목록에 있는 ASN(자율 시스템)의 공인 IP를 차단합니다. DB-IP ASN Lite 데이터베이스가 필요합니다(GeoIP 업데이트 시 다운로드). 알 수 없는 ASN은 허용됩니다.",
+    "placeholder": "ASN, 예: 13335 또는 AS13335"
   }
 }

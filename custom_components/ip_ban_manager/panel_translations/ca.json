@@ -72,11 +72,6 @@
     "hint": "Xarxes CIDR o comodí IPv4/IPv6 gestionades, aplicades sense escriure rangs a ip_bans.yaml.",
     "placeholder": "Xarxa CIDR o comodí"
   },
-  "blocked_asns": {
-    "title": "ASN bloquejades",
-    "hint": "Bloquegeu IP públiques el cui ASN (sistema autònom) és a la llista. Requereix la base de dades DB-IP ASN Lite (baixada amb l'actualització GeoIP). Els ASN desconeguts es permeten.",
-    "placeholder": "ASN, p. ex. 13335 o AS13335"
-  },
   "silenced_logins": {
     "title": "Notificacions silenciades d'inici de sessió a la llista permesa",
     "hint": "Adreces silenciades de les alertes d'inici de sessió a la llista permesa."
@@ -134,19 +129,19 @@
     "upload_confirm": "Pujar {filename} i substituir la configuració actual d'IP Ban Manager i els bloquejos IP exactes?"
   },
   "geoip": {
+    "update_available": "Actualització disponible",
+    "auto_update": "Actualitza automàticament la base de dades GeoIP",
+    "auto_update_hint": "Instal·leu edicions DB-IP City i ASN en segon pla després de la primera baixada.",
     "title": "Base de dades GeoIP",
     "not_installed": "No instal·lada",
     "installed": "Instal·lada - {date}",
-    "asn_installed": "Base de dades ASN instal·lada - {date}",
-    "asn_not_installed": "Base de dades ASN no instal·lada",
     "download_hint": "Activa GeoIP i Aplica per descarregar",
     "attribution": "Dades d'ubicació:",
     "download": "Descarregar",
     "downloading": "S'està baixant la base de dades GeoIP...",
     "update": "Actualitza",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
-    "auto_update_hint": "Instal·leu edicions DB-IP City i ASN en segon pla després de la primera baixada."
+    "asn_installed": "Base de dades ASN instal·lada - {date}",
+    "asn_not_installed": "Base de dades ASN no instal·lada"
   },
   "regional_thresholds": {
     "title": "Prohibicions regionals d'inici de sessió",
@@ -218,11 +213,11 @@
     "title": "Activitat entrant",
     "hint": "Un resum per IP d’origen. Es combinen les peticions de Home Assistant i Nginx Proxy Manager.",
     "npm_error": "L’activitat de Nginx Proxy Manager no està disponible: {error}",
-    "none": "No hi ha activitat recent.",
+    "none": "Cap activitat d'entrada.",
     "request_count": "Peticions: {count}",
     "retention": "L’historial es conserva durant {hours} hores.",
     "clear": "Esborra l’historial",
-    "clear_confirm": "Voleu esborrar l’historial desat? L’activitat recent continuarà visible.",
+    "clear_confirm": "Voleu esborrar l'historial d'activitat desat?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
@@ -242,21 +237,9 @@
     "continue": "Continua",
     "dismiss": "Tanca"
   },
-  "link_certificate": {
-    "title": "Home Assistant Link client certificate",
-    "intro": "Create and import a certificate on each device before enabling the requirement.",
-    "generate": "Generate device certificate",
-    "generating": "Generating certificate...",
-    "ready": "Device certificate ready.",
-    "key_profile_label": "CA and device key type",
-    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
-    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
-    "profiles": {
-      "rsa_2048": "RSA 2048 (legacy default)",
-      "rsa_3072": "RSA 3072",
-      "rsa_4096": "RSA 4096",
-      "ec_p256": "EC P-256",
-      "ec_p384": "EC P-384 (recommended)"
-    }
+  "blocked_asns": {
+    "title": "ASN bloquejades",
+    "hint": "Bloquegeu IP públiques el cui ASN (sistema autònom) és a la llista. Requereix la base de dades DB-IP ASN Lite (baixada amb l'actualització GeoIP). Els ASN desconeguts es permeten.",
+    "placeholder": "ASN, p. ex. 13335 o AS13335"
   }
 }

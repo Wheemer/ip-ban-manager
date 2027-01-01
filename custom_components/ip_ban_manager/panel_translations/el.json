@@ -72,11 +72,6 @@
     "hint": "Διαχειριζόμενα δίκτυα CIDR ή μπαλαντέρ IPv4/IPv6, χωρίς εγγραφή εύρους στο ip_bans.yaml.",
     "placeholder": "Δίκτυο CIDR ή μπαλαντέρ"
   },
-  "blocked_asns": {
-    "title": "Αποκλεισμένα ASN",
-    "hint": "Αποκλείστε δημόσιες IP των οποίων το ASN (αυτόνομο σύστημα) είναι στη λίστα. Απαιτεί τη βάση DB-IP ASN Lite (λήψη με ενημέρωση GeoIP). Άγνωστα ASN επιτρέπονται.",
-    "placeholder": "ASN, π.χ. 13335 ή AS13335"
-  },
   "silenced_logins": {
     "title": "Σιγασμένες ειδοποιήσεις σύνδεσης από επιτρεπόμενες IP",
     "hint": "Διευθύνσεις σιγασμένες από ειδοποιήσεις σύνδεσης επιτρεπόμενων IP."
@@ -134,19 +129,19 @@
     "upload_confirm": "Μεταφόρτωση {filename} και αντικατάσταση τρεχουσών ρυθμίσεων IP Ban Manager και ακριβών αποκλεισμών IP;"
   },
   "geoip": {
+    "update_available": "Διαθέσιμη ενημέρωση",
+    "auto_update": "Αυτόματη ενημέρωση της βάσης GeoIP",
+    "auto_update_hint": "Εγκαταστήστε εκδόσεις DB-IP City και ASN στο παρασκήνιο μετά την πρώτη λήψη.",
     "title": "Βάση δεδομένων GeoIP",
     "not_installed": "Δεν είναι εγκατεστημένη",
     "installed": "Εγκατεστημένη - {date}",
-    "asn_installed": "Βάση ASN εγκατεστημένη - {date}",
-    "asn_not_installed": "Η βάση ASN δεν είναι εγκατεστημένη",
     "download_hint": "Ενεργοποιήστε GeoIP και Εφαρμογή για λήψη",
     "attribution": "Δεδομένα τοποθεσίας:",
     "download": "Λήψη",
     "downloading": "Λήψη βάσης δεδομένων GeoIP...",
     "update": "Ενημέρωση",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
-    "auto_update_hint": "Εγκαταστήστε εκδόσεις DB-IP City και ASN στο παρασκήνιο μετά την πρώτη λήψη."
+    "asn_installed": "Βάση ASN εγκατεστημένη - {date}",
+    "asn_not_installed": "Η βάση ASN δεν είναι εγκατεστημένη"
   },
   "regional_thresholds": {
     "title": "Περιφερειακές απαγορεύσεις σύνδεσης",
@@ -218,11 +213,11 @@
     "title": "Εισερχόμενη δραστηριότητα",
     "hint": "Μία σύνοψη ανά IP προέλευσης. Συνδυάζονται τα αιτήματα Home Assistant και Nginx Proxy Manager.",
     "npm_error": "Η δραστηριότητα Nginx Proxy Manager δεν είναι διαθέσιμη: {error}",
-    "none": "Δεν υπάρχει πρόσφατη δραστηριότητα.",
+    "none": "Δεν υπάρχει εισερχόμενη δραστηριότητα.",
     "request_count": "Αιτήματα: {count}",
     "retention": "Το ιστορικό διατηρείται για {hours} ώρες.",
     "clear": "Εκκαθάριση ιστορικού",
-    "clear_confirm": "Να διαγραφεί το αποθηκευμένο ιστορικό; Η πρόσφατη δραστηριότητα θα παραμείνει ορατή.",
+    "clear_confirm": "Να διαγραφεί το αποθηκευμένο ιστορικό δραστηριότητας;",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
@@ -242,21 +237,9 @@
     "continue": "Συνέχεια",
     "dismiss": "Κλείσιμο"
   },
-  "link_certificate": {
-    "title": "Home Assistant Link client certificate",
-    "intro": "Create and import a certificate on each device before enabling the requirement.",
-    "generate": "Generate device certificate",
-    "generating": "Generating certificate...",
-    "ready": "Device certificate ready.",
-    "key_profile_label": "CA and device key type",
-    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
-    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
-    "profiles": {
-      "rsa_2048": "RSA 2048 (legacy default)",
-      "rsa_3072": "RSA 3072",
-      "rsa_4096": "RSA 4096",
-      "ec_p256": "EC P-256",
-      "ec_p384": "EC P-384 (recommended)"
-    }
+  "blocked_asns": {
+    "title": "Αποκλεισμένα ASN",
+    "hint": "Αποκλείστε δημόσιες IP των οποίων το ASN (αυτόνομο σύστημα) είναι στη λίστα. Απαιτεί τη βάση DB-IP ASN Lite (λήψη με ενημέρωση GeoIP). Άγνωστα ASN επιτρέπονται.",
+    "placeholder": "ASN, π.χ. 13335 ή AS13335"
   }
 }

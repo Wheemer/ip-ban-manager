@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Import Allowed IPs from Ban Allowlist",
-        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
+        "title": "Εισαγωγή επιτρεπόμενων IP",
+        "description": "Επιτρεπόμενες IP: {allowed_ips}. Επιλέξτε το πλαίσιο για αντιγραφή ή αφήστε το κενό για νέα ρύθμιση. Το Ban Allowlist παραμένει αμετάβλητο.",
         "data": {
-          "confirm_import": "Copy these Allowed IPs"
+          "confirm_import": "Αντιγραφή αυτών των επιτρεπόμενων IP"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
+      "invalid_legacy_allowlist": "Η παλιά λίστα περιέχει μη έγκυρη καταχώριση. Ξεκινήστε από την αρχή και εισαγάγετε τις IP χειροκίνητα.",
       "already_configured": "Το IP Ban Manager είναι ήδη ρυθμισμένο.",
       "unsafe_allowlist_network": "Η εισαγόμενη λίστα επιτρεπόμενων περιέχει καταχώριση που θα εμπιστευόταν κάθε διεύθυνση IP."
     }
@@ -96,9 +96,6 @@
     "invalid_network": {
       "message": "Το {network} δεν είναι έγκυρη διεύθυνση IP, δίκτυο CIDR ή δίκτυο μπαλαντέρ."
     },
-    "invalid_asn": {
-      "message": "{asn} δεν είναι έγκυρος αριθμός αυτόνομου συστήματος."
-    },
     "ip_address_allowlisted": {
       "message": "Η {ip_address} είναι στην επιτρεπόμενη λίστα, οπότε δεν αποκλείστηκε."
     },
@@ -116,12 +113,15 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Ορίστε confirm σε true πριν εκκαθαρίσετε όλους τους αποκλεισμούς IP."
+    },
+    "invalid_asn": {
+      "message": "{asn} δεν είναι έγκυρος αριθμός αυτόνομου συστήματος."
     }
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Remove the old Ban Allowlist integration",
-      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
+      "title": "Αφαιρέστε την παλιά ενσωμάτωση Ban Allowlist",
+      "description": "Ελέγξτε τις επιτρεπόμενες IP, αφαιρέστε το Ban Allowlist από τις Συσκευές και υπηρεσίες και απεγκαταστήστε το από το HACS ή διαγράψτε τον φάκελο της χειροκίνητης εγκατάστασης. Επανεκκινήστε το Home Assistant."
     },
     "ip_ban_disabled": {
       "title": "Ενεργοποίηση αποκλεισμών IP HTTP",
@@ -133,7 +133,7 @@
     },
     "legacy_yaml_present": {
       "title": "Αφαίρεση παλιού YAML ban_allowlist",
-      "description": "Το IP Ban Manager έχει ήδη εισαγάγει τις παλιές ρυθμίσεις `ban_allowlist:` YAML στην καταχώριση ρύθμισης UI.\n\nΑφαιρέστε το παλιό μπλοκ `ban_allowlist:` από το `configuration.yaml` και επανεκκινήστε το Home Assistant. Η ενσωμάτωση θα συνεχίσει να χρησιμοποιεί τις εισαγμένες ρυθμίσεις UI."
+      "description": "Αφαιρέστε το παλιό μπλοκ `ban_allowlist:` από το `configuration.yaml` και επανεκκινήστε το Home Assistant."
     },
     "legacy_folder_cleanup_failed": {
       "title": "Ο καθαρισμός legacy χρειάζεται προσοχή",
@@ -144,8 +144,8 @@
       "description": "Το IP Ban Manager βρήκε ένα ή περισσότερα προβλήματα ρύθμισης που μπορούν να επηρεάσουν τη ζωντανή διαχείριση αποκλεισμών:\n\n{issues}\n\nΑνοίξτε το πάνελ IP Ban Manager μετά τη διόρθωση για ανανέωση του ελέγχου υγείας."
     },
     "link_certificate_setup": {
-      "title": "Finish setting up Home Assistant Link client certificates",
-      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
+      "title": "Ολοκληρώστε τη ρύθμιση πιστοποιητικών πελάτη του Home Assistant Link",
+      "description": "Η εξαίρεση Link είναι ενεργή, αλλά η απομακρυσμένη πρόσβαση δεν απαιτεί πιστοποιητικά πελάτη. Εγγράψτε μια συσκευή και ενεργοποιήστε την απαίτηση στις ρυθμίσεις HTTP ή απενεργοποιήστε την εξαίρεση."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · Το αίτημα απέτυχε.",
@@ -171,7 +171,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost (127.0.0.1 and ::1)",
+        "localhost": "Localhost 127.0.0.1",
         "local_network": "Εντοπισμένο(α) τοπικό(ά) δίκτυο(α)"
       }
     }
@@ -191,10 +191,10 @@
         "name": "Πηγές αποτυχημένης σύνδεσης"
       },
       "public_region_lock_regions": {
-        "name": "Public Region Lock regions"
+        "name": "Περιοχές δημόσιου κλειδώματος περιοχής"
       },
       "enrolled_certificate_devices": {
-        "name": "Enrolled certificate devices"
+        "name": "Καταχωρισμένες συσκευές πιστοποιητικού"
       },
       "blocked_asns": {
         "name": "Αποκλεισμένα ASN"

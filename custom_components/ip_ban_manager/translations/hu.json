@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Import Allowed IPs from Ban Allowlist",
-        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
+        "title": "Engedélyezett IP-címek importálása",
+        "description": "Engedélyezett IP-címek: {allowed_ips}. Jelölje be a négyzetet a másoláshoz, vagy hagyja üresen az új beállításhoz. A Ban Allowlist változatlan marad.",
         "data": {
-          "confirm_import": "Copy these Allowed IPs"
+          "confirm_import": "Ezen engedélyezett IP-címek másolása"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
+      "invalid_legacy_allowlist": "A régi lista érvénytelen bejegyzést tartalmaz. Kezdje újra, és adja meg az IP-címeket kézzel.",
       "already_configured": "Az IP Ban Manager már be van állítva.",
       "unsafe_allowlist_network": "Az importált engedélyezési lista olyan bejegyzést tartalmaz, amely minden IP-címet megbízhatónak tekintene."
     }
@@ -96,9 +96,6 @@
     "invalid_network": {
       "message": "{network} nem érvényes IP-cím, CIDR-hálózat vagy helyettesítő hálózat."
     },
-    "invalid_asn": {
-      "message": "{asn} nem érvényes autonóm rendszerszám."
-    },
     "ip_address_allowlisted": {
       "message": "{ip_address} az engedélyezési listán van, ezért nem lett tiltva."
     },
@@ -116,12 +113,15 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Állítsa a confirm értékét true-ra az összes IP-tiltás törlése előtt."
+    },
+    "invalid_asn": {
+      "message": "{asn} nem érvényes autonóm rendszerszám."
     }
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Remove the old Ban Allowlist integration",
-      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
+      "title": "Távolítsa el a régi Ban Allowlist integrációt",
+      "description": "Ellenőrizze az engedélyezett IP-címeket, távolítsa el a Ban Allowlistot az Eszközök és szolgáltatások menüből, majd távolítsa el a HACS-ban vagy törölje a kézzel telepített mappát. Indítsa újra a Home Assistantot."
     },
     "ip_ban_disabled": {
       "title": "HTTP IP-tiltás engedélyezése",
@@ -133,7 +133,7 @@
     },
     "legacy_yaml_present": {
       "title": "Régi ban_allowlist YAML eltávolítása",
-      "description": "Az IP Ban Manager már importálta a régi `ban_allowlist:` YAML beállításokat a UI konfigurációs bejegyzésbe.\n\nTávolítsa el a régi `ban_allowlist:` blokkot a `configuration.yaml` fájlból, majd indítsa újra a Home Assistantot. Az integráció továbbra is az importált UI beállításokat használja."
+      "description": "Távolítsa el a régi `ban_allowlist:` blokkot a `configuration.yaml` fájlból, majd indítsa újra a Home Assistantot."
     },
     "legacy_folder_cleanup_failed": {
       "title": "A régi verzió takarítása figyelmet igényel",
@@ -144,8 +144,8 @@
       "description": "Az IP Ban Manager egy vagy több beállítási problémát talált, amelyek befolyásolhatják az élő tiltáskezelést:\n\n{issues}\n\nA javítás után nyissa meg az IP Ban Manager panelt az állapotellenőrzés frissítéséhez."
     },
     "link_certificate_setup": {
-      "title": "Finish setting up Home Assistant Link client certificates",
-      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
+      "title": "Fejezze be a Home Assistant Link ügyféltanúsítványainak beállítását",
+      "description": "A Link-kivétel aktív, de a távoli hozzáféréshez nem kötelező ügyféltanúsítvány. Regisztráljon egy eszközt, és kapcsolja be a követelményt a HTTP-beállításokban, vagy kapcsolja ki a kivételt."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · A kérés sikertelen.",
@@ -171,7 +171,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost (127.0.0.1 and ::1)",
+        "localhost": "Localhost 127.0.0.1",
         "local_network": "Észlelt helyi hálózat(ok)"
       }
     }
@@ -191,10 +191,10 @@
         "name": "Sikertelen bejelentkezési források"
       },
       "public_region_lock_regions": {
-        "name": "Public Region Lock regions"
+        "name": "A nyilvános régiózár régiói"
       },
       "enrolled_certificate_devices": {
-        "name": "Enrolled certificate devices"
+        "name": "Regisztrált tanúsítványos eszközök"
       },
       "blocked_asns": {
         "name": "Blokkolt ASNok"

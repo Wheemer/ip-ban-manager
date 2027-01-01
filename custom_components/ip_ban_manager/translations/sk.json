@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Import Allowed IPs from Ban Allowlist",
-        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
+        "title": "Importovať povolené IP adresy",
+        "description": "Povolené IP adresy: {allowed_ips}. Začiarknite políčko na ich skopírovanie alebo ho nechajte prázdne pre nové nastavenie. Ban Allowlist sa nezmení.",
         "data": {
-          "confirm_import": "Copy these Allowed IPs"
+          "confirm_import": "Skopírovať tieto povolené IP adresy"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
+      "invalid_legacy_allowlist": "Starý zoznam obsahuje neplatnú položku. Začnite odznova a zadajte IP adresy ručne.",
       "already_configured": "IP Ban Manager je už nakonfigurovaný.",
       "unsafe_allowlist_network": "Importovaný zoznam povolených obsahuje položku, ktorá by dôverovala každej IP adrese."
     }
@@ -96,9 +96,6 @@
     "invalid_network": {
       "message": "{network} nie je platná IP adresa, CIDR sieť ani zástupná sieť."
     },
-    "invalid_asn": {
-      "message": "{asn} nie je platné číslo autonómneho systému."
-    },
     "ip_address_allowlisted": {
       "message": "{ip_address} je na zozname povolených, preto nebola zakázaná."
     },
@@ -116,12 +113,15 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Pred vymazaním všetkých IP zákazov nastavte confirm na true."
+    },
+    "invalid_asn": {
+      "message": "{asn} nie je platné číslo autonómneho systému."
     }
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Remove the old Ban Allowlist integration",
-      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
+      "title": "Odstráňte starú integráciu Ban Allowlist",
+      "description": "Skontrolujte povolené IP adresy, odstráňte Ban Allowlist zo Zariadení a služieb a odinštalujte ju v HACS alebo odstráňte ručne nainštalovaný priečinok. Reštartujte Home Assistant."
     },
     "ip_ban_disabled": {
       "title": "Povoliť HTTP IP zákazy",
@@ -133,7 +133,7 @@
     },
     "legacy_yaml_present": {
       "title": "Odstrániť staré ban_allowlist YAML",
-      "description": "IP Ban Manager už importoval staré nastavenia `ban_allowlist:` YAML do konfiguračnej položky UI.\n\nOdstráňte starý blok `ban_allowlist:` z `configuration.yaml` a reštartujte Home Assistant. Integrácia bude naďalej používať importované nastavenia UI."
+      "description": "Odstráňte starý blok `ban_allowlist:` z `configuration.yaml` a reštartujte Home Assistant."
     },
     "legacy_folder_cleanup_failed": {
       "title": "Legacy čistenie vyžaduje pozornosť",
@@ -144,8 +144,8 @@
       "description": "IP Ban Manager našiel jeden alebo viac problémov nastavenia, ktoré môžu ovplyvniť správu živých zákazov:\n\n{issues}\n\nPo oprave otvorte panel IP Ban Manager na obnovenie kontroly stavu."
     },
     "link_certificate_setup": {
-      "title": "Finish setting up Home Assistant Link client certificates",
-      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
+      "title": "Dokončite nastavenie klientskych certifikátov Home Assistant Link",
+      "description": "Výnimka Link je zapnutá, ale vzdialený prístup nevyžaduje klientske certifikáty. Zaregistrujte zariadenie a zapnite túto požiadavku v nastaveniach HTTP alebo výnimku vypnite."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · Požiadavka zlyhala.",
@@ -171,7 +171,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost (127.0.0.1 and ::1)",
+        "localhost": "Localhost 127.0.0.1",
         "local_network": "Zistená(é) lokálna(e) sieť(e)"
       }
     }
@@ -191,10 +191,10 @@
         "name": "Zdroje neúspešného prihlásenia"
       },
       "public_region_lock_regions": {
-        "name": "Public Region Lock regions"
+        "name": "Regióny verejného zámku regiónu"
       },
       "enrolled_certificate_devices": {
-        "name": "Enrolled certificate devices"
+        "name": "Zapísané zariadenia s certifikátom"
       },
       "blocked_asns": {
         "name": "Blokované siete (ASN)"

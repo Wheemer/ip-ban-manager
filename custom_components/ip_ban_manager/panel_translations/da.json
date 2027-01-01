@@ -72,11 +72,6 @@
     "hint": "Administrerede IPv4-/IPv6-CIDR- eller jokernetværk, håndhævet uden at skrive områder til ip_bans.yaml.",
     "placeholder": "CIDR- eller jokernetværk"
   },
-  "blocked_asns": {
-    "title": "Blokerede ASN",
-    "hint": "Bloker offentlige IP-adresser, hvis ASN (autonomt system) står på listen. Kræver DB-IP ASN Lite (hentes med GeoIP-opdatering). Ukendte ASN tillades.",
-    "placeholder": "ASN, f.eks. 13335 eller AS13335"
-  },
   "silenced_logins": {
     "title": "Dæmpede notifikationer for tilladte logins",
     "hint": "Adresser, der er dæmpet fra advarsler om tilladte logins."
@@ -134,19 +129,19 @@
     "upload_confirm": "Uploade {filename} og erstatte nuværende IP Ban Manager-indstillinger og eksakte IP-udelukkelser?"
   },
   "geoip": {
+    "update_available": "Opdatering tilgængelig",
+    "auto_update": "Opdater GeoIP-databasen automatisk",
+    "auto_update_hint": "Installer nye DB-IP City- og ASN-udgaver i baggrunden efter første download.",
     "title": "GeoIP-database",
     "not_installed": "Ikke installeret",
     "installed": "Installeret - {date}",
-    "asn_installed": "ASN-database installeret - {date}",
-    "asn_not_installed": "ASN-database ikke installeret",
     "download_hint": "Aktiver GeoIP og anvend for at downloade",
     "attribution": "Placeringsdata:",
     "download": "Download",
     "downloading": "Downloader GeoIP-database...",
     "update": "Opdater",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
-    "auto_update_hint": "Installer nye DB-IP City- og ASN-udgaver i baggrunden efter første download."
+    "asn_installed": "ASN-database installeret - {date}",
+    "asn_not_installed": "ASN-database ikke installeret"
   },
   "regional_thresholds": {
     "title": "Regionale loginforbud",
@@ -218,11 +213,11 @@
     "title": "Indgående aktivitet",
     "hint": "En oversigt pr. kilde-IP. Forespørgsler fra Home Assistant og Nginx Proxy Manager samles.",
     "npm_error": "Aktivitet fra Nginx Proxy Manager er utilgængelig: {error}",
-    "none": "Ingen nylig aktivitet.",
+    "none": "Ingen indgående aktivitet.",
     "request_count": "Forespørgsler: {count}",
     "retention": "Historikken gemmes i {hours} timer.",
     "clear": "Ryd historik",
-    "clear_confirm": "Ryd den gemte historik? Den seneste aktivitet forbliver synlig.",
+    "clear_confirm": "Ryd den gemte aktivitetshistorik?",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
@@ -242,21 +237,9 @@
     "continue": "Fortsæt",
     "dismiss": "Luk"
   },
-  "link_certificate": {
-    "title": "Home Assistant Link client certificate",
-    "intro": "Create and import a certificate on each device before enabling the requirement.",
-    "generate": "Generate device certificate",
-    "generating": "Generating certificate...",
-    "ready": "Device certificate ready.",
-    "key_profile_label": "CA and device key type",
-    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
-    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
-    "profiles": {
-      "rsa_2048": "RSA 2048 (legacy default)",
-      "rsa_3072": "RSA 3072",
-      "rsa_4096": "RSA 4096",
-      "ec_p256": "EC P-256",
-      "ec_p384": "EC P-384 (recommended)"
-    }
+  "blocked_asns": {
+    "title": "Blokerede ASN",
+    "hint": "Bloker offentlige IP-adresser, hvis ASN (autonomt system) står på listen. Kræver DB-IP ASN Lite (hentes med GeoIP-opdatering). Ukendte ASN tillades.",
+    "placeholder": "ASN, f.eks. 13335 eller AS13335"
   }
 }
