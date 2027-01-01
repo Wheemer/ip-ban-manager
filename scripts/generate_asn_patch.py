@@ -127,6 +127,7 @@ HINT_ALLOWED_REPLACERS = [
 
 
 def asn_title(network_title: str) -> str:
+    """Derive a localized blocked-ASN section title from the network title."""
     title = network_title
     for old, new in TITLE_SUBS:
         if old in title:
@@ -137,11 +138,10 @@ def asn_title(network_title: str) -> str:
 
 
 def main() -> None:
+    """Generate scripts/asn_translation_patch.json from overlay files."""
     patch: dict[str, object] = {}
     for lang in LOCALES:
-        overlay = json.loads(
-            (OVERLAY_DIR / f"{lang}.json").read_text(encoding="utf-8")
-        )
+        overlay = json.loads((OVERLAY_DIR / f"{lang}.json").read_text(encoding="utf-8"))
         panel = overlay.get("panel", {})
         bn = panel.get("blocked_networks", {})
         title = asn_title(bn.get("title", "Blocked ASNs"))
@@ -164,9 +164,7 @@ def main() -> None:
                     )
         strings = LOCALE_STRINGS[lang]
         patch[lang] = {
-            "exceptions": {
-                "invalid_asn": {"message": strings["invalid_asn"]}
-            },
+            "exceptions": {"invalid_asn": {"message": strings["invalid_asn"]}},
             "entity": {"sensor": {"blocked_asns": {"name": title}}},
             "panel": {
                 "blocked_asns": {
@@ -183,7 +181,9 @@ def main() -> None:
             },
         }
     out = ROOT / "scripts" / "asn_translation_patch.json"
-    out.write_text(json.dumps(patch, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out.write_text(
+        json.dumps(patch, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     print(f"wrote {out} ({len(patch)} locales)")
 
 

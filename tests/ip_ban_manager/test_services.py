@@ -741,9 +741,7 @@ async def test_allowlist_and_blocked_network_services_fire_events(
         EVENT_BLOCKED_NETWORK_REMOVED, capture_event
     )
     remove_asn_added = hass.bus.async_listen(EVENT_BLOCKED_ASN_ADDED, capture_event)
-    remove_asn_removed = hass.bus.async_listen(
-        EVENT_BLOCKED_ASN_REMOVED, capture_event
-    )
+    remove_asn_removed = hass.bus.async_listen(EVENT_BLOCKED_ASN_REMOVED, capture_event)
 
     await setup_ip_ban_manager(hass)
 

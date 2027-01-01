@@ -144,8 +144,8 @@
     "download": "Baixar",
     "downloading": "Baixando banco de dados GeoIP...",
     "update": "Atualizar",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "Atualização disponível",
+    "auto_update": "Atualizar automaticamente a base de dados GeoIP",
     "auto_update_hint": "Instale edições DB-IP City e ASN em segundo plano após a primeira transferência."
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "Última sincronização: {date}",
     "sync": "Sincronize agora",
     "disconnect": "Desconectar",
-    "disconnect_confirm": "Desconectar Nginx Proxy Manager? As regras de IP Ban Manager serão removidas do host proxy selecionado.",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "Desconectar Nginx Proxy Manager? As regras de IP Ban Manager serão removidas do host proxy selecionado."
   },
   "health": {
     "title": "Verificação de integridade requer atenção",
@@ -215,7 +211,6 @@
     "npm_select_host": "Host proxy selecionado.",
     "npm_sync": "Regras Nginx Proxy Manager sincronizadas.",
     "npm_disconnect": "Nginx Proxy Manager desconectado.",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Histórico de atividade limpo.",
     "update_geoip": "Base de dados GeoIP atualizada."
   },
@@ -225,15 +220,15 @@
     "npm_error": "A atividade do Nginx Proxy Manager não está disponível: {error}",
     "none": "Sem atividade recente.",
     "request_count": "Pedidos: {count}",
-    "recent": "Recente",
-    "history": "Histórico",
     "retention": "O histórico é guardado durante {hours} horas.",
     "clear": "Limpar histórico",
     "clear_confirm": "Limpar o histórico guardado? A atividade recente continuará visível.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "Recente",
+    "history": "Histórico"
   },
   "tabs": {
     "activity": "Atividade",

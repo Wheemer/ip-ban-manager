@@ -144,8 +144,8 @@
     "download": "Télécharger",
     "downloading": "Téléchargement de la base de données GeoIP...",
     "update": "Mettre à jour",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "Mise à jour disponible",
+    "auto_update": "Mettre à jour automatiquement la base GeoIP",
     "auto_update_hint": "Installer les éditions DB-IP City et ASN en arrière-plan après le premier téléchargement."
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "Dernière synchronisation : {date}",
     "sync": "Synchronisez maintenant",
     "disconnect": "Déconnecter",
-    "disconnect_confirm": "Déconnecter Nginx Proxy Manager ? Les règles de IP Ban Manager seront supprimées de l'hôte proxy sélectionné.",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "Déconnecter Nginx Proxy Manager ? Les règles de IP Ban Manager seront supprimées de l'hôte proxy sélectionné."
   },
   "health": {
     "title": "Le contrôle d'intégrité nécessite votre attention",
@@ -215,7 +211,6 @@
     "npm_select_host": "Hôte proxy sélectionné.",
     "npm_sync": "Règles Nginx Proxy Manager synchronisées.",
     "npm_disconnect": "Nginx Proxy Manager déconnecté.",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Historique d’activité effacé.",
     "update_geoip": "Base de données GeoIP mise à jour."
   },
@@ -225,15 +220,15 @@
     "npm_error": "Activité de Nginx Proxy Manager indisponible : {error}",
     "none": "Aucune activité récente.",
     "request_count": "Requêtes : {count}",
-    "recent": "Récente",
-    "history": "Historique",
     "retention": "L’historique est conservé pendant {hours} heures.",
     "clear": "Effacer l’historique",
     "clear_confirm": "Effacer l’historique enregistré ? L’activité récente restera visible.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "Récente",
+    "history": "Historique"
   },
   "tabs": {
     "activity": "Activité",

@@ -144,8 +144,8 @@
     "download": "下載",
     "downloading": "正在下載 GeoIP 資料庫...",
     "update": "更新",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "有可用更新",
+    "auto_update": "自動更新 GeoIP 資料庫",
     "auto_update_hint": "首次下載後在背景安裝新的 DB-IP City 與 ASN 版本。"
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "上次同步：{date}",
     "sync": "立即同步",
     "disconnect": "斷開連接",
-    "disconnect_confirm": "斷開Nginx Proxy Manager？ IP Ban Manager 的規則將從所選代理主機中刪除。",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "斷開Nginx Proxy Manager？ IP Ban Manager 的規則將從所選代理主機中刪除。"
   },
   "health": {
     "title": "健康檢查需要關注",
@@ -215,7 +211,6 @@
     "npm_select_host": "已選擇代理主機。",
     "npm_sync": "Nginx Proxy Manager規則已同步。",
     "npm_disconnect": "Nginx Proxy Manager 已斷開連線。",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "活動歷史已清除。",
     "update_geoip": "GeoIP 資料庫已更新。"
   },
@@ -225,15 +220,15 @@
     "npm_error": "無法取得 Nginx Proxy Manager 活動：{error}",
     "none": "沒有最近的活動。",
     "request_count": "請求數：{count}",
-    "recent": "最近",
-    "history": "歷史",
     "retention": "歷史紀錄保留 {hours} 小時。",
     "clear": "清除歷史",
     "clear_confirm": "清除已儲存的活動歷史？最近的活動仍會顯示。",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "最近",
+    "history": "歷史"
   },
   "tabs": {
     "activity": "活動",

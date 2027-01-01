@@ -144,8 +144,8 @@
     "download": "Завантажити",
     "downloading": "Завантаження бази даних GeoIP...",
     "update": "Оновити",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "Доступне оновлення",
+    "auto_update": "Автоматично оновлювати базу даних GeoIP",
     "auto_update_hint": "Встановлюйте нові випуски DB-IP City та ASN у фоні після першого завантаження."
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "Остання синхронізація: {date}",
     "sync": "Синхронізувати зараз",
     "disconnect": "Відключити",
-    "disconnect_confirm": "Відключити Nginx Proxy Manager? Правила IP Ban Manager буде видалено з вибраного проксі-сервера.",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "Відключити Nginx Proxy Manager? Правила IP Ban Manager буде видалено з вибраного проксі-сервера."
   },
   "health": {
     "title": "Перевірка стану потребує уваги",
@@ -215,7 +211,6 @@
     "npm_select_host": "Вибрано проксі-сервер.",
     "npm_sync": "Правила Nginx Proxy Manager синхронізовано.",
     "npm_disconnect": "Nginx Proxy Manager відключено.",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Історію активності очищено.",
     "update_geoip": "Базу даних GeoIP оновлено."
   },
@@ -225,15 +220,15 @@
     "npm_error": "Активність Nginx Proxy Manager недоступна: {error}",
     "none": "Немає нещодавньої активності.",
     "request_count": "Запити: {count}",
-    "recent": "Останні",
-    "history": "Історія",
     "retention": "Історія зберігається {hours} годин.",
     "clear": "Очистити історію",
     "clear_confirm": "Очистити збережену історію? Нещодавня активність залишиться видимою.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "Останні",
+    "history": "Історія"
   },
   "tabs": {
     "activity": "Активність",

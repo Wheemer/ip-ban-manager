@@ -144,8 +144,8 @@
     "download": "İndir",
     "downloading": "GeoIP veritabanı indiriliyor...",
     "update": "Güncelle",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "Güncelleme mevcut",
+    "auto_update": "GeoIP veritabanını otomatik güncelle",
     "auto_update_hint": "İlk indirmeden sonra yeni DB-IP City ve ASN sürümlerini arka planda kurun."
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "Son senkronizasyon: {date}",
     "sync": "Şimdi senkronize et",
     "disconnect": "Bağlantıyı kes",
-    "disconnect_confirm": "Nginx Proxy Manager bağlantısı kesilsin mi? IP Ban Manager'nin kuralları seçilen proxy ana bilgisayarından kaldırılacak.",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "Nginx Proxy Manager bağlantısı kesilsin mi? IP Ban Manager'nin kuralları seçilen proxy ana bilgisayarından kaldırılacak."
   },
   "health": {
     "title": "Sağlık kontrolü dikkat gerektiriyor",
@@ -215,7 +211,6 @@
     "npm_select_host": "Proxy ana bilgisayarı seçildi.",
     "npm_sync": "Nginx Proxy Manager kuralları senkronize edildi.",
     "npm_disconnect": "Nginx Proxy Manager bağlantısı kesildi.",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Etkinlik geçmişi temizlendi.",
     "update_geoip": "GeoIP veritabanı güncellendi."
   },
@@ -225,15 +220,15 @@
     "npm_error": "Nginx Proxy Manager etkinliği kullanılamıyor: {error}",
     "none": "Son etkinlik yok.",
     "request_count": "İstekler: {count}",
-    "recent": "Son",
-    "history": "Geçmiş",
     "retention": "Geçmiş {hours} saat saklanır.",
     "clear": "Geçmişi temizle",
     "clear_confirm": "Kayıtlı geçmiş temizlensin mi? Son etkinlik görünür kalacaktır.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "Son",
+    "history": "Geçmiş"
   },
   "tabs": {
     "activity": "Etkinlik",

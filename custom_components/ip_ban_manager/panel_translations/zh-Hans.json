@@ -144,8 +144,8 @@
     "download": "下载",
     "downloading": "正在下载 GeoIP 数据库...",
     "update": "更新",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "有可用更新",
+    "auto_update": "自动更新 GeoIP 数据库",
     "auto_update_hint": "首次下载后在后台安装新的 DB-IP City 与 ASN 版本。"
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "上次同步：{date}",
     "sync": "立即同步",
     "disconnect": "断开连接",
-    "disconnect_confirm": "断开Nginx Proxy Manager？ IP Ban Manager 的规则将从所选代理主机中删除。",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "断开Nginx Proxy Manager？ IP Ban Manager 的规则将从所选代理主机中删除。"
   },
   "health": {
     "title": "健康检查需要关注",
@@ -215,7 +211,6 @@
     "npm_select_host": "已选择代理主机。",
     "npm_sync": "Nginx Proxy Manager规则已同步。",
     "npm_disconnect": "Nginx Proxy Manager 已断开连接。",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "活动历史已清除。",
     "update_geoip": "GeoIP 数据库已更新。"
   },
@@ -225,15 +220,15 @@
     "npm_error": "无法获取 Nginx Proxy Manager 活动：{error}",
     "none": "没有最近的活动。",
     "request_count": "请求数：{count}",
-    "recent": "最近",
-    "history": "历史",
     "retention": "历史记录保留 {hours} 小时。",
     "clear": "清除历史",
     "clear_confirm": "清除已保存的活动历史？最近的活动仍会显示。",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "最近",
+    "history": "历史"
   },
   "tabs": {
     "activity": "活动",

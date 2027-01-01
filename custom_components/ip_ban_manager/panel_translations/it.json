@@ -144,8 +144,8 @@
     "download": "Scarica",
     "downloading": "Download del database GeoIP in corso...",
     "update": "Aggiorna",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "Aggiornamento disponibile",
+    "auto_update": "Aggiorna automaticamente il database GeoIP",
     "auto_update_hint": "Installa in background le edizioni DB-IP City e ASN dopo il primo download."
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "Ultima sincronizzazione: {date}",
     "sync": "Sincronizza ora",
     "disconnect": "Disconnetti",
-    "disconnect_confirm": "Disconnettere Nginx Proxy Manager? Le regole di IP Ban Manager verranno rimosse dall'host proxy selezionato.",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "Disconnettere Nginx Proxy Manager? Le regole di IP Ban Manager verranno rimosse dall'host proxy selezionato."
   },
   "health": {
     "title": "Il controllo integrità richiede attenzione",
@@ -215,7 +211,6 @@
     "npm_select_host": "Host proxy selezionato.",
     "npm_sync": "Nginx Proxy Manager regole sincronizzate.",
     "npm_disconnect": "Nginx Proxy Manager disconnesso.",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Cronologia attività cancellata.",
     "update_geoip": "Database GeoIP aggiornato."
   },
@@ -225,15 +220,15 @@
     "npm_error": "Attività di Nginx Proxy Manager non disponibile: {error}",
     "none": "Nessuna attività recente.",
     "request_count": "Richieste: {count}",
-    "recent": "Recente",
-    "history": "Cronologia",
     "retention": "La cronologia viene conservata per {hours} ore.",
     "clear": "Cancella cronologia",
     "clear_confirm": "Cancellare la cronologia salvata? L’attività recente resterà visibile.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "Recente",
+    "history": "Cronologia"
   },
   "tabs": {
     "activity": "Attività",

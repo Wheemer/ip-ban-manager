@@ -144,8 +144,8 @@
     "download": "Λήψη",
     "downloading": "Λήψη βάσης δεδομένων GeoIP...",
     "update": "Ενημέρωση",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "Διαθέσιμη ενημέρωση",
+    "auto_update": "Αυτόματη ενημέρωση της βάσης GeoIP",
     "auto_update_hint": "Εγκαταστήστε εκδόσεις DB-IP City και ASN στο παρασκήνιο μετά την πρώτη λήψη."
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "Τελευταίος συγχρονισμός: {date}",
     "sync": "Συγχρονισμός τώρα",
     "disconnect": "Αποσύνδεση",
-    "disconnect_confirm": "Αποσύνδεση Nginx Proxy Manager; Οι κανόνες του IP Ban Manager θα καταργηθούν από τον επιλεγμένο διακομιστή μεσολάβησης.",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "Αποσύνδεση Nginx Proxy Manager; Οι κανόνες του IP Ban Manager θα καταργηθούν από τον επιλεγμένο διακομιστή μεσολάβησης."
   },
   "health": {
     "title": "Ο έλεγχος υγείας χρειάζεται προσοχή",
@@ -215,7 +211,6 @@
     "npm_select_host": "Επιλέχθηκε διακομιστής μεσολάβησης.",
     "npm_sync": "Οι κανόνες Nginx Proxy Manager συγχρονίστηκαν.",
     "npm_disconnect": "Το Nginx Proxy Manager αποσυνδέθηκε.",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Το ιστορικό δραστηριότητας διαγράφηκε.",
     "update_geoip": "Η βάση GeoIP ενημερώθηκε."
   },
@@ -225,15 +220,15 @@
     "npm_error": "Η δραστηριότητα Nginx Proxy Manager δεν είναι διαθέσιμη: {error}",
     "none": "Δεν υπάρχει πρόσφατη δραστηριότητα.",
     "request_count": "Αιτήματα: {count}",
-    "recent": "Πρόσφατα",
-    "history": "Ιστορικό",
     "retention": "Το ιστορικό διατηρείται για {hours} ώρες.",
     "clear": "Εκκαθάριση ιστορικού",
     "clear_confirm": "Να διαγραφεί το αποθηκευμένο ιστορικό; Η πρόσφατη δραστηριότητα θα παραμείνει ορατή.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "Πρόσφατα",
+    "history": "Ιστορικό"
   },
   "tabs": {
     "activity": "Δραστηριότητα",

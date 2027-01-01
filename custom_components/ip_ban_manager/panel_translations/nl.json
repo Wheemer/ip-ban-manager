@@ -144,8 +144,8 @@
     "download": "Downloaden",
     "downloading": "GeoIP-database downloaden...",
     "update": "Bijwerken",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "Update beschikbaar",
+    "auto_update": "GeoIP-database automatisch bijwerken",
     "auto_update_hint": "Installeer nieuwe DB-IP City- en ASN-edities op de achtergrond na de eerste download."
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "Laatst gesynchroniseerd: {date}",
     "sync": "Synchroniseer nu",
     "disconnect": "Verbreek de verbinding",
-    "disconnect_confirm": "Nginx Proxy Manager ontkoppelen? De regels van IP Ban Manager worden verwijderd van de geselecteerde proxyhost.",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "Nginx Proxy Manager ontkoppelen? De regels van IP Ban Manager worden verwijderd van de geselecteerde proxyhost."
   },
   "health": {
     "title": "Gezondheidscontrole vereist aandacht",
@@ -215,7 +211,6 @@
     "npm_select_host": "Proxyhost geselecteerd.",
     "npm_sync": "Nginx Proxy Manager-regels gesynchroniseerd.",
     "npm_disconnect": "Nginx Proxy Manager verbinding verbroken.",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Activiteitsgeschiedenis gewist.",
     "update_geoip": "GeoIP-database bijgewerkt."
   },
@@ -225,15 +220,15 @@
     "npm_error": "Activiteit van Nginx Proxy Manager is niet beschikbaar: {error}",
     "none": "Geen recente activiteit.",
     "request_count": "Verzoeken: {count}",
-    "recent": "Recent",
-    "history": "Geschiedenis",
     "retention": "De geschiedenis wordt {hours} uur bewaard.",
     "clear": "Geschiedenis wissen",
     "clear_confirm": "Opgeslagen geschiedenis wissen? Recente activiteit blijft zichtbaar.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "Recent",
+    "history": "Geschiedenis"
   },
   "tabs": {
     "activity": "Activiteit",

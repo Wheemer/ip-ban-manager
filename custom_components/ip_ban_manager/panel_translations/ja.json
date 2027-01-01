@@ -144,8 +144,8 @@
     "download": "ダウンロード",
     "downloading": "GeoIP データベースをダウンロードしています...",
     "update": "更新",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "更新があります",
+    "auto_update": "GeoIP データベースを自動更新",
     "auto_update_hint": "初回ダウンロード後に DB-IP City と ASN の新版をバックグラウンドでインストールします。"
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "最終同期: {date}",
     "sync": "今すぐ同期する",
     "disconnect": "切断する",
-    "disconnect_confirm": "Nginx Proxy Manager を切断しますか? IP Ban Manager のルールは、選択したプロキシ ホストから削除されます。",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "Nginx Proxy Manager を切断しますか? IP Ban Manager のルールは、選択したプロキシ ホストから削除されます。"
   },
   "health": {
     "title": "ヘルスチェックに注意が必要",
@@ -215,7 +211,6 @@
     "npm_select_host": "プロキシ ホストが選択されました。",
     "npm_sync": "Nginx Proxy Manager ルールが同期されました。",
     "npm_disconnect": "Nginx Proxy Manager が切断されました。",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "アクティビティ履歴を消去しました。",
     "update_geoip": "GeoIP データベースを更新しました。"
   },
@@ -225,15 +220,15 @@
     "npm_error": "Nginx Proxy Manager のアクティビティを取得できません: {error}",
     "none": "最近のアクティビティはありません。",
     "request_count": "リクエスト数: {count}",
-    "recent": "最近",
-    "history": "履歴",
     "retention": "履歴は {hours} 時間保存されます。",
     "clear": "履歴を消去",
     "clear_confirm": "保存した履歴を消去しますか？最近のアクティビティは引き続き表示されます。",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "最近",
+    "history": "履歴"
   },
   "tabs": {
     "activity": "アクティビティ",

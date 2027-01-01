@@ -144,8 +144,8 @@
     "download": "Stáhnout",
     "downloading": "Stahování databáze GeoIP...",
     "update": "Aktualizovat",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "Dostupná aktualizace",
+    "auto_update": "Automaticky aktualizovat databázi GeoIP",
     "auto_update_hint": "Po prvním stažení instalujte nové edice DB-IP City a ASN na pozadí."
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "Poslední synchronizace: {date}",
     "sync": "Synchronizovat nyní",
     "disconnect": "Odpojit",
-    "disconnect_confirm": "Odpojit Nginx Proxy Manager? Pravidla IP Ban Manager budou odstraněna z vybraného hostitele proxy.",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "Odpojit Nginx Proxy Manager? Pravidla IP Ban Manager budou odstraněna z vybraného hostitele proxy."
   },
   "health": {
     "title": "Kontrola stavu vyžaduje pozornost",
@@ -215,7 +211,6 @@
     "npm_select_host": "Byl vybrán hostitel proxy.",
     "npm_sync": "Pravidla Nginx Proxy Manager synchronizována.",
     "npm_disconnect": "Nginx Proxy Manager odpojeno.",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Historie aktivity byla vymazána.",
     "update_geoip": "Databáze GeoIP byla aktualizována."
   },
@@ -225,15 +220,15 @@
     "npm_error": "Aktivita Nginx Proxy Manager není dostupná: {error}",
     "none": "Žádná nedávná aktivita.",
     "request_count": "Požadavky: {count}",
-    "recent": "Nedávné",
-    "history": "Historie",
     "retention": "Historie se uchovává {hours} hodin.",
     "clear": "Vymazat historii",
     "clear_confirm": "Vymazat uloženou historii? Nedávná aktivita zůstane viditelná.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "Nedávné",
+    "history": "Historie"
   },
   "tabs": {
     "activity": "Aktivita",

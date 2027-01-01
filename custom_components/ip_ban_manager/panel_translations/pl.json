@@ -144,8 +144,8 @@
     "download": "Pobierz",
     "downloading": "Pobieram bazę danych GeoIP...",
     "update": "Aktualizuj",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "Dostępna aktualizacja",
+    "auto_update": "Automatycznie aktualizuj bazę GeoIP",
     "auto_update_hint": "Instaluj w tle nowe wydania DB-IP City i ASN po pierwszym pobraniu."
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "Ostatnia synchronizacja: {date}",
     "sync": "Zsynchronizuj teraz",
     "disconnect": "Rozłącz",
-    "disconnect_confirm": "Odłączyć Nginx Proxy Manager? Reguły IP Ban Manager zostaną usunięte z wybranego hosta proxy.",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "Odłączyć Nginx Proxy Manager? Reguły IP Ban Manager zostaną usunięte z wybranego hosta proxy."
   },
   "health": {
     "title": "Kontrola stanu wymaga uwagi",
@@ -215,7 +211,6 @@
     "npm_select_host": "Wybrano hosta proxy.",
     "npm_sync": "Zsynchronizowane reguły Nginx Proxy Manager.",
     "npm_disconnect": "Nginx Proxy Manager odłączony.",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Historia aktywności wyczyszczona.",
     "update_geoip": "Baza danych GeoIP zaktualizowana."
   },
@@ -225,15 +220,15 @@
     "npm_error": "Aktywność Nginx Proxy Manager jest niedostępna: {error}",
     "none": "Brak ostatniej aktywności.",
     "request_count": "Żądania: {count}",
-    "recent": "Ostatnie",
-    "history": "Historia",
     "retention": "Historia jest przechowywana przez {hours} godzin.",
     "clear": "Wyczyść historię",
     "clear_confirm": "Wyczyścić zapisaną historię? Ostatnia aktywność pozostanie widoczna.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "Ostatnie",
+    "history": "Historia"
   },
   "tabs": {
     "activity": "Aktywność",

@@ -144,8 +144,8 @@
     "download": "Letöltés",
     "downloading": "GeoIP adatbázis letöltése...",
     "update": "Frissítés",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "Frissítés érhető el",
+    "auto_update": "A GeoIP-adatbázis automatikus frissítése",
     "auto_update_hint": "Az első letöltés után telepítse a DB-IP City és ASN kiadásokat a háttérben."
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "Utolsó szinkronizálás: {date}",
     "sync": "Szinkronizálás most",
     "disconnect": "Leválasztás",
-    "disconnect_confirm": "A Nginx Proxy Manager leválasztása? A IP Ban Manager szabályai el lesznek távolítva a kiválasztott proxy gazdagépről.",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "A Nginx Proxy Manager leválasztása? A IP Ban Manager szabályai el lesznek távolítva a kiválasztott proxy gazdagépről."
   },
   "health": {
     "title": "Az állapotellenőrzés figyelmet igényel",
@@ -215,7 +211,6 @@
     "npm_select_host": "Proxy gazdagép kiválasztva.",
     "npm_sync": "A Nginx Proxy Manager szabályok szinkronizálva.",
     "npm_disconnect": "Nginx Proxy Manager leválasztva.",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Az aktivitási előzmények törölve.",
     "update_geoip": "A GeoIP-adatbázis frissítve."
   },
@@ -225,15 +220,15 @@
     "npm_error": "Az Nginx Proxy Manager aktivitása nem érhető el: {error}",
     "none": "Nincs friss aktivitás.",
     "request_count": "Kérések: {count}",
-    "recent": "Legutóbbi",
-    "history": "Előzmények",
     "retention": "Az előzmények {hours} órán át maradnak meg.",
     "clear": "Előzmények törlése",
     "clear_confirm": "Törli a mentett előzményeket? A legutóbbi aktivitás látható marad.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "Legutóbbi",
+    "history": "Előzmények"
   },
   "tabs": {
     "activity": "Tevékenység",

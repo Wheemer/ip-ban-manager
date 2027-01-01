@@ -144,8 +144,8 @@
     "download": "Descarregar",
     "downloading": "S'està baixant la base de dades GeoIP...",
     "update": "Actualitza",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "Actualització disponible",
+    "auto_update": "Actualitza automàticament la base de dades GeoIP",
     "auto_update_hint": "Instal·leu edicions DB-IP City i ASN en segon pla després de la primera baixada."
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "Última sincronització: {date}",
     "sync": "Sincronitza ara",
     "disconnect": "Desconnecta",
-    "disconnect_confirm": "Desconnecteu Nginx Proxy Manager? Les regles de IP Ban Manager s'eliminaran de l'amfitrió intermediari seleccionat.",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "Desconnecteu Nginx Proxy Manager? Les regles de IP Ban Manager s'eliminaran de l'amfitrió intermediari seleccionat."
   },
   "health": {
     "title": "La comprovació de salut necessita atenció",
@@ -215,7 +211,6 @@
     "npm_select_host": "Amfitrió intermediari seleccionat.",
     "npm_sync": "Regles Nginx Proxy Manager sincronitzades.",
     "npm_disconnect": "Nginx Proxy Manager desconnectat.",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Historial d’activitat esborrat.",
     "update_geoip": "Base de dades GeoIP actualitzada."
   },
@@ -225,15 +220,15 @@
     "npm_error": "L’activitat de Nginx Proxy Manager no està disponible: {error}",
     "none": "No hi ha activitat recent.",
     "request_count": "Peticions: {count}",
-    "recent": "Recent",
-    "history": "Historial",
     "retention": "L’historial es conserva durant {hours} hores.",
     "clear": "Esborra l’historial",
     "clear_confirm": "Voleu esborrar l’historial desat? L’activitat recent continuarà visible.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "Recent",
+    "history": "Historial"
   },
   "tabs": {
     "activity": "Activitat",

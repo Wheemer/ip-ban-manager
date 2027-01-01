@@ -144,8 +144,8 @@
     "download": "Ladda ner",
     "downloading": "Laddar ned GeoIP-databas...",
     "update": "Uppdatera",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "Uppdatering tillgänglig",
+    "auto_update": "Uppdatera GeoIP-databasen automatiskt",
     "auto_update_hint": "Installera nya DB-IP City- och ASN-utgåvor i bakgrunden efter första nedladdningen."
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "Senast synkroniserad: {date}",
     "sync": "Synkronisera nu",
     "disconnect": "Koppla från",
-    "disconnect_confirm": "Koppla bort Nginx Proxy Manager? IP Ban Managers regler kommer att tas bort från den valda proxyvärden.",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "Koppla bort Nginx Proxy Manager? IP Ban Managers regler kommer att tas bort från den valda proxyvärden."
   },
   "health": {
     "title": "Hälsokontroll kräver uppmärksamhet",
@@ -215,7 +211,6 @@
     "npm_select_host": "Proxyvärd vald.",
     "npm_sync": "Nginx Proxy Manager regler synkroniserade.",
     "npm_disconnect": "Nginx Proxy Manager frånkopplad.",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Aktivitetshistoriken har rensats.",
     "update_geoip": "GeoIP-databasen har uppdaterats."
   },
@@ -225,15 +220,15 @@
     "npm_error": "Aktivitet från Nginx Proxy Manager är inte tillgänglig: {error}",
     "none": "Ingen nylig aktivitet.",
     "request_count": "Förfrågningar: {count}",
-    "recent": "Senaste",
-    "history": "Historik",
     "retention": "Historiken sparas i {hours} timmar.",
     "clear": "Rensa historik",
     "clear_confirm": "Rensa sparad historik? Den senaste aktiviteten förblir synlig.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "Senaste",
+    "history": "Historik"
   },
   "tabs": {
     "activity": "Aktivitet",

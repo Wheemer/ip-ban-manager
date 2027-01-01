@@ -144,8 +144,8 @@
     "download": "Last ned",
     "downloading": "Laster ned GeoIP-database...",
     "update": "Oppdater",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "Oppdatering tilgjengelig",
+    "auto_update": "Oppdater GeoIP-databasen automatisk",
     "auto_update_hint": "Installer nye DB-IP City- og ASN-utgaver i bakgrunnen etter første nedlasting."
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "Sist synkronisert: {date}",
     "sync": "Synkroniser nå",
     "disconnect": "Koble fra",
-    "disconnect_confirm": "Koble fra Nginx Proxy Manager? IP Ban Manager sine regler vil bli fjernet fra den valgte proxy-verten.",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "Koble fra Nginx Proxy Manager? IP Ban Manager sine regler vil bli fjernet fra den valgte proxy-verten."
   },
   "health": {
     "title": "Helsesjekk krever oppmerksomhet",
@@ -215,7 +211,6 @@
     "npm_select_host": "Proxy-vert valgt.",
     "npm_sync": "Nginx Proxy Manager regler synkronisert.",
     "npm_disconnect": "Nginx Proxy Manager frakoblet.",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Aktivitetshistorikken er tømt.",
     "update_geoip": "GeoIP-databasen er oppdatert."
   },
@@ -225,15 +220,15 @@
     "npm_error": "Aktivitet fra Nginx Proxy Manager er utilgjengelig: {error}",
     "none": "Ingen nylig aktivitet.",
     "request_count": "Forespørsler: {count}",
-    "recent": "Nylig",
-    "history": "Historikk",
     "retention": "Historikken lagres i {hours} timer.",
     "clear": "Tøm historikk",
     "clear_confirm": "Tømme lagret historikk? Nylig aktivitet forblir synlig.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "Nylig",
+    "history": "Historikk"
   },
   "tabs": {
     "activity": "Aktivitet",

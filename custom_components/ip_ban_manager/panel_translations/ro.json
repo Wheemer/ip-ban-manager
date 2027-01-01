@@ -144,8 +144,8 @@
     "download": "Descărcați",
     "downloading": "Se descarcă baza de date GeoIP...",
     "update": "Actualizează",
-    "update_available": "Update available",
-    "auto_update": "Automatically update GeoIP database",
+    "update_available": "Actualizare disponibilă",
+    "auto_update": "Actualizează automat baza de date GeoIP",
     "auto_update_hint": "Instalați ediții DB-IP City și ASN în fundal după prima descărcare."
   },
   "regional_thresholds": {
@@ -184,11 +184,7 @@
     "last_sync": "Ultima sincronizare: {date}",
     "sync": "Sincronizează acum",
     "disconnect": "Deconectați-vă",
-    "disconnect_confirm": "Deconectați Nginx Proxy Manager? Regulile lui IP Ban Manager vor fi eliminate din gazda proxy selectată.",
-    "allow_anywhere": "Allow certificate holders to browse from anywhere",
-    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
-    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
-    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
+    "disconnect_confirm": "Deconectați Nginx Proxy Manager? Regulile lui IP Ban Manager vor fi eliminate din gazda proxy selectată."
   },
   "health": {
     "title": "Verificarea stării necesită atenție",
@@ -215,7 +211,6 @@
     "npm_select_host": "Gazdă proxy selectată.",
     "npm_sync": "Regulile Nginx Proxy Manager au fost sincronizate.",
     "npm_disconnect": "Nginx Proxy Manager deconectat.",
-    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Istoricul activității a fost șters.",
     "update_geoip": "Baza de date GeoIP a fost actualizată."
   },
@@ -225,15 +220,15 @@
     "npm_error": "Activitatea Nginx Proxy Manager nu este disponibilă: {error}",
     "none": "Nicio activitate recentă.",
     "request_count": "Cereri: {count}",
-    "recent": "Recentă",
-    "history": "Istoric",
     "retention": "Istoricul este păstrat {hours} ore.",
     "clear": "Șterge istoricul",
     "clear_confirm": "Ștergeți istoricul salvat? Activitatea recentă va rămâne vizibilă.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
-    }
+    },
+    "recent": "Recentă",
+    "history": "Istoric"
   },
   "tabs": {
     "activity": "Activitate",
