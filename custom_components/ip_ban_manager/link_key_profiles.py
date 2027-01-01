@@ -95,9 +95,7 @@ def read_issuer_key_profile(directory: Path) -> str | None:
 def write_issuer_key_profile(directory: Path, profile: str) -> None:
     """Persist the profile used when the CA was created."""
     meta_path = directory / _ISSUER_META
-    contents = (
-        json.dumps({_META_KEY: parse_link_key_profile(profile)}, indent=2) + "\n"
-    )
+    contents = json.dumps({_META_KEY: parse_link_key_profile(profile)}, indent=2) + "\n"
     meta_path.write_text(contents, encoding="utf-8")
     meta_path.chmod(0o600)
 

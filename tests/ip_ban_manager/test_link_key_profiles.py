@@ -59,9 +59,7 @@ def test_issue_link_certificate_ec_p384_authority(tmp_path: Path) -> None:
 
 def test_issue_link_certificate_rejects_changing_profile(tmp_path: Path) -> None:
     """Existing CA cannot be recreated with a different profile."""
-    issue_link_certificate(
-        str(tmp_path), namespace="locked", key_profile="rsa_3072"
-    )
+    issue_link_certificate(str(tmp_path), namespace="locked", key_profile="rsa_3072")
     with pytest.raises(ValueError, match="different key profile"):
         issue_link_certificate(
             str(tmp_path), namespace="locked", key_profile="rsa_4096"
