@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Setează confirm la true înainte de a șterge toate interdicțiile IP."
+    },
+    "invalid_asn": {
+      "message": "{asn} nu este un număr de sistem autonom valid."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "Dispozitive cu certificat înscrise"
+      },
+      "blocked_asns": {
+        "name": "ASN blocate"
       }
     },
     "switch": {

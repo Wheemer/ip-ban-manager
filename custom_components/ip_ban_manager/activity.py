@@ -515,17 +515,20 @@ def without_disallowed_activity(
 ) -> list[dict[str, object]]:
     """Keep policy-allowed activity and optionally recorded policy denials."""
     from .ban_lookup import _is_allowed
+    from .blocked_asn import ip_asn_is_blocked, parse_blocked_asns
     from .entry_helpers import (
+        entry_blocked_asns,
         entry_blocked_networks,
         entry_default_deny_enabled,
         entry_ip_addresses,
         parse_allowlist,
         parse_blocked_networks,
     )
-    from .geoip import geoip_regions_allow_ip
+    from .geoip import asn_resolver, geoip_regions_allow_ip
     from .region_rules import entry_public_region_settings
     from .storage_keys import (
         KEY_ALLOWLIST,
+        KEY_BLOCKED_ASNS,
         KEY_BLOCKED_NETWORKS,
         KEY_DEFAULT_DENY,
         KEY_INTERNAL_BYPASS_NETWORKS,
@@ -540,6 +543,10 @@ def without_disallowed_activity(
     live_default_deny = hass.http.app.get(
         KEY_DEFAULT_DENY, entry_default_deny_enabled(entry)
     )
+    live_blocked_asns = hass.http.app.get(
+        KEY_BLOCKED_ASNS, parse_blocked_asns(entry_blocked_asns(entry))
+    )
+    asn_lookup = asn_resolver(hass) if live_blocked_asns else None
     region_settings = entry_public_region_settings(hass, entry)
     region_rules = frozenset(region_settings["public_region_rules"])
     ban_manager = hass.http.app.get(KEY_BAN_MANAGER)
@@ -565,6 +572,8 @@ def without_disallowed_activity(
             filtered.append(dict(event))
             continue
         if _is_allowed(address, live_blocked_networks):
+            continue
+        if ip_asn_is_blocked(address, live_blocked_asns, asn_lookup):
             continue
         if live_default_deny and not (
             event.get("source") == "home_assistant"

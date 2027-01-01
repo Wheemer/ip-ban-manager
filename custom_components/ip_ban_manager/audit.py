@@ -10,6 +10,7 @@ from homeassistant.components import logbook
 from homeassistant.core import HomeAssistant
 
 from .const import (
+    ATTR_ASN,
     ATTR_ATTEMPTS,
     ATTR_IP_ADDRESS,
     ATTR_MESSAGE,
@@ -20,6 +21,8 @@ from .const import (
     EVENT_ALLOWLIST_NETWORK_ADDED,
     EVENT_ALLOWLIST_NETWORK_REMOVED,
     EVENT_ALLOWLISTED_LOGIN_ESCALATED,
+    EVENT_BLOCKED_ASN_ADDED,
+    EVENT_BLOCKED_ASN_REMOVED,
     EVENT_BLOCKED_NETWORK_ADDED,
     EVENT_BLOCKED_NETWORK_REMOVED,
     EVENT_IP_BANNED,
@@ -180,6 +183,26 @@ def record_blocked_network_removed(
         {ATTR_NETWORK: network, ATTR_SOURCE: source},
     )
     _log_change(hass, f"Removed blocked network {network} ({source})")
+
+
+def record_blocked_asn_added(hass: HomeAssistant, asn: str, source: str) -> None:
+    """Record that a blocked ASN was added."""
+    _fire_event(
+        hass,
+        EVENT_BLOCKED_ASN_ADDED,
+        {ATTR_ASN: asn, ATTR_SOURCE: source},
+    )
+    _log_change(hass, f"Added blocked ASN {asn} ({source})")
+
+
+def record_blocked_asn_removed(hass: HomeAssistant, asn: str, source: str) -> None:
+    """Record that a blocked ASN was removed."""
+    _fire_event(
+        hass,
+        EVENT_BLOCKED_ASN_REMOVED,
+        {ATTR_ASN: asn, ATTR_SOURCE: source},
+    )
+    _log_change(hass, f"Removed blocked ASN {asn} ({source})")
 
 
 def record_geoip_updated(hass: HomeAssistant, source: str) -> None:

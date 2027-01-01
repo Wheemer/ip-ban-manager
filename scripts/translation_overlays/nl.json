@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Zet confirm op true voordat u alle IP-bans wist."
+    },
+    "invalid_asn": {
+      "message": "{asn} is geen geldig autonoom-systeemnummer."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Locatiegegevens:",
       "update": "Bijwerken",
       "download": "Downloaden",
-      "downloading": "GeoIP-database downloaden..."
+      "downloading": "GeoIP-database downloaden...",
+      "asn_installed": "ASN-database geïnstalleerd - {date}",
+      "asn_not_installed": "ASN-database niet geïnstalleerd",
+      "auto_update_hint": "Installeer nieuwe DB-IP City- en ASN-edities op de achtergrond na de eerste download."
     },
     "health": {
       "title": "Gezondheidscontrole vereist aandacht",
@@ -368,8 +374,6 @@
       "npm_error": "Activiteit van Nginx Proxy Manager is niet beschikbaar: {error}",
       "none": "Geen recente activiteit.",
       "request_count": "Verzoeken: {count}",
-      "recent": "Recent",
-      "history": "Geschiedenis",
       "clear": "Geschiedenis wissen",
       "clear_confirm": "Opgeslagen geschiedenis wissen? Recente activiteit blijft zichtbaar."
     },
@@ -378,6 +382,11 @@
       "cancel": "Annuleren",
       "continue": "Doorgaan",
       "dismiss": "Sluiten"
+    },
+    "blocked_asns": {
+      "title": "Geblokkeerde netwerken (ASN)",
+      "hint": "Blokkeer publieke IP-adressen waarvan het ASN (autonoom systeem) op de lijst staat. Vereist de DB-IP ASN Lite-database (gedownload met GeoIP-update). Onbekende ASN-lookups worden toegelaten.",
+      "placeholder": "ASN, bijv. 13335 of AS13335"
     }
   },
   "entity": {
@@ -393,6 +402,9 @@
       },
       "failed_login_sources": {
         "name": "Mislukte loginbronnen"
+      },
+      "blocked_asns": {
+        "name": "Geblokkeerde netwerken (ASN)"
       }
     },
     "switch": {

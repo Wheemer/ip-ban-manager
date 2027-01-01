@@ -139,7 +139,9 @@
     "attribution": "Dati posizione:",
     "download": "Scarica",
     "downloading": "Download del database GeoIP in corso...",
-    "update": "Aggiorna"
+    "update": "Aggiorna",
+    "asn_installed": "Database ASN installato - {date}",
+    "asn_not_installed": "Database ASN non installato"
   },
   "regional_thresholds": {
     "title": "Divieti di accesso regionali",
@@ -234,6 +236,11 @@
     "cancel": "Annulla",
     "continue": "Continua",
     "dismiss": "Chiudi"
+  },
+  "blocked_asns": {
+    "title": "ASN bloccate",
+    "hint": "Blocca gli IP pubblici il cui ASN (sistema autonomo) è in elenco. Richiede il database DB-IP ASN Lite (scaricato con l'aggiornamento GeoIP). Gli ASN sconosciuti sono consentiti.",
+    "placeholder": "ASN, es. 13335 o AS13335"
   },
   "link_certificate": {
     "title": "Home Assistant Link client certificate",

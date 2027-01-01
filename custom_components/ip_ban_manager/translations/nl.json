@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Zet confirm op true voordat u alle IP-bans wist."
+    },
+    "invalid_asn": {
+      "message": "{asn} is geen geldig autonoom-systeemnummer."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "Ingeschreven certificaatapparaten"
+      },
+      "blocked_asns": {
+        "name": "Geblokkeerde netwerken (ASN)"
       }
     },
     "switch": {

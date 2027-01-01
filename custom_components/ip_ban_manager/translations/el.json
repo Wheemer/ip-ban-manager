@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Ορίστε confirm σε true πριν εκκαθαρίσετε όλους τους αποκλεισμούς IP."
+    },
+    "invalid_asn": {
+      "message": "{asn} δεν είναι έγκυρος αριθμός αυτόνομου συστήματος."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "Καταχωρισμένες συσκευές πιστοποιητικού"
+      },
+      "blocked_asns": {
+        "name": "Αποκλεισμένα ASN"
       }
     },
     "switch": {

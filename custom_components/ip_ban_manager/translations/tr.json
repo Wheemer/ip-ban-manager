@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Tüm IP yasaklarını temizlemeden önce confirm değerini true yapın."
+    },
+    "invalid_asn": {
+      "message": "{asn} geçerli bir otonom sistem numarası değil."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "Kayıtlı sertifika cihazları"
+      },
+      "blocked_asns": {
+        "name": "Engellenen ASNlar"
       }
     },
     "switch": {

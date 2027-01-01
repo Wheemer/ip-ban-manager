@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Aseta confirm arvoon true ennen kaikkien IP-estojen tyhjentämistä."
+    },
+    "invalid_asn": {
+      "message": "{asn} ei ole kelvollinen autonomisen järjestelmän numero."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Sijaintitiedot:",
       "update": "Päivitä",
       "download": "Lataa",
-      "downloading": "Ladataan GeoIP-tietokantaa..."
+      "downloading": "Ladataan GeoIP-tietokantaa...",
+      "asn_installed": "ASN-tietokanta asennettu - {date}",
+      "asn_not_installed": "ASN-tietokantaa ei ole asennettu",
+      "auto_update_hint": "Asenna uudet DB-IP City- ja ASN-julkaisut taustalla ensimmäisen latauksen jälkeen."
     },
     "health": {
       "title": "Kuntotarkistus vaatii huomiota",
@@ -368,8 +374,6 @@
       "npm_error": "Nginx Proxy Managerin toiminta ei ole saatavilla: {error}",
       "none": "Ei viimeaikaista toimintaa.",
       "request_count": "Pyynnöt: {count}",
-      "recent": "Viimeisimmät",
-      "history": "Historia",
       "clear": "Tyhjennä historia",
       "clear_confirm": "Tyhjennetäänkö tallennettu historia? Viimeaikainen toiminta jää näkyviin."
     },
@@ -378,6 +382,11 @@
       "cancel": "Peruuta",
       "continue": "Jatka",
       "dismiss": "Sulje"
+    },
+    "blocked_asns": {
+      "title": "Estetyt ASN",
+      "hint": "Estä julkiset IP-osoitteet, joiden ASN (autonominen järjestelmä) on listalla. Vaatii DB-IP ASN Lite -tietokannan (ladattu GeoIP-päivityksessä). Tuntemattomat ASN sallitaan.",
+      "placeholder": "ASN, esim. 13335 tai AS13335"
     }
   },
   "entity": {
@@ -393,6 +402,9 @@
       },
       "failed_login_sources": {
         "name": "Epäonnistuneet kirjautumislähteet"
+      },
+      "blocked_asns": {
+        "name": "Estetyt ASN"
       }
     },
     "switch": {

@@ -139,7 +139,9 @@
     "attribution": "Δεδομένα τοποθεσίας:",
     "download": "Λήψη",
     "downloading": "Λήψη βάσης δεδομένων GeoIP...",
-    "update": "Ενημέρωση"
+    "update": "Ενημέρωση",
+    "asn_installed": "Βάση ASN εγκατεστημένη - {date}",
+    "asn_not_installed": "Η βάση ASN δεν είναι εγκατεστημένη"
   },
   "regional_thresholds": {
     "title": "Περιφερειακές απαγορεύσεις σύνδεσης",
@@ -234,6 +236,11 @@
     "cancel": "Ακύρωση",
     "continue": "Συνέχεια",
     "dismiss": "Κλείσιμο"
+  },
+  "blocked_asns": {
+    "title": "Αποκλεισμένα ASN",
+    "hint": "Αποκλείστε δημόσιες IP των οποίων το ASN (αυτόνομο σύστημα) είναι στη λίστα. Απαιτεί τη βάση DB-IP ASN Lite (λήψη με ενημέρωση GeoIP). Άγνωστα ASN επιτρέπονται.",
+    "placeholder": "ASN, π.χ. 13335 ή AS13335"
   },
   "link_certificate": {
     "title": "Home Assistant Link client certificate",

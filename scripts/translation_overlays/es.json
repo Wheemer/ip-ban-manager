@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Establezca confirm en true antes de borrar todos los bloqueos IP."
+    },
+    "invalid_asn": {
+      "message": "{asn} no es un número de sistema autónomo válido."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Datos de ubicación:",
       "update": "Actualizar",
       "download": "Descargar",
-      "downloading": "Descargando base de datos GeoIP..."
+      "downloading": "Descargando base de datos GeoIP...",
+      "asn_installed": "Base ASN instalada - {date}",
+      "asn_not_installed": "Base ASN no instalada",
+      "auto_update_hint": "Instale ediciones DB-IP City y ASN en segundo plano tras la primera descarga."
     },
     "health": {
       "title": "La comprobación de estado requiere atención",
@@ -368,8 +374,6 @@
       "npm_error": "La actividad de Nginx Proxy Manager no está disponible: {error}",
       "none": "Sin actividad reciente.",
       "request_count": "Solicitudes: {count}",
-      "recent": "Reciente",
-      "history": "Historial",
       "clear": "Borrar historial",
       "clear_confirm": "¿Borrar el historial guardado? La actividad reciente seguirá visible."
     },
@@ -378,6 +382,11 @@
       "cancel": "Cancelar",
       "continue": "Continuar",
       "dismiss": "Cerrar"
+    },
+    "blocked_asns": {
+      "title": "ASNs bloqueadas",
+      "hint": "Bloquee IP públicas cuyo ASN (sistema autónomo) esté en la lista. Requiere la base DB-IP ASN Lite (se descarga con la actualización GeoIP). Los ASN desconocidos se permiten.",
+      "placeholder": "ASN, p. ej. 13335 o AS13335"
     }
   },
   "entity": {
@@ -393,6 +402,9 @@
       },
       "failed_login_sources": {
         "name": "Orígenes de inicio de sesión fallidos"
+      },
+      "blocked_asns": {
+        "name": "ASNs bloqueadas"
       }
     },
     "switch": {

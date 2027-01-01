@@ -23,6 +23,7 @@ from .const import (
     CONF_ALLOWLISTED_LOGINS_CAN_BAN,
     CONF_AUTO_BAN_ENABLED,
     CONF_BAN_NOTIFICATIONS_ENABLED,
+    CONF_BLOCKED_ASNS,
     CONF_BLOCKED_NETWORKS,
     CONF_BLOCKED_REQUEST_LOGGING_ENABLED,
     CONF_CALLBACK_ROUTE_PROTECTION_ENABLED,
@@ -50,15 +51,23 @@ MAX_ACTIVITY_HISTORY_HOURS = 168
 
 def normalize_activity_history_hours(value: object) -> int:
     """Require a bounded whole-hour history retention value."""
-    if (
-        isinstance(value, bool)
-        or not str(value).strip().isascii()
-        or not str(value).strip().isdigit()
-    ):
+    if isinstance(value, bool):
         raise HomeAssistantError(
             "History retention must be a whole number of hours (1-168)."
         )
-    hours = int(str(value).strip())
+    if isinstance(value, float):
+        if not value.is_integer():
+            raise HomeAssistantError(
+                "History retention must be a whole number of hours (1-168)."
+            )
+        hours = int(value)
+    else:
+        text = str(value).strip()
+        if not text.isascii() or not text.isdigit():
+            raise HomeAssistantError(
+                "History retention must be a whole number of hours (1-168)."
+            )
+        hours = int(text)
     if not 1 <= hours <= MAX_ACTIVITY_HISTORY_HOURS:
         raise HomeAssistantError("History retention must be between 1 and 168 hours.")
     return hours
@@ -108,6 +117,14 @@ def entry_blocked_networks(entry: ConfigEntry) -> list[str]:
     return entry.options.get(
         CONF_BLOCKED_NETWORKS,
         entry.data.get(CONF_BLOCKED_NETWORKS, []),
+    )
+
+
+def entry_blocked_asns(entry: ConfigEntry) -> list[str]:
+    """Return configured blocked ASN strings for a config entry."""
+    return entry.options.get(
+        CONF_BLOCKED_ASNS,
+        entry.data.get(CONF_BLOCKED_ASNS, []),
     )
 
 

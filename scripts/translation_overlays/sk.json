@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Pred vymazaním všetkých IP zákazov nastavte confirm na true."
+    },
+    "invalid_asn": {
+      "message": "{asn} nie je platné číslo autonómneho systému."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Údaje o polohe:",
       "update": "Aktualizovať",
       "download": "Stiahnuť",
-      "downloading": "Sťahuje sa databáza GeoIP..."
+      "downloading": "Sťahuje sa databáza GeoIP...",
+      "asn_installed": "Databáza ASN nainštalovaná - {date}",
+      "asn_not_installed": "Databáza ASN nie je nainštalovaná",
+      "auto_update_hint": "Po prvom stiahnutí inštalujte nové vydania DB-IP City a ASN na pozadí."
     },
     "health": {
       "title": "Kontrola stavu vyžaduje pozornosť",
@@ -368,8 +374,6 @@
       "npm_error": "Aktivita Nginx Proxy Manager nie je dostupná: {error}",
       "none": "Žiadna nedávna aktivita.",
       "request_count": "Požiadavky: {count}",
-      "recent": "Nedávne",
-      "history": "História",
       "clear": "Vymazať históriu",
       "clear_confirm": "Vymazať uloženú históriu? Nedávna aktivita zostane viditeľná."
     },
@@ -378,6 +382,11 @@
       "cancel": "Zrušiť",
       "continue": "Pokračovať",
       "dismiss": "Zavrieť"
+    },
+    "blocked_asns": {
+      "title": "Blokované siete (ASN)",
+      "hint": "Blokujte verejné IP adresy, ktorých ASN (autonómny systém) je v zozname. Vyžaduje databázu DB-IP ASN Lite (stiahnutú pri aktualizácii GeoIP). Neznáme ASN sú povolené.",
+      "placeholder": "ASN, napr. 13335 alebo AS13335"
     }
   },
   "entity": {
@@ -393,6 +402,9 @@
       },
       "failed_login_sources": {
         "name": "Zdroje neúspešného prihlásenia"
+      },
+      "blocked_asns": {
+        "name": "Blokované siete (ASN)"
       }
     },
     "switch": {

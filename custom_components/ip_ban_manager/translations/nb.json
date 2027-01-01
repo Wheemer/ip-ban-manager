@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Sett confirm til true før du fjerner alle IP-utestengelser."
+    },
+    "invalid_asn": {
+      "message": "{asn} er ikke et gyldig autonomt systemnummer."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "Registrerte sertifikatenheter"
+      },
+      "blocked_asns": {
+        "name": "Blokkerte ASN"
       }
     },
     "switch": {

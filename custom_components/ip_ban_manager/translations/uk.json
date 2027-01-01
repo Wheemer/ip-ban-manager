@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Встановіть confirm у true перед очищенням усіх IP-блокувань."
+    },
+    "invalid_asn": {
+      "message": "{asn} не є дійсним номером автономної системи."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "Зареєстровані пристрої з сертифікатом"
+      },
+      "blocked_asns": {
+        "name": "Заблоковані мережі (ASN)"
       }
     },
     "switch": {

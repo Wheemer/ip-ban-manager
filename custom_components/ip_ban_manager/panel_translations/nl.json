@@ -139,7 +139,9 @@
     "attribution": "Locatiegegevens:",
     "download": "Downloaden",
     "downloading": "GeoIP-database downloaden...",
-    "update": "Bijwerken"
+    "update": "Bijwerken",
+    "asn_installed": "ASN-database geïnstalleerd - {date}",
+    "asn_not_installed": "ASN-database niet geïnstalleerd"
   },
   "regional_thresholds": {
     "title": "Regionale inlogverboden",
@@ -234,6 +236,11 @@
     "cancel": "Annuleren",
     "continue": "Doorgaan",
     "dismiss": "Sluiten"
+  },
+  "blocked_asns": {
+    "title": "Geblokkeerde netwerken (ASN)",
+    "hint": "Blokkeer publieke IP-adressen waarvan het ASN (autonoom systeem) op de lijst staat. Vereist de DB-IP ASN Lite-database (gedownload met GeoIP-update). Onbekende ASN-lookups worden toegelaten.",
+    "placeholder": "ASN, bijv. 13335 of AS13335"
   },
   "link_certificate": {
     "title": "Home Assistant Link client certificate",

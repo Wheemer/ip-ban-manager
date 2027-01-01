@@ -42,6 +42,7 @@ from .const import (
     CONF_ALLOWLISTED_LOGINS_CAN_BAN,
     CONF_AUTO_BAN_ENABLED,
     CONF_BAN_NOTIFICATIONS_ENABLED,
+    CONF_BLOCKED_ASNS,
     CONF_BLOCKED_NETWORKS,
     CONF_BLOCKED_REQUEST_LOGGING_ENABLED,
     CONF_DEFAULT_DENY_ENABLED,
@@ -64,6 +65,7 @@ from .entry_helpers import (
     entry_allowlisted_logins_can_ban,
     entry_auto_ban_enabled,
     entry_ban_notifications_enabled,
+    entry_blocked_asns,
     entry_blocked_networks,
     entry_blocked_request_logging_enabled,
     entry_default_deny_enabled,
@@ -80,6 +82,7 @@ from .entry_helpers import (
 )
 from .entry_meta import (
     entry_allowlist_meta,
+    entry_blocked_asn_meta,
     entry_blocked_network_meta,
     format_network_entries,
 )
@@ -322,11 +325,15 @@ async def async_panel_payload(
             **entry_public_region_settings(hass, entry),
             CONF_IP_ADDRESSES: entry_ip_addresses(entry),
             CONF_BLOCKED_NETWORKS: entry_blocked_networks(entry),
+            CONF_BLOCKED_ASNS: entry_blocked_asns(entry),
             "allowlist_entries": format_network_entries(
                 entry_ip_addresses(entry), entry_allowlist_meta(entry)
             ),
             "blocked_network_entries": format_network_entries(
                 entry_blocked_networks(entry), entry_blocked_network_meta(entry)
+            ),
+            "blocked_asn_entries": format_network_entries(
+                entry_blocked_asns(entry), entry_blocked_asn_meta(entry)
             ),
             CONF_AUTO_BAN_ENABLED: entry_auto_ban_enabled(entry),
             CONF_ACTIVITY_HISTORY_HOURS: entry_activity_history_hours(entry),

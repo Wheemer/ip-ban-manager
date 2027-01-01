@@ -99,6 +99,7 @@ from custom_components.ip_ban_manager import (
 from custom_components.ip_ban_manager.const import (
     ATTR_ADDED_AT,
     ATTR_ALLOWLISTED_LOGINS_CAN_BAN,
+    ATTR_ASN,
     ATTR_ATTEMPTS,
     ATTR_BANNED_IPS,
     ATTR_BLOCKED_NETWORKS,
@@ -140,6 +141,8 @@ from custom_components.ip_ban_manager.const import (
     EVENT_ALLOWLIST_NETWORK_ADDED,
     EVENT_ALLOWLIST_NETWORK_REMOVED,
     EVENT_ALLOWLISTED_LOGIN_ESCALATED,
+    EVENT_BLOCKED_ASN_ADDED,
+    EVENT_BLOCKED_ASN_REMOVED,
     EVENT_BLOCKED_NETWORK_ADDED,
     EVENT_BLOCKED_NETWORK_REMOVED,
     EVENT_IP_BANNED,
@@ -148,12 +151,14 @@ from custom_components.ip_ban_manager.const import (
     EVENT_LOGIN_THRESHOLD_REACHED,
     LEGACY_DOMAIN,
     SERVICE_ADD_ALLOWLIST_NETWORK,
+    SERVICE_ADD_BLOCKED_ASN,
     SERVICE_ADD_BLOCKED_NETWORK,
     SERVICE_ADD_IP_BAN,
     SERVICE_EXPORT_CONFIG,
     SERVICE_IMPORT_CONFIG,
     SERVICE_REMOVE_ALL_IP_BANS,
     SERVICE_REMOVE_ALLOWLIST_NETWORK,
+    SERVICE_REMOVE_BLOCKED_ASN,
     SERVICE_REMOVE_BLOCKED_NETWORK,
     SERVICE_REMOVE_IP_BAN,
     SERVICE_UPDATE_GEOIP,
@@ -481,6 +486,8 @@ async def test_setup_entry_does_not_wait_for_legacy_folder_cleanup(
     assert await hass.config_entries.async_setup(entry.entry_id)
     assert hass.services.has_service(DOMAIN, SERVICE_ADD_IP_BAN)
     assert hass.services.has_service(DOMAIN, SERVICE_ADD_BLOCKED_NETWORK)
+    assert hass.services.has_service(DOMAIN, SERVICE_ADD_BLOCKED_ASN)
+    assert hass.services.has_service(DOMAIN, SERVICE_REMOVE_BLOCKED_ASN)
     assert hass.services.has_service(DOMAIN, SERVICE_UPDATE_GEOIP)
     assert hass.services.has_service(DOMAIN, SERVICE_EXPORT_CONFIG)
     assert hass.services.has_service(DOMAIN, SERVICE_IMPORT_CONFIG)

@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Setează confirm la true înainte de a șterge toate interdicțiile IP."
+    },
+    "invalid_asn": {
+      "message": "{asn} nu este un număr de sistem autonom valid."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Date de locație:",
       "update": "Actualizează",
       "download": "Descărcați",
-      "downloading": "Se descarcă baza de date GeoIP..."
+      "downloading": "Se descarcă baza de date GeoIP...",
+      "asn_installed": "Bază de date ASN instalată - {date}",
+      "asn_not_installed": "Baza de date ASN nu este instalată",
+      "auto_update_hint": "Instalați ediții DB-IP City și ASN în fundal după prima descărcare."
     },
     "health": {
       "title": "Verificarea stării necesită atenție",
@@ -368,8 +374,6 @@
       "npm_error": "Activitatea Nginx Proxy Manager nu este disponibilă: {error}",
       "none": "Nicio activitate recentă.",
       "request_count": "Cereri: {count}",
-      "recent": "Recentă",
-      "history": "Istoric",
       "clear": "Șterge istoricul",
       "clear_confirm": "Ștergeți istoricul salvat? Activitatea recentă va rămâne vizibilă."
     },
@@ -378,6 +382,11 @@
       "cancel": "Anulează",
       "continue": "Continuă",
       "dismiss": "Închide"
+    },
+    "blocked_asns": {
+      "title": "ASN blocate",
+      "hint": "Blocați IP-urile publice al căror ASN (sistem autonom) este în listă. Necesită baza DB-IP ASN Lite (descărcată la actualizarea GeoIP). ASN-urile necunoscute sunt permise.",
+      "placeholder": "ASN, ex. 13335 sau AS13335"
     }
   },
   "entity": {
@@ -393,6 +402,9 @@
       },
       "failed_login_sources": {
         "name": "Surse de autentificare eșuate"
+      },
+      "blocked_asns": {
+        "name": "ASN blocate"
       }
     },
     "switch": {

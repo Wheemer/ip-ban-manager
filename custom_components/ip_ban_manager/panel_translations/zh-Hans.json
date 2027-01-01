@@ -139,7 +139,9 @@
     "attribution": "位置数据：",
     "download": "下载",
     "downloading": "正在下载 GeoIP 数据库...",
-    "update": "更新"
+    "update": "更新",
+    "asn_installed": "ASN 数据库已安装 - {date}",
+    "asn_not_installed": "ASN 数据库未安装"
   },
   "regional_thresholds": {
     "title": "区域登录禁令",
@@ -234,6 +236,11 @@
     "cancel": "取消",
     "continue": "继续",
     "dismiss": "关闭"
+  },
+  "blocked_asns": {
+    "title": "已阻止的ASN",
+    "hint": "阻止 ASN（自治系统号）在列表中的公网 IP。需要 DB-IP ASN Lite 数据库（随 GeoIP 更新下载）。未知 ASN 将放行。",
+    "placeholder": "ASN，例如 13335 或 AS13335"
   },
   "link_certificate": {
     "title": "Home Assistant Link client certificate",

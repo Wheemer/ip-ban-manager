@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "すべての IP BAN を消去する前に confirm を true に設定してください。"
+    },
+    "invalid_asn": {
+      "message": "{asn} は有効な自律システム番号ではありません。"
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "登録済み証明書デバイス"
+      },
+      "blocked_asns": {
+        "name": "ブロックされたASN"
       }
     },
     "switch": {

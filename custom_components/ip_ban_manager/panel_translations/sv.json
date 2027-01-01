@@ -139,7 +139,9 @@
     "attribution": "Platsdata:",
     "download": "Ladda ner",
     "downloading": "Laddar ned GeoIP-databas...",
-    "update": "Uppdatera"
+    "update": "Uppdatera",
+    "asn_installed": "ASN-databas installerad - {date}",
+    "asn_not_installed": "ASN-databas inte installerad"
   },
   "regional_thresholds": {
     "title": "Regionala inloggningsförbud",
@@ -234,6 +236,11 @@
     "cancel": "Avbryt",
     "continue": "Fortsätt",
     "dismiss": "Stäng"
+  },
+  "blocked_asns": {
+    "title": "Blockerade nätverk (ASN)",
+    "hint": "Blockera offentliga IP-adresser vars ASN (autonomt system) finns i listan. Kräver DB-IP ASN Lite (laddas ned med GeoIP-uppdatering). Okända ASN tillåts.",
+    "placeholder": "ASN, t.ex. 13335 eller AS13335"
   },
   "link_certificate": {
     "title": "Home Assistant Link client certificate",

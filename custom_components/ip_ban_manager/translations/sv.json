@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Sätt confirm till true innan du rensar alla IP-spärrar."
+    },
+    "invalid_asn": {
+      "message": "{asn} är inte ett giltigt autonomt systemnummer."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "Registrerade certifikatenheter"
+      },
+      "blocked_asns": {
+        "name": "Blockerade nätverk (ASN)"
       }
     },
     "switch": {

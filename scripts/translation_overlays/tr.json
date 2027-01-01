@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Tüm IP yasaklarını temizlemeden önce confirm değerini true yapın."
+    },
+    "invalid_asn": {
+      "message": "{asn} geçerli bir otonom sistem numarası değil."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Konum verileri:",
       "update": "Güncelle",
       "download": "İndir",
-      "downloading": "GeoIP veritabanı indiriliyor..."
+      "downloading": "GeoIP veritabanı indiriliyor...",
+      "asn_installed": "ASN veritabanı kurulu - {date}",
+      "asn_not_installed": "ASN veritabanı kurulu değil",
+      "auto_update_hint": "İlk indirmeden sonra yeni DB-IP City ve ASN sürümlerini arka planda kurun."
     },
     "health": {
       "title": "Sağlık kontrolü dikkat gerektiriyor",
@@ -368,8 +374,6 @@
       "npm_error": "Nginx Proxy Manager etkinliği kullanılamıyor: {error}",
       "none": "Son etkinlik yok.",
       "request_count": "İstekler: {count}",
-      "recent": "Son",
-      "history": "Geçmiş",
       "clear": "Geçmişi temizle",
       "clear_confirm": "Kayıtlı geçmiş temizlensin mi? Son etkinlik görünür kalacaktır."
     },
@@ -378,6 +382,11 @@
       "cancel": "İptal",
       "continue": "Devam et",
       "dismiss": "Kapat"
+    },
+    "blocked_asns": {
+      "title": "Engellenen ASNlar",
+      "hint": "ASN'si (otonom sistem) listede olan genel IP'leri engelleyin. DB-IP ASN Lite veritabanı gerekir (GeoIP güncellemesiyle indirilir). Bilinmeyen ASN'lere izin verilir.",
+      "placeholder": "ASN, örn. 13335 veya AS13335"
     }
   },
   "entity": {
@@ -393,6 +402,9 @@
       },
       "failed_login_sources": {
         "name": "Başarısız giriş kaynakları"
+      },
+      "blocked_asns": {
+        "name": "Engellenen ASNlar"
       }
     },
     "switch": {

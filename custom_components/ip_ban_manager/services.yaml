@@ -85,9 +85,33 @@ remove_blocked_network:
         text:
       example: 203.0.113.0/24
 
+add_blocked_asn:
+  name: Add blocked ASN
+  description: IP Ban Manager adds a managed autonomous system number (ASN) to the live blocked-ASN list without restarting Home Assistant.
+  fields:
+    asn:
+      name: ASN
+      description: The autonomous system number to block, with or without an AS prefix.
+      required: true
+      selector:
+        text:
+      example: AS13335
+
+remove_blocked_asn:
+  name: Remove blocked ASN
+  description: IP Ban Manager removes a managed ASN from the live blocked-ASN list without restarting Home Assistant.
+  fields:
+    asn:
+      name: ASN
+      description: The ASN to remove from the blocked-ASN list.
+      required: true
+      selector:
+        text:
+      example: 13335
+
 update_geoip:
   name: Update GeoIP database
-  description: IP Ban Manager downloads and installs the local DB-IP City Lite database used for GeoIP location labels.
+  description: IP Ban Manager downloads and installs the local DB-IP City Lite and ASN Lite databases used for GeoIP labels and ASN blocking.
 
 set_public_region_lock:
   name: Set Public Region Lock

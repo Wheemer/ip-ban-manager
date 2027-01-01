@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Imposta confirm su true prima di cancellare tutti i blocchi IP."
+    },
+    "invalid_asn": {
+      "message": "{asn} non è un numero di sistema autonomo valido."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "Dispositivi con certificato registrati"
+      },
+      "blocked_asns": {
+        "name": "ASN bloccate"
       }
     },
     "switch": {

@@ -102,6 +102,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Définissez confirm sur true avant d'effacer tous les bannissements IP."
+    },
+    "invalid_asn": {
+      "message": "{asn} n'est pas un numéro de système autonome valide."
     }
   },
   "issues": {
@@ -193,7 +196,7 @@
     },
     "allowed_ips": {
       "title": "IP autorisées",
-      "hint": "Adresses IPv4/IPv6, réseaux et noms DNS/DDNS de confiance. Les bannissements d’IP exacts sont prioritaires. Les entrées autorisées contournent les blocages de réseaux, de régions et le refus par défaut. Les noms sont résolus et actualisés en arrière-plan.",
+      "hint": "Adresses IPv4/IPv6, réseaux et noms DNS/DDNS de confiance. Les bannissements d’IP exacts sont prioritaires. Les entrées autorisées contournent les blocages de réseaux, d'ASN, de régions et le refus par défaut. Les noms sont résolus et actualisés en arrière-plan.",
       "placeholder": "Adresse IP, CIDR, caractère générique ou nom d’hôte DNS",
       "remove_confirm": "Supprimer cette IP autorisée ? Avec le refus par défaut ou des réseaux bloqués actifs, supprimer une entrée de confiance peut bloquer l'accès."
     },
@@ -271,7 +274,10 @@
       "attribution": "Données de localisation :",
       "update": "Mettre à jour",
       "download": "Télécharger",
-      "downloading": "Téléchargement de la base de données GeoIP..."
+      "downloading": "Téléchargement de la base de données GeoIP...",
+      "asn_installed": "Base ASN installée - {date}",
+      "asn_not_installed": "Base ASN non installée",
+      "auto_update_hint": "Installer les éditions DB-IP City et ASN en arrière-plan après le premier téléchargement."
     },
     "health": {
       "title": "Le contrôle d'intégrité nécessite votre attention",
@@ -365,8 +371,6 @@
       "npm_error": "Activité de Nginx Proxy Manager indisponible : {error}",
       "none": "Aucune activité récente.",
       "request_count": "Requêtes : {count}",
-      "recent": "Récente",
-      "history": "Historique",
       "clear": "Effacer l’historique",
       "clear_confirm": "Effacer l’historique enregistré ? L’activité récente restera visible."
     },
@@ -375,6 +379,11 @@
       "cancel": "Annuler",
       "continue": "Continuer",
       "dismiss": "Fermer"
+    },
+    "blocked_asns": {
+      "title": "ASNs bloqués",
+      "hint": "Bloquez les IP publiques dont le numéro ASN (système autonome) figure dans la liste. Nécessite la base DB-IP ASN Lite (téléchargée avec la mise à jour GeoIP). Les ASN inconnus sont autorisés.",
+      "placeholder": "ASN, p. ex. 13335 ou AS13335"
     }
   },
   "entity": {
@@ -390,6 +399,9 @@
       },
       "failed_login_sources": {
         "name": "Sources de connexion échouées"
+      },
+      "blocked_asns": {
+        "name": "ASNs bloqués"
       }
     },
     "switch": {

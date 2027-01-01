@@ -139,7 +139,9 @@
     "attribution": "Helyadatok:",
     "download": "Letöltés",
     "downloading": "GeoIP adatbázis letöltése...",
-    "update": "Frissítés"
+    "update": "Frissítés",
+    "asn_installed": "ASN-adatbázis telepítve - {date}",
+    "asn_not_installed": "ASN-adatbázis nincs telepítve"
   },
   "regional_thresholds": {
     "title": "Regionális bejelentkezési tiltások",
@@ -234,6 +236,11 @@
     "cancel": "Mégse",
     "continue": "Folytatás",
     "dismiss": "Bezárás"
+  },
+  "blocked_asns": {
+    "title": "Blokkolt ASNok",
+    "hint": "Tiltsa a nyilvános IP-címeket, ha ASN-jük (autonóm rendszer) szerepel a listán. DB-IP ASN Lite adatbázis szükséges (GeoIP-frissítéskor töltődik le). Ismeretlen ASN engedélyezett.",
+    "placeholder": "ASN, pl. 13335 vagy AS13335"
   },
   "link_certificate": {
     "title": "Home Assistant Link client certificate",

@@ -1,0 +1,727 @@
+{
+  "de": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} ist keine gültige Autonomous-System-Nummer."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "Blockierte ASNs"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "Blockierte ASNs",
+        "hint": "Öffentliche IPs blockieren, deren ASN (Autonomous System) einer gelisteten Nummer entspricht. Erfordert die DB-IP-ASN-Lite-Datenbank (Download mit GeoIP-Aktualisierung). Unbekannte ASN-Lookups werden durchgelassen.",
+        "placeholder": "ASN, z. B. 13335 oder AS13335"
+      },
+      "geoip": {
+        "asn_installed": "ASN-Datenbank installiert - {date}",
+        "asn_not_installed": "ASN-Datenbank nicht installiert",
+        "auto_update_hint": "DB-IP-City- und ASN-Ausgaben nach dem ersten Download im Hintergrund installieren."
+      },
+      "allowed_ips": {
+        "hint": "Vertrauenswürdige IPv4-/IPv6-Adressen, Netzwerke und DNS-/DDNS-Namen. Exakte IP-Sperren haben Vorrang. Erlaubte Einträge umgehen Netzwerk-, ASN-, Regions- und Standardsperren. Namen werden im Hintergrund aufgelöst und aktualisiert."
+      }
+    }
+  },
+  "fr": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} n'est pas un numéro de système autonome valide."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "ASNs bloqués"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "ASNs bloqués",
+        "hint": "Bloquez les IP publiques dont le numéro ASN (système autonome) figure dans la liste. Nécessite la base DB-IP ASN Lite (téléchargée avec la mise à jour GeoIP). Les ASN inconnus sont autorisés.",
+        "placeholder": "ASN, p. ex. 13335 ou AS13335"
+      },
+      "geoip": {
+        "asn_installed": "Base ASN installée - {date}",
+        "asn_not_installed": "Base ASN non installée",
+        "auto_update_hint": "Installer les éditions DB-IP City et ASN en arrière-plan après le premier téléchargement."
+      },
+      "allowed_ips": {
+        "hint": "Adresses IPv4/IPv6, réseaux et noms DNS/DDNS de confiance. Les bannissements d’IP exacts sont prioritaires. Les entrées autorisées contournent les blocages de réseaux, d'ASN, de régions et le refus par défaut. Les noms sont résolus et actualisés en arrière-plan."
+      }
+    }
+  },
+  "nl": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} is geen geldig autonoom-systeemnummer."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "Geblokkeerde netwerken (ASN)"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "Geblokkeerde netwerken (ASN)",
+        "hint": "Blokkeer publieke IP-adressen waarvan het ASN (autonoom systeem) op de lijst staat. Vereist de DB-IP ASN Lite-database (gedownload met GeoIP-update). Onbekende ASN-lookups worden toegelaten.",
+        "placeholder": "ASN, bijv. 13335 of AS13335"
+      },
+      "geoip": {
+        "asn_installed": "ASN-database geïnstalleerd - {date}",
+        "asn_not_installed": "ASN-database niet geïnstalleerd",
+        "auto_update_hint": "Installeer nieuwe DB-IP City- en ASN-edities op de achtergrond na de eerste download."
+      },
+      "allowed_ips": {
+        "hint": "Vertrouwde IPv4-/IPv6-adressen, netwerken en DNS-/DDNS-namen. Exacte IP-blokkades hebben voorrang. Toegestane items omzeilen netwerkblokkades, regiobeperkingen en standaardweigering. Namen worden op de achtergrond opgezocht en vernieuwd."
+      }
+    }
+  },
+  "es": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} no es un número de sistema autónomo válido."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "ASNs bloqueadas"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "ASNs bloqueadas",
+        "hint": "Bloquee IP públicas cuyo ASN (sistema autónomo) esté en la lista. Requiere la base DB-IP ASN Lite (se descarga con la actualización GeoIP). Los ASN desconocidos se permiten.",
+        "placeholder": "ASN, p. ej. 13335 o AS13335"
+      },
+      "geoip": {
+        "asn_installed": "Base ASN instalada - {date}",
+        "asn_not_installed": "Base ASN no instalada",
+        "auto_update_hint": "Instale ediciones DB-IP City y ASN en segundo plano tras la primera descarga."
+      },
+      "allowed_ips": {
+        "hint": "Direcciones IPv4/IPv6, redes y nombres DNS/DDNS de confianza. Los bloqueos de IP exactos tienen prioridad. Las entradas permitidas omiten los bloqueos de redes, regiones y la denegación por defecto. Los nombres se resuelven y actualizan en segundo plano."
+      }
+    }
+  },
+  "it": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} non è un numero di sistema autonomo valido."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "ASN bloccate"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "ASN bloccate",
+        "hint": "Blocca gli IP pubblici il cui ASN (sistema autonomo) è in elenco. Richiede il database DB-IP ASN Lite (scaricato con l'aggiornamento GeoIP). Gli ASN sconosciuti sono consentiti.",
+        "placeholder": "ASN, es. 13335 o AS13335"
+      },
+      "geoip": {
+        "asn_installed": "Database ASN installato - {date}",
+        "asn_not_installed": "Database ASN non installato",
+        "auto_update_hint": "Installa in background le edizioni DB-IP City e ASN dopo il primo download."
+      },
+      "allowed_ips": {
+        "hint": "Indirizzi IPv4/IPv6, reti e nomi DNS/DDNS attendibili. I blocchi IP esatti hanno la precedenza. Le voci consentite ignorano i blocchi di rete, geografici e il rifiuto predefinito. I nomi vengono risolti e aggiornati in background."
+      }
+    }
+  },
+  "pl": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} nie jest prawidłowym numerem systemu autonomicznego."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "Zablokowane sieci (ASN)"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "Zablokowane sieci (ASN)",
+        "hint": "Blokuj publiczne adresy IP, których ASN (system autonomiczny) jest na liście. Wymaga bazy DB-IP ASN Lite (pobieranej przy aktualizacji GeoIP). Nieznane ASN są przepuszczane.",
+        "placeholder": "ASN, np. 13335 lub AS13335"
+      },
+      "geoip": {
+        "asn_installed": "Baza ASN zainstalowana - {date}",
+        "asn_not_installed": "Baza ASN nie jest zainstalowana",
+        "auto_update_hint": "Instaluj w tle nowe wydania DB-IP City i ASN po pierwszym pobraniu."
+      },
+      "allowed_ips": {
+        "hint": "Zaufane adresy IPv4/IPv6, sieci i nazwy DNS/DDNS. Blokady konkretnych adresów IP mają pierwszeństwo. Dozwolone wpisy omijają blokady sieci, regionów i domyślną odmowę. Nazwy są rozwiązywane i odświeżane w tle."
+      }
+    }
+  },
+  "pt": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} não é um número de sistema autónomo válido."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "ASNs bloqueadas"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "ASNs bloqueadas",
+        "hint": "Bloqueie IPs públicos cujo ASN (sistema autónomo) conste da lista. Requer a base de dados DB-IP ASN Lite (transferida com a atualização GeoIP). ASNs desconhecidos são permitidos.",
+        "placeholder": "ASN, p. ex. 13335 ou AS13335"
+      },
+      "geoip": {
+        "asn_installed": "Base de dados ASN instalada - {date}",
+        "asn_not_installed": "Base de dados ASN não instalada",
+        "auto_update_hint": "Instale edições DB-IP City e ASN em segundo plano após a primeira transferência."
+      },
+      "allowed_ips": {
+        "hint": "Endereços IPv4/IPv6, redes e nomes DNS/DDNS de confiança. Os bloqueios de IP exatos têm prioridade. As entradas permitidas ignoram bloqueios de rede, região e a recusa predefinida. Os nomes são resolvidos e atualizados em segundo plano."
+      }
+    }
+  },
+  "pt-BR": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} não é um número de sistema autônomo válido."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "ASNs bloqueadas"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "ASNs bloqueadas",
+        "hint": "Bloqueie IPs públicos cujo ASN (sistema autônomo) esteja na lista. Requer o banco DB-IP ASN Lite (baixado com a atualização GeoIP). ASNs desconhecidos são permitidos.",
+        "placeholder": "ASN, ex. 13335 ou AS13335"
+      },
+      "geoip": {
+        "asn_installed": "Banco ASN instalado - {date}",
+        "asn_not_installed": "Banco ASN não instalado",
+        "auto_update_hint": "Instale edições DB-IP City e ASN em segundo plano após o primeiro download."
+      },
+      "allowed_ips": {
+        "hint": "Endereços IPv4/IPv6, redes e nomes DNS/DDNS confiáveis. Bloqueios de IP exatos têm prioridade. Entradas permitidas ignoram bloqueios de rede, região e a recusa padrão. Os nomes são resolvidos e atualizados em segundo plano."
+      }
+    }
+  },
+  "sv": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} är inte ett giltigt autonomt systemnummer."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "Blockerade nätverk (ASN)"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "Blockerade nätverk (ASN)",
+        "hint": "Blockera offentliga IP-adresser vars ASN (autonomt system) finns i listan. Kräver DB-IP ASN Lite (laddas ned med GeoIP-uppdatering). Okända ASN tillåts.",
+        "placeholder": "ASN, t.ex. 13335 eller AS13335"
+      },
+      "geoip": {
+        "asn_installed": "ASN-databas installerad - {date}",
+        "asn_not_installed": "ASN-databas inte installerad",
+        "auto_update_hint": "Installera nya DB-IP City- och ASN-utgåvor i bakgrunden efter första nedladdningen."
+      },
+      "allowed_ips": {
+        "hint": "Betrodda IPv4-/IPv6-adresser, nätverk och DNS-/DDNS-namn. Exakta IP-blockeringar har företräde. Tillåtna poster kringgår nätverksblockering, regionslås och standardnekande. Namn slås upp och uppdateras i bakgrunden."
+      }
+    }
+  },
+  "cs": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} není platné číslo autonomního systému."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "Blokované sítě (ASN)"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "Blokované sítě (ASN)",
+        "hint": "Blokujte veřejné IP adresy, jejichž ASN (autonomní systém) je v seznamu. Vyžaduje databázi DB-IP ASN Lite (staženou při aktualizaci GeoIP). Neznámá ASN jsou povolena.",
+        "placeholder": "ASN, např. 13335 nebo AS13335"
+      },
+      "geoip": {
+        "asn_installed": "Databáze ASN nainstalována - {date}",
+        "asn_not_installed": "Databáze ASN není nainstalována",
+        "auto_update_hint": "Po prvním stažení instalujte nové edice DB-IP City a ASN na pozadí."
+      },
+      "allowed_ips": {
+        "hint": "Důvěryhodné adresy a sítě IPv4/IPv6 a názvy DNS/DDNS. Přesné zákazy IP mají přednost. Povolené položky obcházejí blokování sítí, oblastí a výchozí odmítnutí. Názvy se překládají a obnovují na pozadí."
+      }
+    }
+  },
+  "ru": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} не является допустимым номером автономной системы."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "Заблокированные ASN"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "Заблокированные ASN",
+        "hint": "Блокируйте публичные IP, чей ASN (автономная система) в списке. Нужна база DB-IP ASN Lite (загружается с обновлением GeoIP). Неизвестные ASN пропускаются.",
+        "placeholder": "ASN, напр. 13335 или AS13335"
+      },
+      "geoip": {
+        "asn_installed": "База ASN установлена - {date}",
+        "asn_not_installed": "База ASN не установлена",
+        "auto_update_hint": "Устанавливайте новые выпуски DB-IP City и ASN в фоне после первой загрузки."
+      },
+      "allowed_ips": {
+        "hint": "Доверенные адреса IPv4/IPv6, сети и имена DNS/DDNS. Блокировки конкретных IP имеют приоритет. Разрешённые записи обходят блокировку сетей, регионов и запрет по умолчанию. Имена разрешаются и обновляются в фоновом режиме."
+      }
+    }
+  },
+  "uk": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} не є дійсним номером автономної системи."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "Заблоковані мережі (ASN)"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "Заблоковані мережі (ASN)",
+        "hint": "Блокуйте публічні IP, чий ASN (автономна система) у списку. Потрібна база DB-IP ASN Lite (завантажується з оновленням GeoIP). Невідомі ASN пропускаються.",
+        "placeholder": "ASN, напр. 13335 або AS13335"
+      },
+      "geoip": {
+        "asn_installed": "Базу ASN встановлено - {date}",
+        "asn_not_installed": "Базу ASN не встановлено",
+        "auto_update_hint": "Встановлюйте нові випуски DB-IP City та ASN у фоні після першого завантаження."
+      },
+      "allowed_ips": {
+        "hint": "Довірені адреси IPv4/IPv6, мережі та імена DNS/DDNS. Блокування конкретних IP мають пріоритет. Дозволені записи обходять блокування мереж, регіонів і заборону за замовчуванням. Імена визначаються й оновлюються у фоновому режимі."
+      }
+    }
+  },
+  "tr": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} geçerli bir otonom sistem numarası değil."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "Engellenen ASNlar"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "Engellenen ASNlar",
+        "hint": "ASN'si (otonom sistem) listede olan genel IP'leri engelleyin. DB-IP ASN Lite veritabanı gerekir (GeoIP güncellemesiyle indirilir). Bilinmeyen ASN'lere izin verilir.",
+        "placeholder": "ASN, örn. 13335 veya AS13335"
+      },
+      "geoip": {
+        "asn_installed": "ASN veritabanı kurulu - {date}",
+        "asn_not_installed": "ASN veritabanı kurulu değil",
+        "auto_update_hint": "İlk indirmeden sonra yeni DB-IP City ve ASN sürümlerini arka planda kurun."
+      },
+      "allowed_ips": {
+        "hint": "Güvenilen IPv4/IPv6 adresleri, ağlar ve DNS/DDNS adları. Tam IP engelleri önceliklidir. İzin verilen kayıtlar ağ ve bölge engellerini ve varsayılan reddetmeyi atlar. Adlar arka planda çözümlenir ve yenilenir."
+      }
+    }
+  },
+  "zh-Hans": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} 不是有效的自治系统号。"
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "已阻止的ASN"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "已阻止的ASN",
+        "hint": "阻止 ASN（自治系统号）在列表中的公网 IP。需要 DB-IP ASN Lite 数据库（随 GeoIP 更新下载）。未知 ASN 将放行。",
+        "placeholder": "ASN，例如 13335 或 AS13335"
+      },
+      "geoip": {
+        "asn_installed": "ASN 数据库已安装 - {date}",
+        "asn_not_installed": "ASN 数据库未安装",
+        "auto_update_hint": "首次下载后在后台安装新的 DB-IP City 与 ASN 版本。"
+      },
+      "allowed_ips": {
+        "hint": "受信任的 IPv4/IPv6 地址、网络及 DNS/DDNS 主机名。精确 IP 封禁优先。允许的条目可绕过网络封禁、地区限制和默认拒绝。主机名在后台解析并刷新。"
+      }
+    }
+  },
+  "zh-Hant": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} 不是有效的自治系統號。"
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "已封鎖的網絡 (ASN)"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "已封鎖的網絡 (ASN)",
+        "hint": "阻擋 ASN（自治系統號）在清單中的公網 IP。需要 DB-IP ASN Lite 資料庫（隨 GeoIP 更新下載）。未知 ASN 將放行。",
+        "placeholder": "ASN，例如 13335 或 AS13335"
+      },
+      "geoip": {
+        "asn_installed": "ASN 資料庫已安裝 - {date}",
+        "asn_not_installed": "ASN 資料庫未安裝",
+        "auto_update_hint": "首次下載後在背景安裝新的 DB-IP City 與 ASN 版本。"
+      },
+      "allowed_ips": {
+        "hint": "信任的 IPv4/IPv6 位址、網路及 DNS/DDNS 主機名稱。個別 IP 封鎖優先。允許的項目可略過網路封鎖、地區限制及預設拒絕。主機名稱會在背景解析並更新。"
+      }
+    }
+  },
+  "ja": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} は有効な自律システム番号ではありません。"
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "ブロックされたASN"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "ブロックされたASN",
+        "hint": "リストされた ASN（自律システム番号）の公網 IP をブロックします。DB-IP ASN Lite データベースが必要です（GeoIP 更新で取得）。不明な ASN は許可されます。",
+        "placeholder": "ASN（例: 13335 または AS13335）"
+      },
+      "geoip": {
+        "asn_installed": "ASN データベースをインストール済み - {date}",
+        "asn_not_installed": "ASN データベース未インストール",
+        "auto_update_hint": "初回ダウンロード後に DB-IP City と ASN の新版をバックグラウンドでインストールします。"
+      },
+      "allowed_ips": {
+        "hint": "信頼する IPv4/IPv6 アドレス、ネットワーク、DNS/DDNS ホスト名。個別の IP ブロックが優先されます。許可した項目はネットワーク制限、地域制限、既定の拒否を回避します。ホスト名はバックグラウンドで名前解決と更新を行います。"
+      }
+    }
+  },
+  "ko": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn}은(는) 유효한 자율 시스템 번호가 아닙니다."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "차단된 네트워크 (ASN)"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "차단된 네트워크 (ASN)",
+        "hint": "목록에 있는 ASN(자율 시스템)의 공인 IP를 차단합니다. DB-IP ASN Lite 데이터베이스가 필요합니다(GeoIP 업데이트 시 다운로드). 알 수 없는 ASN은 허용됩니다.",
+        "placeholder": "ASN, 예: 13335 또는 AS13335"
+      },
+      "geoip": {
+        "asn_installed": "ASN 데이터베이스 설치됨 - {date}",
+        "asn_not_installed": "ASN 데이터베이스 미설치",
+        "auto_update_hint": "첫 다운로드 후 DB-IP City 및 ASN 새 버전을 백그라운드에서 설치합니다."
+      },
+      "allowed_ips": {
+        "hint": "신뢰하는 IPv4/IPv6 주소, 네트워크 및 DNS/DDNS 호스트 이름입니다. 개별 IP 차단이 우선합니다. 허용 항목은 네트워크 차단, 지역 제한 및 기본 거부를 우회합니다. 호스트 이름은 백그라운드에서 확인하고 갱신합니다."
+      }
+    }
+  },
+  "nb": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} er ikke et gyldig autonomt systemnummer."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "Blokkerte ASN"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "Blokkerte ASN",
+        "hint": "Blokker offentlige IP-er hvis ASN (autonomt system) står på listen. Krever DB-IP ASN Lite (lastes ned med GeoIP-oppdatering). Ukjente ASN tillates.",
+        "placeholder": "ASN, f.eks. 13335 eller AS13335"
+      },
+      "geoip": {
+        "asn_installed": "ASN-database installert - {date}",
+        "asn_not_installed": "ASN-database ikke installert",
+        "auto_update_hint": "Installer nye DB-IP City- og ASN-utgaver i bakgrunnen etter første nedlasting."
+      },
+      "allowed_ips": {
+        "hint": "Betrodde IPv4-/IPv6-adresser, nettverk og DNS-/DDNS-navn. Eksakte IP-blokkeringer har forrang. Tillatte oppføringer omgår nettverksblokkering, regionslås og standardavvisning. Navn slås opp og oppdateres i bakgrunnen."
+      }
+    }
+  },
+  "da": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} er ikke et gyldigt autonomt systemnummer."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "Blokerede ASN"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "Blokerede ASN",
+        "hint": "Bloker offentlige IP-adresser, hvis ASN (autonomt system) står på listen. Kræver DB-IP ASN Lite (hentes med GeoIP-opdatering). Ukendte ASN tillades.",
+        "placeholder": "ASN, f.eks. 13335 eller AS13335"
+      },
+      "geoip": {
+        "asn_installed": "ASN-database installeret - {date}",
+        "asn_not_installed": "ASN-database ikke installeret",
+        "auto_update_hint": "Installer nye DB-IP City- og ASN-udgaver i baggrunden efter første download."
+      },
+      "allowed_ips": {
+        "hint": "Betroede IPv4-/IPv6-adresser, netværk og DNS-/DDNS-navne. Præcise IP-blokeringer har forrang. Tilladte poster omgår netværksblokering, regionslås og standardafvisning. Navne opløses og opdateres i baggrunden."
+      }
+    }
+  },
+  "fi": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} ei ole kelvollinen autonomisen järjestelmän numero."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "Estetyt ASN"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "Estetyt ASN",
+        "hint": "Estä julkiset IP-osoitteet, joiden ASN (autonominen järjestelmä) on listalla. Vaatii DB-IP ASN Lite -tietokannan (ladattu GeoIP-päivityksessä). Tuntemattomat ASN sallitaan.",
+        "placeholder": "ASN, esim. 13335 tai AS13335"
+      },
+      "geoip": {
+        "asn_installed": "ASN-tietokanta asennettu - {date}",
+        "asn_not_installed": "ASN-tietokantaa ei ole asennettu",
+        "auto_update_hint": "Asenna uudet DB-IP City- ja ASN-julkaisut taustalla ensimmäisen latauksen jälkeen."
+      },
+      "allowed_ips": {
+        "hint": "Luotetut IPv4-/IPv6-osoitteet, verkot ja DNS-/DDNS-nimet. Tarkat IP-estot ovat ensisijaisia. Sallitut merkinnät ohittavat verkko- ja alue-estot sekä oletuseston. Nimet selvitetään ja päivitetään taustalla."
+      }
+    }
+  },
+  "ca": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} no és un número de sistema autònom vàlid."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "ASN bloquejades"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "ASN bloquejades",
+        "hint": "Bloquegeu IP públiques el cui ASN (sistema autònom) és a la llista. Requereix la base de dades DB-IP ASN Lite (baixada amb l'actualització GeoIP). Els ASN desconeguts es permeten.",
+        "placeholder": "ASN, p. ex. 13335 o AS13335"
+      },
+      "geoip": {
+        "asn_installed": "Base de dades ASN instal·lada - {date}",
+        "asn_not_installed": "Base de dades ASN no instal·lada",
+        "auto_update_hint": "Instal·leu edicions DB-IP City i ASN en segon pla després de la primera baixada."
+      },
+      "allowed_ips": {
+        "hint": "Adreces, xarxes IPv4/IPv6 i noms DNS/DDNS de confiança. Els bloquejos d’IP exactes tenen prioritat. Les entrades permeses eviten els bloquejos de xarxa, regió i denegació per defecte. Els noms es resolen i s’actualitzen en segon pla."
+      }
+    }
+  },
+  "hu": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} nem érvényes autonóm rendszerszám."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "Blokkolt ASNok"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "Blokkolt ASNok",
+        "hint": "Tiltsa a nyilvános IP-címeket, ha ASN-jük (autonóm rendszer) szerepel a listán. DB-IP ASN Lite adatbázis szükséges (GeoIP-frissítéskor töltődik le). Ismeretlen ASN engedélyezett.",
+        "placeholder": "ASN, pl. 13335 vagy AS13335"
+      },
+      "geoip": {
+        "asn_installed": "ASN-adatbázis telepítve - {date}",
+        "asn_not_installed": "ASN-adatbázis nincs telepítve",
+        "auto_update_hint": "Az első letöltés után telepítse a DB-IP City és ASN kiadásokat a háttérben."
+      },
+      "allowed_ips": {
+        "hint": "Megbízható IPv4/IPv6-címek, hálózatok és DNS/DDNS-nevek. A pontos IP-tiltások elsőbbséget élveznek. Az engedélyezett bejegyzések megkerülik a hálózati és területi tiltásokat, valamint az alapértelmezett elutasítást. A nevek feloldása és frissítése a háttérben történik."
+      }
+    }
+  },
+  "sk": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} nie je platné číslo autonómneho systému."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "Blokované siete (ASN)"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "Blokované siete (ASN)",
+        "hint": "Blokujte verejné IP adresy, ktorých ASN (autonómny systém) je v zozname. Vyžaduje databázu DB-IP ASN Lite (stiahnutú pri aktualizácii GeoIP). Neznáme ASN sú povolené.",
+        "placeholder": "ASN, napr. 13335 alebo AS13335"
+      },
+      "geoip": {
+        "asn_installed": "Databáza ASN nainštalovaná - {date}",
+        "asn_not_installed": "Databáza ASN nie je nainštalovaná",
+        "auto_update_hint": "Po prvom stiahnutí inštalujte nové vydania DB-IP City a ASN na pozadí."
+      },
+      "allowed_ips": {
+        "hint": "Dôveryhodné adresy a siete IPv4/IPv6 a názvy DNS/DDNS. Presné blokovania IP majú prednosť. Povolené položky obchádzajú blokovanie sietí, oblastí a predvolené odmietnutie. Názvy sa prekladajú a obnovujú na pozadí."
+      }
+    }
+  },
+  "ro": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} nu este un număr de sistem autonom valid."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "ASN blocate"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "ASN blocate",
+        "hint": "Blocați IP-urile publice al căror ASN (sistem autonom) este în listă. Necesită baza DB-IP ASN Lite (descărcată la actualizarea GeoIP). ASN-urile necunoscute sunt permise.",
+        "placeholder": "ASN, ex. 13335 sau AS13335"
+      },
+      "geoip": {
+        "asn_installed": "Bază de date ASN instalată - {date}",
+        "asn_not_installed": "Baza de date ASN nu este instalată",
+        "auto_update_hint": "Instalați ediții DB-IP City și ASN în fundal după prima descărcare."
+      },
+      "allowed_ips": {
+        "hint": "Adrese IPv4/IPv6, rețele și nume DNS/DDNS de încredere. Blocările IP exacte au prioritate. Intrările permise ocolesc blocările de rețea, regiune și refuzul implicit. Numele sunt rezolvate și actualizate în fundal."
+      }
+    }
+  },
+  "el": {
+    "exceptions": {
+      "invalid_asn": {
+        "message": "{asn} δεν είναι έγκυρος αριθμός αυτόνομου συστήματος."
+      }
+    },
+    "entity": {
+      "sensor": {
+        "blocked_asns": {
+          "name": "Αποκλεισμένα ASN"
+        }
+      }
+    },
+    "panel": {
+      "blocked_asns": {
+        "title": "Αποκλεισμένα ASN",
+        "hint": "Αποκλείστε δημόσιες IP των οποίων το ASN (αυτόνομο σύστημα) είναι στη λίστα. Απαιτεί τη βάση DB-IP ASN Lite (λήψη με ενημέρωση GeoIP). Άγνωστα ASN επιτρέπονται.",
+        "placeholder": "ASN, π.χ. 13335 ή AS13335"
+      },
+      "geoip": {
+        "asn_installed": "Βάση ASN εγκατεστημένη - {date}",
+        "asn_not_installed": "Η βάση ASN δεν είναι εγκατεστημένη",
+        "auto_update_hint": "Εγκαταστήστε εκδόσεις DB-IP City και ASN στο παρασκήνιο μετά την πρώτη λήψη."
+      },
+      "allowed_ips": {
+        "hint": "Έμπιστες διευθύνσεις IPv4/IPv6, δίκτυα και ονόματα DNS/DDNS. Οι αποκλεισμοί συγκεκριμένων IP έχουν προτεραιότητα. Οι επιτρεπόμενες εγγραφές παρακάμπτουν τους αποκλεισμούς δικτύου, περιοχής και την προεπιλεγμένη άρνηση. Τα ονόματα επιλύονται και ανανεώνονται στο παρασκήνιο."
+      }
+    }
+  }
+}

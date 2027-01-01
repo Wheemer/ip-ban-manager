@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Pred vymazaním všetkých IP zákazov nastavte confirm na true."
+    },
+    "invalid_asn": {
+      "message": "{asn} nie je platné číslo autonómneho systému."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "Zapísané zariadenia s certifikátom"
+      },
+      "blocked_asns": {
+        "name": "Blokované siete (ASN)"
       }
     },
     "switch": {

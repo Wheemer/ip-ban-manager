@@ -15,6 +15,7 @@ from .const import DOMAIN
 
 GEOIP_DIR = "geoip"
 GEOIP_FILENAME = "dbip-city-lite.mmdb"
+GEOIP_ASN_FILENAME = "dbip-asn-lite.mmdb"
 CONFIG_EXPORT_FILENAME = "ip-ban-manager-backup.yaml"
 SNAPSHOT_DIR = "snapshots"
 SNAPSHOT_KEEP = 3
@@ -72,6 +73,11 @@ def snapshot_existing_file(path: Path, snapshots: Path) -> bool:
 def geoip_database_path(hass: HomeAssistant) -> Path:
     """Return the local GeoIP database path owned by this integration."""
     return Path(hass.config.path(DOMAIN, GEOIP_DIR, GEOIP_FILENAME))
+
+
+def geoip_asn_database_path(hass: HomeAssistant) -> Path:
+    """Return the local ASN GeoIP database path owned by this integration."""
+    return Path(hass.config.path(DOMAIN, GEOIP_DIR, GEOIP_ASN_FILENAME))
 
 
 def config_export_path(hass: HomeAssistant) -> Path:

@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Állítsa a confirm értékét true-ra az összes IP-tiltás törlése előtt."
+    },
+    "invalid_asn": {
+      "message": "{asn} nem érvényes autonóm rendszerszám."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "Regisztrált tanúsítványos eszközök"
+      },
+      "blocked_asns": {
+        "name": "Blokkolt ASNok"
       }
     },
     "switch": {

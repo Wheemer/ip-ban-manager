@@ -72,6 +72,11 @@
     "hint": "Managed IPv4/IPv6 CIDR or wildcard networks, enforced without writing ranges into ip_bans.yaml.",
     "placeholder": "CIDR or wildcard network"
   },
+  "blocked_asns": {
+    "title": "Blocked ASNs",
+    "hint": "Block public IPs whose autonomous system (ASN) matches a listed number. Requires the DB-IP ASN Lite database (downloaded with Update GeoIP). Unknown ASN lookups are allowed through.",
+    "placeholder": "ASN, e.g. 13335 or AS13335"
+  },
   "silenced_logins": {
     "title": "Silenced allowlisted-login notifications",
     "hint": "Addresses silenced from allowlisted-login alerts."
@@ -132,6 +137,8 @@
     "title": "GeoIP database",
     "not_installed": "Not installed",
     "installed": "Installed - {date}",
+    "asn_installed": "ASN database installed - {date}",
+    "asn_not_installed": "ASN database not installed",
     "download_hint": "Database not installed",
     "attribution": "Location data:",
     "download": "Download",

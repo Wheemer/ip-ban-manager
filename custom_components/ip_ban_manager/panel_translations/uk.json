@@ -139,7 +139,9 @@
     "attribution": "Дані про місцезнаходження:",
     "download": "Завантажити",
     "downloading": "Завантаження бази даних GeoIP...",
-    "update": "Оновити"
+    "update": "Оновити",
+    "asn_installed": "Базу ASN встановлено - {date}",
+    "asn_not_installed": "Базу ASN не встановлено"
   },
   "regional_thresholds": {
     "title": "Регіональні заборони входу",
@@ -234,6 +236,11 @@
     "cancel": "Скасувати",
     "continue": "Продовжити",
     "dismiss": "Закрити"
+  },
+  "blocked_asns": {
+    "title": "Заблоковані мережі (ASN)",
+    "hint": "Блокуйте публічні IP, чий ASN (автономна система) у списку. Потрібна база DB-IP ASN Lite (завантажується з оновленням GeoIP). Невідомі ASN пропускаються.",
+    "placeholder": "ASN, напр. 13335 або AS13335"
   },
   "link_certificate": {
     "title": "Home Assistant Link client certificate",

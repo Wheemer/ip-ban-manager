@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Definiu confirm com a true abans d'esborrar tots els bloquejos IP."
+    },
+    "invalid_asn": {
+      "message": "{asn} no és un número de sistema autònom vàlid."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "Dispositius amb certificat inscrits"
+      },
+      "blocked_asns": {
+        "name": "ASN bloquejades"
       }
     },
     "switch": {

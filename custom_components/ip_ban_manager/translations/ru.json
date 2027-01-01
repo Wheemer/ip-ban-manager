@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Установите confirm в true перед очисткой всех IP-блокировок."
+    },
+    "invalid_asn": {
+      "message": "{asn} не является допустимым номером автономной системы."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "Зарегистрированные устройства с сертификатом"
+      },
+      "blocked_asns": {
+        "name": "Заблокированные ASN"
       }
     },
     "switch": {

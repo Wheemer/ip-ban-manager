@@ -139,7 +139,9 @@
     "attribution": "Konum verileri:",
     "download": "İndir",
     "downloading": "GeoIP veritabanı indiriliyor...",
-    "update": "Güncelle"
+    "update": "Güncelle",
+    "asn_installed": "ASN veritabanı kurulu - {date}",
+    "asn_not_installed": "ASN veritabanı kurulu değil"
   },
   "regional_thresholds": {
     "title": "Bölgesel giriş yasakları",
@@ -234,6 +236,11 @@
     "cancel": "İptal",
     "continue": "Devam et",
     "dismiss": "Kapat"
+  },
+  "blocked_asns": {
+    "title": "Engellenen ASNlar",
+    "hint": "ASN'si (otonom sistem) listede olan genel IP'leri engelleyin. DB-IP ASN Lite veritabanı gerekir (GeoIP güncellemesiyle indirilir). Bilinmeyen ASN'lere izin verilir.",
+    "placeholder": "ASN, örn. 13335 veya AS13335"
   },
   "link_certificate": {
     "title": "Home Assistant Link client certificate",

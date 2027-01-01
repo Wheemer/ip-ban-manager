@@ -139,7 +139,9 @@
     "attribution": "Date de locație:",
     "download": "Descărcați",
     "downloading": "Se descarcă baza de date GeoIP...",
-    "update": "Actualizează"
+    "update": "Actualizează",
+    "asn_installed": "Bază de date ASN instalată - {date}",
+    "asn_not_installed": "Baza de date ASN nu este instalată"
   },
   "regional_thresholds": {
     "title": "Interdicții regionale de conectare",
@@ -234,6 +236,11 @@
     "cancel": "Anulează",
     "continue": "Continuă",
     "dismiss": "Închide"
+  },
+  "blocked_asns": {
+    "title": "ASN blocate",
+    "hint": "Blocați IP-urile publice al căror ASN (sistem autonom) este în listă. Necesită baza DB-IP ASN Lite (descărcată la actualizarea GeoIP). ASN-urile necunoscute sunt permise.",
+    "placeholder": "ASN, ex. 13335 sau AS13335"
   },
   "link_certificate": {
     "title": "Home Assistant Link client certificate",

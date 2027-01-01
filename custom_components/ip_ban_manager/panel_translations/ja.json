@@ -139,7 +139,9 @@
     "attribution": "位置データ:",
     "download": "ダウンロード",
     "downloading": "GeoIP データベースをダウンロードしています...",
-    "update": "更新"
+    "update": "更新",
+    "asn_installed": "ASN データベースをインストール済み - {date}",
+    "asn_not_installed": "ASN データベース未インストール"
   },
   "regional_thresholds": {
     "title": "地域ごとのログイン禁止",
@@ -234,6 +236,11 @@
     "cancel": "キャンセル",
     "continue": "続行",
     "dismiss": "閉じる"
+  },
+  "blocked_asns": {
+    "title": "ブロックされたASN",
+    "hint": "リストされた ASN（自律システム番号）の公網 IP をブロックします。DB-IP ASN Lite データベースが必要です（GeoIP 更新で取得）。不明な ASN は許可されます。",
+    "placeholder": "ASN（例: 13335 または AS13335）"
   },
   "link_certificate": {
     "title": "Home Assistant Link client certificate",

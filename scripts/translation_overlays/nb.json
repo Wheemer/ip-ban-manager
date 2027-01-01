@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Sett confirm til true før du fjerner alle IP-utestengelser."
+    },
+    "invalid_asn": {
+      "message": "{asn} er ikke et gyldig autonomt systemnummer."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Posisjonsdata:",
       "update": "Oppdater",
       "download": "Last ned",
-      "downloading": "Laster ned GeoIP-database..."
+      "downloading": "Laster ned GeoIP-database...",
+      "asn_installed": "ASN-database installert - {date}",
+      "asn_not_installed": "ASN-database ikke installert",
+      "auto_update_hint": "Installer nye DB-IP City- og ASN-utgaver i bakgrunnen etter første nedlasting."
     },
     "health": {
       "title": "Helsesjekk krever oppmerksomhet",
@@ -368,8 +374,6 @@
       "npm_error": "Aktivitet fra Nginx Proxy Manager er utilgjengelig: {error}",
       "none": "Ingen nylig aktivitet.",
       "request_count": "Forespørsler: {count}",
-      "recent": "Nylig",
-      "history": "Historikk",
       "clear": "Tøm historikk",
       "clear_confirm": "Tømme lagret historikk? Nylig aktivitet forblir synlig."
     },
@@ -378,6 +382,11 @@
       "cancel": "Avbryt",
       "continue": "Fortsett",
       "dismiss": "Lukk"
+    },
+    "blocked_asns": {
+      "title": "Blokkerte ASN",
+      "hint": "Blokker offentlige IP-er hvis ASN (autonomt system) står på listen. Krever DB-IP ASN Lite (lastes ned med GeoIP-oppdatering). Ukjente ASN tillates.",
+      "placeholder": "ASN, f.eks. 13335 eller AS13335"
     }
   },
   "entity": {
@@ -393,6 +402,9 @@
       },
       "failed_login_sources": {
         "name": "Mislykkede innloggingskilder"
+      },
+      "blocked_asns": {
+        "name": "Blokkerte ASN"
       }
     },
     "switch": {

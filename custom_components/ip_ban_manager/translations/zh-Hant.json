@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "在清除所有 IP 封鎖之前，請將 confirm 設置為 true。"
+    },
+    "invalid_asn": {
+      "message": "{asn} 不是有效的自治系統號。"
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "已登記的憑證裝置"
+      },
+      "blocked_asns": {
+        "name": "已封鎖的網絡 (ASN)"
       }
     },
     "switch": {

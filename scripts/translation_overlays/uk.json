@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Встановіть confirm у true перед очищенням усіх IP-блокувань."
+    },
+    "invalid_asn": {
+      "message": "{asn} не є дійсним номером автономної системи."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Дані про місцезнаходження:",
       "update": "Оновити",
       "download": "Завантажити",
-      "downloading": "Завантаження бази даних GeoIP..."
+      "downloading": "Завантаження бази даних GeoIP...",
+      "asn_installed": "Базу ASN встановлено - {date}",
+      "asn_not_installed": "Базу ASN не встановлено",
+      "auto_update_hint": "Встановлюйте нові випуски DB-IP City та ASN у фоні після першого завантаження."
     },
     "health": {
       "title": "Перевірка стану потребує уваги",
@@ -368,8 +374,6 @@
       "npm_error": "Активність Nginx Proxy Manager недоступна: {error}",
       "none": "Немає нещодавньої активності.",
       "request_count": "Запити: {count}",
-      "recent": "Останні",
-      "history": "Історія",
       "clear": "Очистити історію",
       "clear_confirm": "Очистити збережену історію? Нещодавня активність залишиться видимою."
     },
@@ -378,6 +382,11 @@
       "cancel": "Скасувати",
       "continue": "Продовжити",
       "dismiss": "Закрити"
+    },
+    "blocked_asns": {
+      "title": "Заблоковані мережі (ASN)",
+      "hint": "Блокуйте публічні IP, чий ASN (автономна система) у списку. Потрібна база DB-IP ASN Lite (завантажується з оновленням GeoIP). Невідомі ASN пропускаються.",
+      "placeholder": "ASN, напр. 13335 або AS13335"
     }
   },
   "entity": {
@@ -393,6 +402,9 @@
       },
       "failed_login_sources": {
         "name": "Джерела невдалих входів"
+      },
+      "blocked_asns": {
+        "name": "Заблоковані мережі (ASN)"
       }
     },
     "switch": {

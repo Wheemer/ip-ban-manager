@@ -139,7 +139,9 @@
     "attribution": "Sijaintitiedot:",
     "download": "Lataa",
     "downloading": "Ladataan GeoIP-tietokantaa...",
-    "update": "Päivitä"
+    "update": "Päivitä",
+    "asn_installed": "ASN-tietokanta asennettu - {date}",
+    "asn_not_installed": "ASN-tietokantaa ei ole asennettu"
   },
   "regional_thresholds": {
     "title": "Alueelliset kirjautumiskiellot",
@@ -234,6 +236,11 @@
     "cancel": "Peruuta",
     "continue": "Jatka",
     "dismiss": "Sulje"
+  },
+  "blocked_asns": {
+    "title": "Estetyt ASN",
+    "hint": "Estä julkiset IP-osoitteet, joiden ASN (autonominen järjestelmä) on listalla. Vaatii DB-IP ASN Lite -tietokannan (ladattu GeoIP-päivityksessä). Tuntemattomat ASN sallitaan.",
+    "placeholder": "ASN, esim. 13335 tai AS13335"
   },
   "link_certificate": {
     "title": "Home Assistant Link client certificate",

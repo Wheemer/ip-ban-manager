@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Aseta confirm arvoon true ennen kaikkien IP-estojen tyhjentämistä."
+    },
+    "invalid_asn": {
+      "message": "{asn} ei ole kelvollinen autonomisen järjestelmän numero."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "Rekisteröidyt varmennelaitteet"
+      },
+      "blocked_asns": {
+        "name": "Estetyt ASN"
       }
     },
     "switch": {

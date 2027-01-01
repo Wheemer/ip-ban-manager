@@ -139,7 +139,9 @@
     "attribution": "Posisjonsdata:",
     "download": "Last ned",
     "downloading": "Laster ned GeoIP-database...",
-    "update": "Oppdater"
+    "update": "Oppdater",
+    "asn_installed": "ASN-database installert - {date}",
+    "asn_not_installed": "ASN-database ikke installert"
   },
   "regional_thresholds": {
     "title": "Regionale påloggingsforbud",
@@ -234,6 +236,11 @@
     "cancel": "Avbryt",
     "continue": "Fortsett",
     "dismiss": "Lukk"
+  },
+  "blocked_asns": {
+    "title": "Blokkerte ASN",
+    "hint": "Blokker offentlige IP-er hvis ASN (autonomt system) står på listen. Krever DB-IP ASN Lite (lastes ned med GeoIP-oppdatering). Ukjente ASN tillates.",
+    "placeholder": "ASN, f.eks. 13335 eller AS13335"
   },
   "link_certificate": {
     "title": "Home Assistant Link client certificate",

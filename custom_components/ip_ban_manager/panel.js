@@ -289,7 +289,7 @@ class IPBanManagerPanel extends HTMLElement {
     } catch (err) {
       requestFailed = true;
       this._error = this._errorMessage(err);
-      if (err.status === 400 && ["add_allowlist", "add_ban", "add_blocked_network"].includes(action)) {
+      if (err.status === 400 && ["add_allowlist", "add_ban", "add_blocked_network", "add_blocked_asn"].includes(action)) {
         this._fieldError = { action, message: this._error };
       }
       const failedSettings = action === 'set_options' ? Object.keys(extra.options || {}).filter(key => key !== 'confirmed').map(key => this._optionLabel(key)) : [];
@@ -515,7 +515,7 @@ class IPBanManagerPanel extends HTMLElement {
   }
 
   _enhanceCommands(root = this.shadowRoot) {
-    const icons = { add_ban: "mdi:shield-lock-outline", add_allowlist: "mdi:plus", add_blocked_network: "mdi:plus", remove_ban: "mdi:delete-outline", remove_allowlist: "mdi:delete-outline", remove_blocked_network: "mdi:delete-outline", unsilence_allowlisted_login: "mdi:delete-outline", remove_public_region: "mdi:delete-outline", export_config: "mdi:content-save-outline", import_config: "mdi:restore", download_config: "mdi:download", upload_config: "mdi:upload", update_geoip: "mdi:database-sync-outline", clear_activity_history: "mdi:delete-sweep-outline", npm_disconnect: "mdi:link-variant-off" };
+    const icons = { add_ban: "mdi:shield-lock-outline", add_allowlist: "mdi:plus", add_blocked_network: "mdi:plus", add_blocked_asn: "mdi:plus", remove_ban: "mdi:delete-outline", remove_allowlist: "mdi:delete-outline", remove_blocked_network: "mdi:delete-outline", remove_blocked_asn: "mdi:delete-outline", unsilence_allowlisted_login: "mdi:delete-outline", remove_public_region: "mdi:delete-outline", export_config: "mdi:content-save-outline", import_config: "mdi:restore", download_config: "mdi:download", upload_config: "mdi:upload", update_geoip: "mdi:database-sync-outline", clear_activity_history: "mdi:delete-sweep-outline", npm_disconnect: "mdi:link-variant-off" };
     root.querySelectorAll("button:not([role=tab])").forEach(button => {
       if (button.querySelector("ha-icon")) return;
       const form = button.closest("form") || (button.getAttribute("form") ? this.shadowRoot?.getElementById(button.getAttribute("form")) : null);
@@ -784,6 +784,8 @@ class IPBanManagerPanel extends HTMLElement {
       remove_allowlist: ["settings", "ip_addresses"],
       add_blocked_network: ["settings", "blocked_networks"],
       remove_blocked_network: ["settings", "blocked_networks"],
+      add_blocked_asn: ["settings", "blocked_asns"],
+      remove_blocked_asn: ["settings", "blocked_asns"],
       add_ban: ["status", "banned_ips"],
       remove_ban: ["status", "banned_ips"],
       set_public_region: ["settings", "public_region_rules"],
@@ -881,6 +883,8 @@ class IPBanManagerPanel extends HTMLElement {
       remove_ban: ["remove", "blocked_ips.title"],
       add_blocked_network: ["add", "blocked_networks.title"],
       remove_blocked_network: ["remove", "blocked_networks.title"],
+      add_blocked_asn: ["add", "blocked_asns.title"],
+      remove_blocked_asn: ["remove", "blocked_asns.title"],
       set_public_region: ["apply", "allowed_regions.title"],
       remove_public_region: ["remove", "allowed_regions.title"],
       silence_allowlisted_login: ["add", "silenced_logins.title"],
@@ -1586,7 +1590,7 @@ class IPBanManagerPanel extends HTMLElement {
         @media (max-width: 760px) { .panel-tabs { gap: 2px; } .panel-tabs button { gap: 6px; padding: 10px; } .tab-page > section > h2 { padding: 13px 16px; font-size: 16px; } }
         .tab-page > section { --section-accent: var(--primary-color); }
         .tab-page > .allowed-ips-section { --section-accent: var(--success-color, #43a047); }
-        .tab-page > .blocked-ips-section, .tab-page > .blocked-networks-section, .tab-page > .allowed-regions-section { --section-accent: var(--warning-color, #f9a825); }
+        .tab-page > .blocked-ips-section, .tab-page > .blocked-networks-section, .tab-page > .blocked-asns-section, .tab-page > .allowed-regions-section { --section-accent: var(--warning-color, #f9a825); }
         .tab-page > .notifications-section, .tab-page > .silenced-section { --section-accent: #a780c4; }
         .tab-page > .backup-section, .tab-page > .geoip-section { --section-accent: #26a69a; }
         .tab-page > section > h2 { display: flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 10px 16px; background: color-mix(in srgb, var(--section-accent) 4%, var(--card-background-color)); }
@@ -1803,7 +1807,7 @@ class IPBanManagerPanel extends HTMLElement {
           ${sections.get("allowed-ips-section") || ""}${sections.get("silenced-section") || ""}
         </div>
         <div class="tab-page blocking-grid" id="page-blocking" role="tabpanel" aria-labelledby="tab-blocking">
-          ${sections.get("blocked-ips-section") || ""}${sections.get("blocked-networks-section") || ""}${sections.get("allowed-regions-section") || ""}
+          ${sections.get("blocked-ips-section") || ""}${sections.get("blocked-networks-section") || ""}${sections.get("blocked-asns-section") || ""}${sections.get("allowed-regions-section") || ""}
         </div>
         <div class="tab-page" id="page-notifications" role="tabpanel" aria-labelledby="tab-notifications">${sections.get("notifications-section") || ""}${sections.get("logging-section") || ""}</div>
         <div class="tab-page" id="page-settings" role="tabpanel" aria-labelledby="tab-settings">
@@ -1863,6 +1867,7 @@ class IPBanManagerPanel extends HTMLElement {
       ["blocked-ips-section", this._banSection(status.banned_ips || [])],
       ["allowed-regions-section", geoip.geoip_database_present || settings.public_region_enabled || Object.keys(settings.public_region_rules || {}).length ? this._allowedRegionSection(settings) : ""],
       ["blocked-networks-section", this._blockedNetworksSection(settings)],
+      ["blocked-asns-section", this._blockedAsnsSection(settings)],
     ]);
   }
 
@@ -2062,7 +2067,7 @@ class IPBanManagerPanel extends HTMLElement {
 
   _listSection(title, hint, rows, removeAction, addAction, placeholder, extra = "", removeConfirm = "", className = "") {
     const addLabel = addAction === "add_ban" ? this._t("block") : this._t("add");
-    const addClass = ["add_ban", "add_blocked_network"].includes(addAction) ? "blocking" : "primary";
+    const addClass = ["add_ban", "add_blocked_network", "add_blocked_asn"].includes(addAction) ? "blocking" : "primary";
     return `
       <section class="${this._escape(className)}">
         ${this._heading(title, addAction === "add_allowlist" ? "mdi:shield-check-outline" : "mdi:lan-disconnect", rows.length)}
@@ -2114,6 +2119,23 @@ class IPBanManagerPanel extends HTMLElement {
       "",
       "",
       "blocked-networks-section"
+    );
+  }
+
+  _blockedAsnsSection(settings) {
+    const rows = this._networkRows(
+      settings.blocked_asn_entries || settings.blocked_asns || []
+    );
+    return this._listSection(
+      this._t("blocked_asns.title"),
+      this._t("blocked_asns.hint"),
+      rows,
+      "remove_blocked_asn",
+      "add_blocked_asn",
+      this._t("blocked_asns.placeholder"),
+      "",
+      "",
+      "blocked-asns-section"
     );
   }
 
@@ -2414,19 +2436,29 @@ class IPBanManagerPanel extends HTMLElement {
   }
 
   _geoipStatus(geoip) {
-    const installed = Boolean(geoip.geoip_database_present);
-    const updated = geoip.geoip_database_updated ? this._formatDate(geoip.geoip_database_updated) : this._t("geoip.not_installed");
-    const status = installed ? this._t("geoip.installed", { date: updated }) : this._t("geoip.download_hint");
-    const updateAvailable = installed && Boolean(geoip.geoip_update_available);
-    const buttonLabel = this._t(!installed ? "geoip.download" : updateAvailable ? "geoip.update_available" : "geoip.update");
+    const cityInstalled = Boolean(geoip.geoip_database_present);
+    const cityUpdated = geoip.geoip_database_updated ? this._formatDate(geoip.geoip_database_updated) : this._t("geoip.not_installed");
+    const cityStatus = cityInstalled ? this._t("geoip.installed", { date: cityUpdated }) : this._t("geoip.download_hint");
+    const asnInstalled = Boolean(geoip.asn_database_present);
+    const asnUpdated = geoip.asn_database_updated ? this._formatDate(geoip.asn_database_updated) : this._t("geoip.not_installed");
+    const asnStatus = asnInstalled ? this._t("geoip.asn_installed", { date: asnUpdated }) : this._t("geoip.asn_not_installed");
+    const updateAvailable = cityInstalled && Boolean(geoip.geoip_update_available);
+    const buttonLabel = this._t(!cityInstalled ? "geoip.download" : updateAvailable ? "geoip.update_available" : "geoip.update");
     return `
       <div class="geoip-status">
         <div>
           <strong>${this._t("geoip.title")}</strong>
-          <small class="database-state"><ha-icon icon="${installed ? "mdi:database-check-outline" : "mdi:database-arrow-down-outline"}" aria-hidden="true"></ha-icon>${status}</small>
+          <small class="database-state"><ha-icon icon="${cityInstalled ? "mdi:database-check-outline" : "mdi:database-arrow-down-outline"}" aria-hidden="true"></ha-icon>${cityStatus}</small>
           <small>${this._t("geoip.attribution")} <a href="https://db-ip.com" target="_blank" rel="noreferrer">DB-IP City Lite</a></small>
         </div>
         <button class="${updateAvailable ? "primary geoip-update-available" : "secondary"}" data-action="update_geoip" ${this._busy ? "disabled" : ""}>${buttonLabel}</button>
+      </div>
+      <div class="geoip-status">
+        <div>
+          <strong>ASN</strong>
+          <small class="database-state"><ha-icon icon="${asnInstalled ? "mdi:database-check-outline" : "mdi:database-arrow-down-outline"}" aria-hidden="true"></ha-icon>${asnStatus}</small>
+          <small>${this._t("geoip.attribution")} <a href="https://db-ip.com" target="_blank" rel="noreferrer">DB-IP ASN Lite</a></small>
+        </div>
       </div>
       <div class="geoip-auto-update">${this._checkbox("geoip_auto_update", this._t("geoip.auto_update"), this._t("geoip.auto_update_hint"), geoip.geoip_auto_update)}</div>
     `;

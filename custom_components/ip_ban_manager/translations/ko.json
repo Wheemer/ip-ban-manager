@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "모든 IP 차단을 지우기 전에 confirm을 true로 설정하세요."
+    },
+    "invalid_asn": {
+      "message": "{asn}은(는) 유효한 자율 시스템 번호가 아닙니다."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "등록된 인증서 기기"
+      },
+      "blocked_asns": {
+        "name": "차단된 네트워크 (ASN)"
       }
     },
     "switch": {

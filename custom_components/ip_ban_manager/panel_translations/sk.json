@@ -139,7 +139,9 @@
     "attribution": "Údaje o polohe:",
     "download": "Stiahnuť",
     "downloading": "Sťahuje sa databáza GeoIP...",
-    "update": "Aktualizovať"
+    "update": "Aktualizovať",
+    "asn_installed": "Databáza ASN nainštalovaná - {date}",
+    "asn_not_installed": "Databáza ASN nie je nainštalovaná"
   },
   "regional_thresholds": {
     "title": "Regionálne zákazy prihlásenia",
@@ -234,6 +236,11 @@
     "cancel": "Zrušiť",
     "continue": "Pokračovať",
     "dismiss": "Zavrieť"
+  },
+  "blocked_asns": {
+    "title": "Blokované siete (ASN)",
+    "hint": "Blokujte verejné IP adresy, ktorých ASN (autonómny systém) je v zozname. Vyžaduje databázu DB-IP ASN Lite (stiahnutú pri aktualizácii GeoIP). Neznáme ASN sú povolené.",
+    "placeholder": "ASN, napr. 13335 alebo AS13335"
   },
   "link_certificate": {
     "title": "Home Assistant Link client certificate",

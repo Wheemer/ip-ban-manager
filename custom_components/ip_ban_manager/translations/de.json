@@ -113,6 +113,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Setzen Sie confirm auf true, bevor Sie alle IP-Sperren löschen."
+    },
+    "invalid_asn": {
+      "message": "{asn} ist keine gültige Autonomous-System-Nummer."
     }
   },
   "issues": {
@@ -192,6 +195,9 @@
       },
       "enrolled_certificate_devices": {
         "name": "Registrierte Zertifikatsgeräte"
+      },
+      "blocked_asns": {
+        "name": "Blockierte ASNs"
       }
     },
     "switch": {
