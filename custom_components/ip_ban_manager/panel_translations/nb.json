@@ -72,6 +72,11 @@
     "hint": "Administrerte IPv4-/IPv6-CIDR- eller jokernettverk, håndhevet uten å skrive områder til ip_bans.yaml.",
     "placeholder": "CIDR- eller jokernettverk"
   },
+  "blocked_asns": {
+    "title": "Blokkerte ASN",
+    "hint": "Blokker offentlige IP-er hvis ASN (autonomt system) står på listen. Krever DB-IP ASN Lite (lastes ned med GeoIP-oppdatering). Ukjente ASN tillates.",
+    "placeholder": "ASN, f.eks. 13335 eller AS13335"
+  },
   "silenced_logins": {
     "title": "Dempede varsler for tillatte innlogginger",
     "hint": "Adresser som er dempet fra varsler om tillatte innlogginger."
@@ -129,17 +134,19 @@
     "upload_confirm": "Laste opp {filename} og erstatte nåværende IP Ban Manager-innstillinger og eksakte IP-utestengelser?"
   },
   "geoip": {
-    "update_available": "Oppdatering tilgjengelig",
-    "auto_update": "Oppdater GeoIP-databasen automatisk",
-    "auto_update_hint": "Installer nye utgaver i bakgrunnen etter første nedlasting.",
     "title": "GeoIP-database",
     "not_installed": "Ikke installert",
     "installed": "Installert - {date}",
+    "asn_installed": "ASN-database installert - {date}",
+    "asn_not_installed": "ASN-database ikke installert",
     "download_hint": "Aktiver GeoIP og bruk for å laste ned",
     "attribution": "Posisjonsdata:",
     "download": "Last ned",
     "downloading": "Laster ned GeoIP-database...",
-    "update": "Oppdater"
+    "update": "Oppdater",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
+    "auto_update_hint": "Installer nye DB-IP City- og ASN-utgaver i bakgrunnen etter første nedlasting."
   },
   "regional_thresholds": {
     "title": "Regionale påloggingsforbud",
@@ -177,7 +184,11 @@
     "last_sync": "Sist synkronisert: {date}",
     "sync": "Synkroniser nå",
     "disconnect": "Koble fra",
-    "disconnect_confirm": "Koble fra Nginx Proxy Manager? IP Ban Manager sine regler vil bli fjernet fra den valgte proxy-verten."
+    "disconnect_confirm": "Koble fra Nginx Proxy Manager? IP Ban Manager sine regler vil bli fjernet fra den valgte proxy-verten.",
+    "allow_anywhere": "Allow certificate holders to browse from anywhere",
+    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
+    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
+    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
   },
   "health": {
     "title": "Helsesjekk krever oppmerksomhet",
@@ -204,6 +215,7 @@
     "npm_select_host": "Proxy-vert valgt.",
     "npm_sync": "Nginx Proxy Manager regler synkronisert.",
     "npm_disconnect": "Nginx Proxy Manager frakoblet.",
+    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Aktivitetshistorikken er tømt.",
     "update_geoip": "GeoIP-databasen er oppdatert."
   },
@@ -211,11 +223,13 @@
     "title": "Innkommende aktivitet",
     "hint": "Ett sammendrag per kilde-IP. Forespørsler fra Home Assistant og Nginx Proxy Manager slås sammen.",
     "npm_error": "Aktivitet fra Nginx Proxy Manager er utilgjengelig: {error}",
-    "none": "Ingen innkommende aktivitet.",
+    "none": "Ingen nylig aktivitet.",
     "request_count": "Forespørsler: {count}",
+    "recent": "Nylig",
+    "history": "Historikk",
     "retention": "Historikken lagres i {hours} timer.",
     "clear": "Tøm historikk",
-    "clear_confirm": "Tømme den lagrede aktivitetshistorikken?",
+    "clear_confirm": "Tømme lagret historikk? Nylig aktivitet forblir synlig.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
@@ -234,5 +248,22 @@
     "cancel": "Avbryt",
     "continue": "Fortsett",
     "dismiss": "Lukk"
+  },
+  "link_certificate": {
+    "title": "Home Assistant Link client certificate",
+    "intro": "Create and import a certificate on each device before enabling the requirement.",
+    "generate": "Generate device certificate",
+    "generating": "Generating certificate...",
+    "ready": "Device certificate ready.",
+    "key_profile_label": "CA and device key type",
+    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
+    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
+    "profiles": {
+      "rsa_2048": "RSA 2048 (legacy default)",
+      "rsa_3072": "RSA 3072",
+      "rsa_4096": "RSA 4096",
+      "ec_p256": "EC P-256",
+      "ec_p384": "EC P-384 (recommended)"
+    }
   }
 }

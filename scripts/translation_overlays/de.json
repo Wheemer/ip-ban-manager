@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Setzen Sie confirm auf true, bevor Sie alle IP-Sperren löschen."
+    },
+    "invalid_asn": {
+      "message": "{asn} ist keine gültige Autonomous-System-Nummer."
     }
   },
   "issues": {
@@ -196,7 +199,7 @@
     },
     "allowed_ips": {
       "title": "Erlaubte IPs",
-      "hint": "Vertrauenswürdige IPv4-/IPv6-Adressen, Netzwerke und DNS-/DDNS-Namen. Exakte IP-Sperren haben Vorrang. Erlaubte Einträge umgehen Netzwerk-, Regions- und Standardsperren. Namen werden im Hintergrund aufgelöst und aktualisiert.",
+      "hint": "Vertrauenswürdige IPv4-/IPv6-Adressen, Netzwerke und DNS-/DDNS-Namen. Exakte IP-Sperren haben Vorrang. Erlaubte Einträge umgehen Netzwerk-, ASN-, Regions- und Standardsperren. Namen werden im Hintergrund aufgelöst und aktualisiert.",
       "placeholder": "IP-Adresse, CIDR, Platzhalter oder DNS-Hostname",
       "remove_confirm": "Diese erlaubte IP entfernen? Bei aktivem Default-Deny oder blockierten Netzwerken kann das den Zugriff sperren."
     },
@@ -274,7 +277,10 @@
       "attribution": "Standortdaten:",
       "update": "Aktualisieren",
       "download": "Herunterladen",
-      "downloading": "Die GeoIP-Datenbank wird heruntergeladen..."
+      "downloading": "Die GeoIP-Datenbank wird heruntergeladen...",
+      "asn_installed": "ASN-Datenbank installiert - {date}",
+      "asn_not_installed": "ASN-Datenbank nicht installiert",
+      "auto_update_hint": "DB-IP-City- und ASN-Ausgaben nach dem ersten Download im Hintergrund installieren."
     },
     "health": {
       "title": "Integritätsprüfung erfordert Aufmerksamkeit",
@@ -378,6 +384,11 @@
       "cancel": "Abbrechen",
       "continue": "Fortfahren",
       "dismiss": "Schließen"
+    },
+    "blocked_asns": {
+      "title": "Blockierte ASNs",
+      "hint": "Öffentliche IPs blockieren, deren ASN (Autonomous System) einer gelisteten Nummer entspricht. Erfordert die DB-IP-ASN-Lite-Datenbank (Download mit GeoIP-Aktualisierung). Unbekannte ASN-Lookups werden durchgelassen.",
+      "placeholder": "ASN, z. B. 13335 oder AS13335"
     }
   },
   "entity": {
@@ -393,6 +404,9 @@
       },
       "failed_login_sources": {
         "name": "Fehlgeschlagene Login-Quellen"
+      },
+      "blocked_asns": {
+        "name": "Blockierte ASNs"
       }
     },
     "switch": {

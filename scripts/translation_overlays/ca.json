@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Definiu confirm com a true abans d'esborrar tots els bloquejos IP."
+    },
+    "invalid_asn": {
+      "message": "{asn} no és un número de sistema autònom vàlid."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Dades d'ubicació:",
       "update": "Actualitza",
       "download": "Descarregar",
-      "downloading": "S'està baixant la base de dades GeoIP..."
+      "downloading": "S'està baixant la base de dades GeoIP...",
+      "asn_installed": "Base de dades ASN instal·lada - {date}",
+      "asn_not_installed": "Base de dades ASN no instal·lada",
+      "auto_update_hint": "Instal·leu edicions DB-IP City i ASN en segon pla després de la primera baixada."
     },
     "health": {
       "title": "La comprovació de salut necessita atenció",
@@ -378,6 +384,11 @@
       "cancel": "Cancel·la",
       "continue": "Continua",
       "dismiss": "Tanca"
+    },
+    "blocked_asns": {
+      "title": "ASN bloquejades",
+      "hint": "Bloquegeu IP públiques el cui ASN (sistema autònom) és a la llista. Requereix la base de dades DB-IP ASN Lite (baixada amb l'actualització GeoIP). Els ASN desconeguts es permeten.",
+      "placeholder": "ASN, p. ex. 13335 o AS13335"
     }
   },
   "entity": {
@@ -393,6 +404,9 @@
       },
       "failed_login_sources": {
         "name": "Fonts d'inici de sessió fallides"
+      },
+      "blocked_asns": {
+        "name": "ASN bloquejades"
       }
     },
     "switch": {

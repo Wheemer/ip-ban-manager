@@ -21,6 +21,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import dt as dt_util
 
+from .blocked_asn import validate_blocked_asns
 from .ban_ops import (
     async_commit_ip_bans,
     ban_manager,
@@ -41,6 +42,8 @@ from .const import (
     CONF_ALLOWLISTED_LOGINS_CAN_BAN,
     CONF_AUTO_BAN_ENABLED,
     CONF_BAN_NOTIFICATIONS_ENABLED,
+    CONF_BLOCKED_ASN_ENTRY_META,
+    CONF_BLOCKED_ASNS,
     CONF_BLOCKED_NETWORK_ENTRY_META,
     CONF_BLOCKED_NETWORKS,
     CONF_BLOCKED_REQUEST_LOGGING_ENABLED,
@@ -68,6 +71,7 @@ from .entry_helpers import (
     entry_allowlisted_logins_can_ban,
     entry_auto_ban_enabled,
     entry_ban_notifications_enabled,
+    entry_blocked_asns,
     entry_blocked_networks,
     entry_blocked_request_logging_enabled,
     entry_default_deny_enabled,
@@ -84,6 +88,7 @@ from .entry_helpers import (
 )
 from .entry_meta import (
     entry_allowlist_meta,
+    entry_blocked_asn_meta,
     entry_blocked_network_meta,
     merge_imported_meta,
 )
@@ -234,8 +239,10 @@ def config_export_payload(hass: HomeAssistant, entry: ConfigEntry) -> dict[str, 
                 )
             ),
             CONF_BLOCKED_NETWORKS: entry_blocked_networks(entry),
+            CONF_BLOCKED_ASNS: entry_blocked_asns(entry),
             CONF_ALLOWLIST_ENTRY_META: entry_allowlist_meta(entry),
             CONF_BLOCKED_NETWORK_ENTRY_META: entry_blocked_network_meta(entry),
+            CONF_BLOCKED_ASN_ENTRY_META: entry_blocked_asn_meta(entry),
             CONF_AUTO_BAN_ENABLED: entry_auto_ban_enabled(entry),
             CONF_ACTIVITY_HISTORY_HOURS: entry_activity_history_hours(entry),
             CONF_BAN_NOTIFICATIONS_ENABLED: entry_ban_notifications_enabled(entry),
@@ -451,8 +458,10 @@ async def _async_apply_config_backup_payload(
 
     imported_allowlist = _list_from_import(settings, CONF_IP_ADDRESSES)
     imported_blocked_networks = _list_from_import(settings, CONF_BLOCKED_NETWORKS)
+    imported_blocked_asns = _list_from_import(settings, CONF_BLOCKED_ASNS)
     imported_allowlist_meta = settings.get(CONF_ALLOWLIST_ENTRY_META)
     imported_blocked_meta = settings.get(CONF_BLOCKED_NETWORK_ENTRY_META)
+    imported_blocked_asn_meta = settings.get(CONF_BLOCKED_ASN_ENTRY_META)
     if imported_allowlist_meta is not None and not isinstance(
         imported_allowlist_meta, dict
     ):
@@ -464,6 +473,12 @@ async def _async_apply_config_backup_payload(
     ):
         raise HomeAssistantError(
             "Backup file blocked-network metadata must be a YAML mapping."
+        )
+    if imported_blocked_asn_meta is not None and not isinstance(
+        imported_blocked_asn_meta, dict
+    ):
+        raise HomeAssistantError(
+            "Backup file blocked-ASN metadata must be a YAML mapping."
         )
     imported_silenced_ips = _list_from_import(
         settings, CONF_SILENCED_ALLOWLISTED_LOGIN_IPS
@@ -480,6 +495,11 @@ async def _async_apply_config_backup_payload(
             if imported_blocked_networks is not None
             else entry_blocked_networks(entry)
         )
+        blocked_asns = (
+            validate_blocked_asns(imported_blocked_asns)
+            if imported_blocked_asns is not None
+            else entry_blocked_asns(entry)
+        )
     except UnsafeAllowlistError as err:
         raise HomeAssistantError(
             "Backup file allowlist cannot allow every address."
@@ -490,7 +510,7 @@ async def _async_apply_config_backup_payload(
         ) from err
     except ValueError as err:
         raise HomeAssistantError(
-            "Backup file contains an invalid allowlist or blocked network entry."
+            "Backup file contains an invalid allowlist, blocked network, or ASN entry."
         ) from err
     try:
         silenced_ips = (
@@ -672,6 +692,20 @@ async def _async_apply_config_backup_payload(
             if network in entry_blocked_network_meta(entry)
         }
 
+    if imported_blocked_asns is not None:
+        blocked_asn_meta = merge_imported_meta(
+            {},
+            blocked_asns,
+            imported_blocked_asn_meta,
+            source=SOURCE_IMPORT,
+        )
+    else:
+        blocked_asn_meta = {
+            asn: entry_blocked_asn_meta(entry)[asn]
+            for asn in blocked_asns
+            if asn in entry_blocked_asn_meta(entry)
+        }
+
     # Stop queued writes before changing the connection or removing remote rules.
     task = hass.data.pop(KEY_NPM_SYNC_TASK, None)
     if task is not None and not task.done():
@@ -726,8 +760,10 @@ async def _async_apply_config_backup_payload(
             CONF_IP_ADDRESSES: allowlist,
             CONF_IPV6_LOCAL_DEFAULTS_MIGRATED: ipv6_defaults_migrated,
             CONF_BLOCKED_NETWORKS: blocked_networks,
+            CONF_BLOCKED_ASNS: blocked_asns,
             CONF_ALLOWLIST_ENTRY_META: allowlist_meta,
             CONF_BLOCKED_NETWORK_ENTRY_META: blocked_meta,
+            CONF_BLOCKED_ASN_ENTRY_META: blocked_asn_meta,
             CONF_AUTO_BAN_ENABLED: auto_ban_enabled,
             CONF_ACTIVITY_HISTORY_HOURS: activity_history_hours,
             CONF_BAN_NOTIFICATIONS_ENABLED: ban_notifications_enabled,

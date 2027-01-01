@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Sätt confirm till true innan du rensar alla IP-spärrar."
+    },
+    "invalid_asn": {
+      "message": "{asn} är inte ett giltigt autonomt systemnummer."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Platsdata:",
       "update": "Uppdatera",
       "download": "Ladda ner",
-      "downloading": "Laddar ned GeoIP-databas..."
+      "downloading": "Laddar ned GeoIP-databas...",
+      "asn_installed": "ASN-databas installerad - {date}",
+      "asn_not_installed": "ASN-databas inte installerad",
+      "auto_update_hint": "Installera nya DB-IP City- och ASN-utgåvor i bakgrunden efter första nedladdningen."
     },
     "health": {
       "title": "Hälsokontroll kräver uppmärksamhet",
@@ -378,6 +384,11 @@
       "cancel": "Avbryt",
       "continue": "Fortsätt",
       "dismiss": "Stäng"
+    },
+    "blocked_asns": {
+      "title": "Blockerade nätverk (ASN)",
+      "hint": "Blockera offentliga IP-adresser vars ASN (autonomt system) finns i listan. Kräver DB-IP ASN Lite (laddas ned med GeoIP-uppdatering). Okända ASN tillåts.",
+      "placeholder": "ASN, t.ex. 13335 eller AS13335"
     }
   },
   "entity": {
@@ -393,6 +404,9 @@
       },
       "failed_login_sources": {
         "name": "Misslyckade inloggningskällor"
+      },
+      "blocked_asns": {
+        "name": "Blockerade nätverk (ASN)"
       }
     },
     "switch": {

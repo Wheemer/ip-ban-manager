@@ -42,6 +42,7 @@ from .const import (
     ALLOWED_REGION_ANYWHERE,
     ALLOWED_REGION_COUNTRY,
     ALLOWED_REGION_SUBDIVISION,
+    ATTR_ASN_DATABASE_PRESENT,
     ATTR_GEOIP_ATTRIBUTION,
     ATTR_GEOIP_DATABASE_PRESENT,
     ATTR_GEOIP_DATABASE_SOURCE,
@@ -54,11 +55,18 @@ from .entry_helpers import (
     entry_login_threshold,
     entry_regional_login_thresholds,
 )
-from .file_store import file_updated, geoip_database_path, path_is_file
+from .file_store import (
+    file_updated,
+    geoip_asn_database_path,
+    geoip_database_path,
+    path_is_file,
+)
 from .geoip_cache import GeoIPPrefixCache
 from .metrics import metric_increment
 from .panel_assets import async_integration_version, integration_version
 from .storage_keys import (
+    KEY_ASN_READER,
+    KEY_ASN_READER_MTIME,
     KEY_CONFIG_ENTRY,
     KEY_GEOIP_READER,
     KEY_GEOIP_READER_MTIME,
@@ -83,6 +91,8 @@ DBIP_ATTRIBUTION = "IP geolocation by DB-IP.com"
 DBIP_DOWNLOAD_MAX_BYTES = 250 * 1024 * 1024
 DBIP_DOWNLOAD_TIMEOUT = 120
 DBIP_SOURCE_NAME = "DB-IP City Lite"
+DBIP_ASN_SOURCE_NAME = "DB-IP ASN Lite"
+_ASN_LOOKUP_CACHE_KEY = "ip_ban_manager_asn_lookup_cache"
 MAXMINDDB_VENDOR_PATH = Path(__file__).with_name("vendor")
 LOCAL_REGION_CACHE_TTL = timedelta(hours=12)
 LOCAL_REGION_RETRY_TTL = timedelta(minutes=1)
@@ -209,6 +219,14 @@ def geoip_download_urls(now: datetime | None = None) -> list[str]:
     """Return DB-IP Lite MMDB download URLs to try."""
     return [
         f"https://download.db-ip.com/free/dbip-city-lite-{month}.mmdb.gz"
+        for month in geoip_download_months(now)
+    ]
+
+
+def asn_download_urls(now: datetime | None = None) -> list[str]:
+    """Return DB-IP ASN Lite MMDB download URLs to try."""
+    return [
+        f"https://download.db-ip.com/free/dbip-asn-lite-{month}.mmdb.gz"
         for month in geoip_download_months(now)
     ]
 
@@ -409,13 +427,19 @@ def download_geoip_database_to_path(path: Path, update_url: str | None = None) -
 
 
 def _download_validated_geoip_database(
-    path: Path, update_url: str | None = None, minimum_epoch: int = 0
+    path: Path,
+    update_url: str | None = None,
+    minimum_epoch: int = 0,
+    *,
+    urls: list[str] | None = None,
+    probe_addresses: tuple[str, ...] = ("1.1.1.1", "8.8.8.8", "9.9.9.9"),
 ) -> None:
     """Keep the previous database until the replacement opens successfully."""
     path.parent.mkdir(parents=True, exist_ok=True)
     last_error: Exception | None = None
 
-    for url in [update_url] if update_url else geoip_download_urls():
+    candidates = [update_url] if update_url else (urls or geoip_download_urls())
+    for url in candidates:
         temp_path: str | None = None
         try:
             with (
@@ -451,8 +475,7 @@ def _download_validated_geoip_database(
                 if total < 1024:
                     raise HomeAssistantError("Downloaded GeoIP database is too small.")
                 probes = [
-                    cast(Any, candidate).get(address)
-                    for address in ("1.1.1.1", "8.8.8.8", "9.9.9.9")
+                    cast(Any, candidate).get(address) for address in probe_addresses
                 ]
                 if not all(probes):
                     raise HomeAssistantError(
@@ -477,8 +500,7 @@ def _download_validated_geoip_database(
                 reader, _mtime = reopened
                 try:
                     if not all(
-                        cast(Any, reader).get(address)
-                        for address in ("1.1.1.1", "8.8.8.8", "9.9.9.9")
+                        cast(Any, reader).get(address) for address in probe_addresses
                     ):
                         raise HomeAssistantError(
                             "Installed GeoIP database failed validation."
@@ -514,19 +536,33 @@ def _download_validated_geoip_database(
     ) from last_error
 
 
+def download_asn_database_to_path(path: Path) -> None:
+    """Download and install the DB-IP ASN Lite database atomically."""
+    _download_validated_geoip_database(
+        path,
+        urls=asn_download_urls(),
+        probe_addresses=("1.1.1.1", "8.8.8.8"),
+    )
+
+
 async def async_download_geoip_database(
     hass: HomeAssistant, *, update_url: str | None = None
 ) -> None:
-    """Download the local GeoIP database without blocking the event loop."""
+    """Download local GeoIP databases without blocking the event loop."""
     path = geoip_database_path(hass)
     args = (path,) if update_url is None else (path, update_url)
     pending = hass.async_add_executor_job(download_geoip_database_to_path, *args)
+    asn_path = geoip_asn_database_path(hass)
+    asn_pending = hass.async_add_executor_job(download_asn_database_to_path, asn_path)
     try:
         await asyncio.shield(pending)
+        await asyncio.shield(asn_pending)
     except asyncio.CancelledError:
         await pending
+        await asn_pending
         raise
     await async_prepare_geoip_reader(hass)
+    await async_prepare_asn_reader(hass)
     hass.data.pop(_UPDATE_AVAILABLE, None)
 
 
@@ -629,6 +665,95 @@ async def async_prepare_geoip_reader(hass: HomeAssistant) -> None:
 def geoip_reader(hass: HomeAssistant) -> object | None:
     """Return the prepared MMDB reader if it is available."""
     return hass.http.app.get(KEY_GEOIP_READER)
+
+
+def _extract_asn(record: object) -> int | None:
+    """Return an autonomous system number from a DB-IP ASN MMDB record."""
+    if not isinstance(record, dict):
+        return None
+    for key in ("autonomous_system_number", "asn", "as"):
+        value = record.get(key)
+        if value is None:
+            continue
+        try:
+            asn = int(value)
+        except (TypeError, ValueError):
+            continue
+        if 0 < asn <= 4_294_967_295:
+            return asn
+    return None
+
+
+def lookup_ip_asn(hass: HomeAssistant, remote_addr: IPAddress) -> int | None:
+    """Lookup the ASN for an IP using the local DB-IP ASN Lite database."""
+    reader = asn_reader(hass)
+    if reader is None:
+        return None
+    normalized = _normalize_remote_addr(remote_addr)
+    try:
+        record = cast(Any, reader).get(str(normalized))
+    except (OSError, RuntimeError, ValueError):
+        return None
+    return _extract_asn(record)
+
+
+class _AsnResolver:
+    """Callable ASN lookup wrapper for NetworkAwareBanLookup."""
+
+    def __init__(self, hass: HomeAssistant) -> None:
+        self._hass = hass
+
+    def lookup(self, remote_addr: IPAddress) -> int | None:
+        return lookup_ip_asn(self._hass, remote_addr)
+
+
+def asn_resolver(hass: HomeAssistant) -> _AsnResolver:
+    """Return a stable ASN resolver for request policy."""
+    return _AsnResolver(hass)
+
+
+def close_asn_reader(hass: HomeAssistant) -> None:
+    """Close any cached ASN database reader."""
+    with _READER_LOCK:
+        reader = hass.http.app.pop(KEY_ASN_READER, None)
+        hass.http.app.pop(KEY_ASN_READER_MTIME, None)
+        close = getattr(reader, "close", None)
+        if callable(close):
+            close()
+    hass.http.app.pop(_ASN_LOOKUP_CACHE_KEY, None)
+
+
+async def async_prepare_asn_reader(hass: HomeAssistant) -> None:
+    """Prepare the local ASN MMDB reader without blocking the event loop."""
+    entry = hass.http.app.get(KEY_CONFIG_ENTRY)
+    pending = hass.async_add_executor_job(
+        open_geoip_reader, geoip_asn_database_path(hass)
+    )
+    try:
+        result = await asyncio.shield(pending)
+    except asyncio.CancelledError:
+        result = await pending
+        if result is not None:
+            await hass.async_add_executor_job(cast(Any, result[0]).close)
+        raise
+    if hass.data.get("ip_ban_manager_local_region_stopping") or (
+        entry is not None and hass.http.app.get(KEY_CONFIG_ENTRY) is not entry
+    ):
+        if result is not None:
+            await hass.async_add_executor_job(cast(Any, result[0]).close)
+        return
+    with _READER_LOCK:
+        close_asn_reader(hass)
+        if result is None:
+            return
+        reader, mtime = result
+        hass.http.app[KEY_ASN_READER] = reader
+        hass.http.app[KEY_ASN_READER_MTIME] = mtime
+
+
+def asn_reader(hass: HomeAssistant) -> object | None:
+    """Return the prepared ASN MMDB reader if it is available."""
+    return hass.http.app.get(KEY_ASN_READER)
 
 
 async def async_local_geoip_region(hass: HomeAssistant) -> dict[str, str | None] | None:
@@ -1213,12 +1338,16 @@ def geoip_region_allows_ip(
 def geoip_status(hass: HomeAssistant, entry: ConfigEntry) -> dict[str, object]:
     """Return GeoIP state for the live panel."""
     database_path = geoip_database_path(hass)
+    asn_path = geoip_asn_database_path(hass)
     return {
         ATTR_GEOIP_ENABLED: entry_geoip_enabled(entry),
         CONF_GEOIP_AUTO_UPDATE: entry.options.get(CONF_GEOIP_AUTO_UPDATE) is True,
         "geoip_update_available": hass.data.get(_UPDATE_AVAILABLE, False),
         ATTR_GEOIP_DATABASE_PRESENT: database_path.is_file(),
+        ATTR_ASN_DATABASE_PRESENT: asn_path.is_file(),
         ATTR_GEOIP_DATABASE_SOURCE: DBIP_SOURCE_NAME,
+        "asn_database_source": DBIP_ASN_SOURCE_NAME,
         ATTR_GEOIP_DATABASE_UPDATED: file_updated(database_path),
+        "asn_database_updated": file_updated(asn_path),
         ATTR_GEOIP_ATTRIBUTION: DBIP_ATTRIBUTION,
     }

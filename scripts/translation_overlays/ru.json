@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Установите confirm в true перед очисткой всех IP-блокировок."
+    },
+    "invalid_asn": {
+      "message": "{asn} не является допустимым номером автономной системы."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Данные о местоположении:",
       "update": "Обновить",
       "download": "Скачать",
-      "downloading": "Загрузка базы данных GeoIP..."
+      "downloading": "Загрузка базы данных GeoIP...",
+      "asn_installed": "База ASN установлена - {date}",
+      "asn_not_installed": "База ASN не установлена",
+      "auto_update_hint": "Устанавливайте новые выпуски DB-IP City и ASN в фоне после первой загрузки."
     },
     "health": {
       "title": "Проверка состояния требует внимания",
@@ -378,6 +384,11 @@
       "cancel": "Отмена",
       "continue": "Продолжить",
       "dismiss": "Закрыть"
+    },
+    "blocked_asns": {
+      "title": "Заблокированные ASN",
+      "hint": "Блокируйте публичные IP, чей ASN (автономная система) в списке. Нужна база DB-IP ASN Lite (загружается с обновлением GeoIP). Неизвестные ASN пропускаются.",
+      "placeholder": "ASN, напр. 13335 или AS13335"
     }
   },
   "entity": {
@@ -393,6 +404,9 @@
       },
       "failed_login_sources": {
         "name": "Источники неудачных входов"
+      },
+      "blocked_asns": {
+        "name": "Заблокированные ASN"
       }
     },
     "switch": {

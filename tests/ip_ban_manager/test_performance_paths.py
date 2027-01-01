@@ -89,6 +89,7 @@ async def test_counts_do_not_build_detailed_status(hass, monkeypatch):
         "banned_ips": 0,
         "networks": 2,
         "blocked_networks": 0,
+        "blocked_asns": 0,
         "failed_login_attempts": 0,
     }
 

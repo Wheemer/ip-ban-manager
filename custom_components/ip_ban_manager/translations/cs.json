@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Importovat povolené IP adresy",
-        "description": "Povolené IP adresy: {allowed_ips}. Zaškrtnutím je zkopírujete, jinak začnete od začátku. Ban Allowlist zůstane beze změny.",
+        "title": "Import Allowed IPs from Ban Allowlist",
+        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
         "data": {
-          "confirm_import": "Zkopírovat tyto povolené IP adresy"
+          "confirm_import": "Copy these Allowed IPs"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "Starý seznam obsahuje neplatnou položku. Začněte od začátku a zadejte IP adresy ručně.",
+      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
       "already_configured": "IP Ban Manager je již nakonfigurován.",
       "unsafe_allowlist_network": "Importovaný allowlist obsahuje položku, která by důvěřovala každé IP adrese."
     }
@@ -60,11 +60,21 @@
               "advanced_ban_options": "Pokročilé",
               "login_attempts_threshold": "Prahová hodnota pokusů o přihlášení",
               "banned_ips": "Blokované položky",
-              "blocked_networks": "Blokované sítě"
+              "blocked_networks": "Blokované sítě",
+              "activity_history_hours": "Activity history retention (hours)",
+              "blocked_request_logging_enabled": "Log blocked HTTP requests",
+              "geoip_auto_update": "Keep GeoIP database up to date automatically",
+              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
+              "public_region_enabled": "Public Region Lock enabled"
             },
             "data_description": {
               "banned_ips": "Aktuálně blokované přesné IPv4/IPv6 adresy. Stávající řádky zobrazují čas zákazu ke kontrole; nové řádky mohou být jen IP. Ponechte prázdné pro vymazání všech blokovaných IP.",
-              "blocked_networks": "IPv4/IPv6 CIDR sítě nebo zástupné sítě k blokování bez zápisu do ip_bans.yaml Home Assistanta. Povolené položky mají stále přednost."
+              "blocked_networks": "IPv4/IPv6 CIDR sítě nebo zástupné sítě k blokování bez zápisu do ip_bans.yaml Home Assistanta. Povolené položky mají stále přednost.",
+              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
+              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
+              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
+              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
+              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
             }
           }
         }
@@ -86,7 +96,10 @@
       "unsafe_allowlist_network": "Tato položka allowlistu by důvěřovala každé IP adrese a prakticky by vypnula IP zákazy.",
       "banned_ip_allowlisted": "IP nemůže být současně povolená i zakázaná. Odstraňte ji z jednoho seznamu a zkuste znovu.",
       "confirmation_required": "Před vymazáním všech blokovaných IP zaškrtněte potvrzovací políčko.",
-      "geoip_required": "Před vypnutím GeoIP vypněte regionální pravidla."
+      "geoip_required": "Před vypnutím GeoIP vypněte regionální pravidla.",
+      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
+      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
+      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
     }
   },
   "exceptions": {
@@ -95,6 +108,9 @@
     },
     "invalid_network": {
       "message": "{network} není platná IP adresa, CIDR síť ani zástupná síť."
+    },
+    "invalid_asn": {
+      "message": "{asn} není platné číslo autonomního systému."
     },
     "ip_address_allowlisted": {
       "message": "{ip_address} je v allowlistu, proto nebyla zakázána."
@@ -117,8 +133,8 @@
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Odeberte starou integraci Ban Allowlist",
-      "description": "Zkontrolujte povolené IP adresy, odeberte Ban Allowlist ze Zařízení a služeb a odinstalujte ji v HACS nebo odstraňte její ručně nainstalovanou složku. Restartujte Home Assistant."
+      "title": "Remove the old Ban Allowlist integration",
+      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
     },
     "ip_ban_disabled": {
       "title": "Povolit HTTP IP zákazy",
@@ -130,7 +146,7 @@
     },
     "legacy_yaml_present": {
       "title": "Odstranit staré ban_allowlist YAML",
-      "description": "Odstraňte starý blok `ban_allowlist:` z `configuration.yaml` a restartujte Home Assistant."
+      "description": "IP Ban Manager již importoval staré nastavení `ban_allowlist:` YAML do UI konfigurační položky.\n\nOdstraňte starý blok `ban_allowlist:` z `configuration.yaml` a restartujte Home Assistant. Integrace bude nadále používat importovaná UI nastavení."
     },
     "legacy_folder_cleanup_failed": {
       "title": "Legacy úklid vyžaduje pozornost",
@@ -141,8 +157,8 @@
       "description": "IP Ban Manager našel jeden nebo více problémů nastavení, které mohou ovlivnit živou správu zákazů:\n\n{issues}\n\nPo opravě otevřete panel IP Ban Manager pro obnovení kontroly stavu."
     },
     "link_certificate_setup": {
-      "title": "Dokončete nastavení klientských certifikátů Home Assistant Link",
-      "description": "Výjimka Link je zapnutá, ale vzdálený přístup nevyžaduje klientské certifikáty. Zaregistrujte zařízení a zapněte požadavek v nastavení HTTP, nebo výjimku vypněte."
+      "title": "Finish setting up Home Assistant Link client certificates",
+      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · Požadavek selhal.",
@@ -168,7 +184,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost 127.0.0.1",
+        "localhost": "Localhost (127.0.0.1 and ::1)",
         "local_network": "Detekované lokální sítě"
       }
     }
@@ -188,10 +204,13 @@
         "name": "Zdroje neúspěšného přihlášení"
       },
       "public_region_lock_regions": {
-        "name": "Regiony veřejného zámku regionu"
+        "name": "Public Region Lock regions"
       },
       "enrolled_certificate_devices": {
-        "name": "Zapsaná zařízení s certifikátem"
+        "name": "Enrolled certificate devices"
+      },
+      "blocked_asns": {
+        "name": "Blokované sítě (ASN)"
       }
     },
     "switch": {

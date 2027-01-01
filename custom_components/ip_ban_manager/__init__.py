@@ -75,6 +75,7 @@ from .entry_helpers import entry_geoip_enabled as _entry_geoip_enabled
 from .entry_helpers import entry_ip_addresses as _entry_ip_addresses
 from .entry_helpers import entry_sidebar_panel_enabled as _entry_sidebar_panel_enabled
 from .entry_helpers import parse_allowlist as _parse_allowlist
+from .geoip import close_asn_reader as _close_asn_reader
 from .geoip import close_geoip_reader as _close_geoip_reader
 from .geoip_lifecycle import (
     async_schedule_geoip_reader_prepare as _async_schedule_geoip_reader_prepare,
@@ -184,6 +185,7 @@ from .status import current_status
 from .storage_keys import (
     KEY_ALLOWLIST,
     KEY_BAN_FILE_WRITE_LOCK,
+    KEY_BLOCKED_ASNS,
     KEY_BLOCKED_NETWORKS,
     KEY_BLOCKED_REQUEST_LOG_STATE,
     KEY_CONFIG_ENTRY,
@@ -756,6 +758,7 @@ async def _async_unload_runtime(hass: HomeAssistant) -> None:
     if tasks:
         await asyncio.gather(*tasks, return_exceptions=True)
     _close_geoip_reader(hass)
+    _close_asn_reader(hass)
     _uninstall_patches(hass)
     if KEY_ORIGINAL_LOGIN_THRESHOLD in hass.http.app:
         hass.http.app[KEY_LOGIN_THRESHOLD] = hass.http.app.pop(
@@ -764,6 +767,7 @@ async def _async_unload_runtime(hass: HomeAssistant) -> None:
     await _async_flush_activity_history(hass)
     hass.http.app.pop(KEY_ALLOWLIST, None)
     hass.http.app.pop(KEY_BLOCKED_NETWORKS, None)
+    hass.http.app.pop(KEY_BLOCKED_ASNS, None)
     hass.http.app.pop(KEY_CONFIG_ENTRY, None)
     hass.http.app.pop(KEY_DEFAULT_DENY, None)
     hass.http.app.pop(KEY_INTERNAL_BYPASS_NETWORKS, None)

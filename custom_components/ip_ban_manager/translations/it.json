@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Importa gli IP consentiti",
-        "description": "IP consentiti: {allowed_ips}. Seleziona la casella per copiarli o lasciala vuota per ricominciare. Ban Allowlist non verrà modificata.",
+        "title": "Import Allowed IPs from Ban Allowlist",
+        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
         "data": {
-          "confirm_import": "Copia questi IP consentiti"
+          "confirm_import": "Copy these Allowed IPs"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "Il vecchio elenco contiene una voce non valida. Ricomincia e inserisci gli IP manualmente.",
+      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
       "already_configured": "IP Ban Manager è già configurato.",
       "unsafe_allowlist_network": "L'Allowlist importata contiene una voce che considererebbe attendibile ogni indirizzo IP."
     }
@@ -60,11 +60,21 @@
               "advanced_ban_options": "Avanzate",
               "login_attempts_threshold": "Soglia tentativi di accesso",
               "banned_ips": "Voci bloccate",
-              "blocked_networks": "Reti bloccate"
+              "blocked_networks": "Reti bloccate",
+              "activity_history_hours": "Activity history retention (hours)",
+              "blocked_request_logging_enabled": "Log blocked HTTP requests",
+              "geoip_auto_update": "Keep GeoIP database up to date automatically",
+              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
+              "public_region_enabled": "Public Region Lock enabled"
             },
             "data_description": {
               "banned_ips": "Indirizzi IPv4/IPv6 esatti attualmente bloccati. Le righe esistenti mostrano l'ora del blocco per revisione; le nuove righe possono contenere solo un indirizzo IP. Lascia vuoto per cancellare tutte le IP bloccate.",
-              "blocked_networks": "Reti CIDR IPv4/IPv6 o reti con wildcard da bloccare senza scriverle in ip_bans.yaml di Home Assistant. Le voci consentite hanno sempre la precedenza."
+              "blocked_networks": "Reti CIDR IPv4/IPv6 o reti con wildcard da bloccare senza scriverle in ip_bans.yaml di Home Assistant. Le voci consentite hanno sempre la precedenza.",
+              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
+              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
+              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
+              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
+              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
             }
           }
         }
@@ -86,7 +96,10 @@
       "unsafe_allowlist_network": "Questa voce Allowlist considererebbe attendibile ogni indirizzo IP e disattiverebbe di fatto il blocco IP.",
       "banned_ip_allowlisted": "Un indirizzo IP non può essere sia consentito sia bloccato. Rimuovilo da un elenco e riprova.",
       "confirmation_required": "Seleziona la casella di conferma prima di cancellare tutte le IP bloccate.",
-      "geoip_required": "Disattiva le regole regionali prima di disattivare GeoIP."
+      "geoip_required": "Disattiva le regole regionali prima di disattivare GeoIP.",
+      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
+      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
+      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
     }
   },
   "exceptions": {
@@ -95,6 +108,9 @@
     },
     "invalid_network": {
       "message": "{network} non è un indirizzo IP, una rete CIDR o una rete con wildcard valida."
+    },
+    "invalid_asn": {
+      "message": "{asn} non è un numero di sistema autonomo valido."
     },
     "ip_address_allowlisted": {
       "message": "{ip_address} è in Allowlist, quindi non è stato bloccato."
@@ -117,8 +133,8 @@
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Rimuovi la vecchia integrazione Ban Allowlist",
-      "description": "Controlla gli IP consentiti, rimuovi Ban Allowlist da Dispositivi e servizi e disinstallala da HACS oppure elimina la cartella installata manualmente. Riavvia Home Assistant."
+      "title": "Remove the old Ban Allowlist integration",
+      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
     },
     "ip_ban_disabled": {
       "title": "Abilita il blocco IP HTTP",
@@ -130,7 +146,7 @@
     },
     "legacy_yaml_present": {
       "title": "Rimuovi il vecchio YAML ban_allowlist",
-      "description": "Rimuovi il vecchio blocco `ban_allowlist:` da `configuration.yaml`, quindi riavvia Home Assistant."
+      "description": "IP Ban Manager ha già importato le vecchie impostazioni YAML `ban_allowlist:` nella voce di configurazione UI.\n\nRimuovi il vecchio blocco `ban_allowlist:` da `configuration.yaml`, quindi riavvia Home Assistant. L'integrazione continuerà a usare le impostazioni UI importate."
     },
     "legacy_folder_cleanup_failed": {
       "title": "La pulizia legacy richiede attenzione",
@@ -141,8 +157,8 @@
       "description": "IP Ban Manager ha rilevato uno o più problemi di configurazione che possono influire sulla gestione dei blocchi in tempo reale:\n\n{issues}\n\nDopo averli risolti, apri il pannello IP Ban Manager per aggiornare il controllo integrità."
     },
     "link_certificate_setup": {
-      "title": "Completa la configurazione dei certificati client di Home Assistant Link",
-      "description": "L’eccezione Link è attiva, ma l’accesso remoto non richiede certificati client. Registra un dispositivo e attiva il requisito nelle impostazioni HTTP, oppure disattiva l’eccezione."
+      "title": "Finish setting up Home Assistant Link client certificates",
+      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · Richiesta non riuscita.",
@@ -168,7 +184,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost 127.0.0.1",
+        "localhost": "Localhost (127.0.0.1 and ::1)",
         "local_network": "Rete/i locale/i rilevata/e"
       }
     }
@@ -188,10 +204,13 @@
         "name": "Fonti accesso fallite"
       },
       "public_region_lock_regions": {
-        "name": "Regioni del blocco regionale pubblico"
+        "name": "Public Region Lock regions"
       },
       "enrolled_certificate_devices": {
-        "name": "Dispositivi con certificato registrati"
+        "name": "Enrolled certificate devices"
+      },
+      "blocked_asns": {
+        "name": "ASN bloccate"
       }
     },
     "switch": {

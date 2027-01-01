@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Sæt confirm til true, før du rydder alle IP-udelukkelser."
+    },
+    "invalid_asn": {
+      "message": "{asn} er ikke et gyldigt autonomt systemnummer."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Placeringsdata:",
       "update": "Opdater",
       "download": "Download",
-      "downloading": "Downloader GeoIP-database..."
+      "downloading": "Downloader GeoIP-database...",
+      "asn_installed": "ASN-database installeret - {date}",
+      "asn_not_installed": "ASN-database ikke installeret",
+      "auto_update_hint": "Installer nye DB-IP City- og ASN-udgaver i baggrunden efter første download."
     },
     "health": {
       "title": "Sundhedstjek kræver opmærksomhed",
@@ -378,6 +384,11 @@
       "cancel": "Annuller",
       "continue": "Fortsæt",
       "dismiss": "Luk"
+    },
+    "blocked_asns": {
+      "title": "Blokerede ASN",
+      "hint": "Bloker offentlige IP-adresser, hvis ASN (autonomt system) står på listen. Kræver DB-IP ASN Lite (hentes med GeoIP-opdatering). Ukendte ASN tillades.",
+      "placeholder": "ASN, f.eks. 13335 eller AS13335"
     }
   },
   "entity": {
@@ -393,6 +404,9 @@
       },
       "failed_login_sources": {
         "name": "Mislykkede login-kilder"
+      },
+      "blocked_asns": {
+        "name": "Blokerede ASN"
       }
     },
     "switch": {

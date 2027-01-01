@@ -72,6 +72,11 @@
     "hint": "Yönetilen IPv4/IPv6 CIDR veya joker ağlar, aralıkları ip_bans.yaml dosyasına yazmadan uygulanır.",
     "placeholder": "CIDR veya joker ağ"
   },
+  "blocked_asns": {
+    "title": "Engellenen ASNlar",
+    "hint": "ASN'si (otonom sistem) listede olan genel IP'leri engelleyin. DB-IP ASN Lite veritabanı gerekir (GeoIP güncellemesiyle indirilir). Bilinmeyen ASN'lere izin verilir.",
+    "placeholder": "ASN, örn. 13335 veya AS13335"
+  },
   "silenced_logins": {
     "title": "Sessize alınmış allowlist giriş bildirimleri",
     "hint": "Allowlist giriş uyarılarından sessize alınmış adresler."
@@ -129,17 +134,19 @@
     "upload_confirm": "{filename} yüklensin ve mevcut IP Ban Manager ayarları ile tam IP yasakları değiştirilsin mi?"
   },
   "geoip": {
-    "update_available": "Güncelleme mevcut",
-    "auto_update": "GeoIP veritabanını otomatik güncelle",
-    "auto_update_hint": "İlk indirmeden sonra yeni sürümleri arka planda yükle.",
     "title": "GeoIP veritabanı",
     "not_installed": "Kurulu değil",
     "installed": "Kurulu - {date}",
+    "asn_installed": "ASN veritabanı kurulu - {date}",
+    "asn_not_installed": "ASN veritabanı kurulu değil",
     "download_hint": "GeoIP'yi etkinleştirin ve indirmek için Uygula'ya basın",
     "attribution": "Konum verileri:",
     "download": "İndir",
     "downloading": "GeoIP veritabanı indiriliyor...",
-    "update": "Güncelle"
+    "update": "Güncelle",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
+    "auto_update_hint": "İlk indirmeden sonra yeni DB-IP City ve ASN sürümlerini arka planda kurun."
   },
   "regional_thresholds": {
     "title": "Bölgesel giriş yasakları",
@@ -177,7 +184,11 @@
     "last_sync": "Son senkronizasyon: {date}",
     "sync": "Şimdi senkronize et",
     "disconnect": "Bağlantıyı kes",
-    "disconnect_confirm": "Nginx Proxy Manager bağlantısı kesilsin mi? IP Ban Manager'nin kuralları seçilen proxy ana bilgisayarından kaldırılacak."
+    "disconnect_confirm": "Nginx Proxy Manager bağlantısı kesilsin mi? IP Ban Manager'nin kuralları seçilen proxy ana bilgisayarından kaldırılacak.",
+    "allow_anywhere": "Allow certificate holders to browse from anywhere",
+    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
+    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
+    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
   },
   "health": {
     "title": "Sağlık kontrolü dikkat gerektiriyor",
@@ -204,6 +215,7 @@
     "npm_select_host": "Proxy ana bilgisayarı seçildi.",
     "npm_sync": "Nginx Proxy Manager kuralları senkronize edildi.",
     "npm_disconnect": "Nginx Proxy Manager bağlantısı kesildi.",
+    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Etkinlik geçmişi temizlendi.",
     "update_geoip": "GeoIP veritabanı güncellendi."
   },
@@ -211,11 +223,13 @@
     "title": "Gelen etkinlik",
     "hint": "Her kaynak IP için bir özet gösterilir. Home Assistant ve Nginx Proxy Manager istekleri birleştirilir.",
     "npm_error": "Nginx Proxy Manager etkinliği kullanılamıyor: {error}",
-    "none": "Gelen etkinlik yok.",
+    "none": "Son etkinlik yok.",
     "request_count": "İstekler: {count}",
+    "recent": "Son",
+    "history": "Geçmiş",
     "retention": "Geçmiş {hours} saat saklanır.",
     "clear": "Geçmişi temizle",
-    "clear_confirm": "Kayıtlı etkinlik geçmişi silinsin mi?",
+    "clear_confirm": "Kayıtlı geçmiş temizlensin mi? Son etkinlik görünür kalacaktır.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
@@ -234,5 +248,22 @@
     "cancel": "İptal",
     "continue": "Devam et",
     "dismiss": "Kapat"
+  },
+  "link_certificate": {
+    "title": "Home Assistant Link client certificate",
+    "intro": "Create and import a certificate on each device before enabling the requirement.",
+    "generate": "Generate device certificate",
+    "generating": "Generating certificate...",
+    "ready": "Device certificate ready.",
+    "key_profile_label": "CA and device key type",
+    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
+    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
+    "profiles": {
+      "rsa_2048": "RSA 2048 (legacy default)",
+      "rsa_3072": "RSA 3072",
+      "rsa_4096": "RSA 4096",
+      "ec_p256": "EC P-256",
+      "ec_p384": "EC P-384 (recommended)"
+    }
   }
 }

@@ -12,6 +12,7 @@ from .const import (
     ATTR_NETWORK,
     ATTR_SOURCE,
     CONF_ALLOWLIST_ENTRY_META,
+    CONF_BLOCKED_ASN_ENTRY_META,
     CONF_BLOCKED_NETWORK_ENTRY_META,
     SOURCE_DEFAULT,
     SOURCE_DETECTED,
@@ -36,6 +37,14 @@ def entry_blocked_network_meta(entry: ConfigEntry) -> NetworkMetaStore:
     return _normalize_meta_store(
         entry.options.get(CONF_BLOCKED_NETWORK_ENTRY_META)
         or entry.data.get(CONF_BLOCKED_NETWORK_ENTRY_META)
+    )
+
+
+def entry_blocked_asn_meta(entry: ConfigEntry) -> NetworkMetaStore:
+    """Return stored blocked-ASN entry metadata."""
+    return _normalize_meta_store(
+        entry.options.get(CONF_BLOCKED_ASN_ENTRY_META)
+        or entry.data.get(CONF_BLOCKED_ASN_ENTRY_META)
     )
 
 

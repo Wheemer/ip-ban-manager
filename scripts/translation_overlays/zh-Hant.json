@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "在清除所有 IP 封鎖之前，請將 confirm 設置為 true。"
+    },
+    "invalid_asn": {
+      "message": "{asn} 不是有效的自治系統號。"
     }
   },
   "issues": {
@@ -275,7 +278,10 @@
       "attribution": "位置數據：",
       "update": "更新",
       "download": "下載",
-      "downloading": "正在下載 GeoIP 資料庫..."
+      "downloading": "正在下載 GeoIP 資料庫...",
+      "asn_installed": "ASN 資料庫已安裝 - {date}",
+      "asn_not_installed": "ASN 資料庫未安裝",
+      "auto_update_hint": "首次下載後在背景安裝新的 DB-IP City 與 ASN 版本。"
     },
     "health": {
       "title": "健康檢查需要關注",
@@ -379,6 +385,11 @@
       "cancel": "取消",
       "continue": "繼續",
       "dismiss": "關閉"
+    },
+    "blocked_asns": {
+      "title": "已封鎖的網絡 (ASN)",
+      "hint": "阻擋 ASN（自治系統號）在清單中的公網 IP。需要 DB-IP ASN Lite 資料庫（隨 GeoIP 更新下載）。未知 ASN 將放行。",
+      "placeholder": "ASN，例如 13335 或 AS13335"
     }
   },
   "entity": {
@@ -394,6 +405,9 @@
       },
       "failed_login_sources": {
         "name": "登入失敗來源"
+      },
+      "blocked_asns": {
+        "name": "已封鎖的網絡 (ASN)"
       }
     },
     "switch": {

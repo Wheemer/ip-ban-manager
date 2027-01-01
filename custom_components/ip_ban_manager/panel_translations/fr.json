@@ -41,7 +41,7 @@
   },
   "allowed_ips": {
     "title": "IP autorisées",
-    "hint": "Adresses IPv4/IPv6, réseaux et noms DNS/DDNS de confiance. Les bannissements d’IP exacts sont prioritaires. Les entrées autorisées contournent les blocages de réseaux, de régions et le refus par défaut. Les noms sont résolus et actualisés en arrière-plan.",
+    "hint": "Adresses IPv4/IPv6, réseaux et noms DNS/DDNS de confiance. Les bannissements d’IP exacts sont prioritaires. Les entrées autorisées contournent les blocages de réseaux, d'ASN, de régions et le refus par défaut. Les noms sont résolus et actualisés en arrière-plan.",
     "placeholder": "Adresse IP, CIDR, caractère générique ou nom d’hôte DNS",
     "remove_confirm": "Supprimer cette IP autorisée ? Avec le refus par défaut ou des réseaux bloqués actifs, supprimer une entrée de confiance peut bloquer l'accès."
   },
@@ -71,6 +71,11 @@
     "title": "Réseaux bloqués",
     "hint": "Réseaux CIDR ou jokers IPv4/IPv6 gérés, appliqués sans écrire les plages dans ip_bans.yaml.",
     "placeholder": "Réseau CIDR ou joker"
+  },
+  "blocked_asns": {
+    "title": "ASNs bloqués",
+    "hint": "Bloquez les IP publiques dont le numéro ASN (système autonome) figure dans la liste. Nécessite la base DB-IP ASN Lite (téléchargée avec la mise à jour GeoIP). Les ASN inconnus sont autorisés.",
+    "placeholder": "ASN, p. ex. 13335 ou AS13335"
   },
   "silenced_logins": {
     "title": "Notifications de connexion autorisée silencieuses",
@@ -129,17 +134,19 @@
     "upload_confirm": "Téléverser {filename} et remplacer les paramètres actuels d'IP Ban Manager et les bannissements exacts ?"
   },
   "geoip": {
-    "update_available": "Mise à jour disponible",
-    "auto_update": "Mettre à jour automatiquement la base GeoIP",
-    "auto_update_hint": "Installe les nouvelles éditions en arrière-plan après le premier téléchargement.",
     "title": "Base de données GeoIP",
     "not_installed": "Non installée",
     "installed": "Installée - {date}",
+    "asn_installed": "Base ASN installée - {date}",
+    "asn_not_installed": "Base ASN non installée",
     "download_hint": "Activer GeoIP et Appliquer pour télécharger",
     "attribution": "Données de localisation :",
     "download": "Télécharger",
     "downloading": "Téléchargement de la base de données GeoIP...",
-    "update": "Mettre à jour"
+    "update": "Mettre à jour",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
+    "auto_update_hint": "Installer les éditions DB-IP City et ASN en arrière-plan après le premier téléchargement."
   },
   "regional_thresholds": {
     "title": "Interdictions de connexion régionales",
@@ -177,7 +184,11 @@
     "last_sync": "Dernière synchronisation : {date}",
     "sync": "Synchronisez maintenant",
     "disconnect": "Déconnecter",
-    "disconnect_confirm": "Déconnecter Nginx Proxy Manager ? Les règles de IP Ban Manager seront supprimées de l'hôte proxy sélectionné."
+    "disconnect_confirm": "Déconnecter Nginx Proxy Manager ? Les règles de IP Ban Manager seront supprimées de l'hôte proxy sélectionné.",
+    "allow_anywhere": "Allow certificate holders to browse from anywhere",
+    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
+    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
+    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
   },
   "health": {
     "title": "Le contrôle d'intégrité nécessite votre attention",
@@ -204,6 +215,7 @@
     "npm_select_host": "Hôte proxy sélectionné.",
     "npm_sync": "Règles Nginx Proxy Manager synchronisées.",
     "npm_disconnect": "Nginx Proxy Manager déconnecté.",
+    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "Historique d’activité effacé.",
     "update_geoip": "Base de données GeoIP mise à jour."
   },
@@ -211,11 +223,13 @@
     "title": "Activité entrante",
     "hint": "Un résumé par IP source. Les requêtes de Home Assistant et de Nginx Proxy Manager sont regroupées.",
     "npm_error": "Activité de Nginx Proxy Manager indisponible : {error}",
-    "none": "Aucune activité entrante.",
+    "none": "Aucune activité récente.",
     "request_count": "Requêtes : {count}",
+    "recent": "Récente",
+    "history": "Historique",
     "retention": "L’historique est conservé pendant {hours} heures.",
     "clear": "Effacer l’historique",
-    "clear_confirm": "Effacer l'historique d'activité enregistré ?",
+    "clear_confirm": "Effacer l’historique enregistré ? L’activité récente restera visible.",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
@@ -234,5 +248,22 @@
     "cancel": "Annuler",
     "continue": "Continuer",
     "dismiss": "Fermer"
+  },
+  "link_certificate": {
+    "title": "Home Assistant Link client certificate",
+    "intro": "Create and import a certificate on each device before enabling the requirement.",
+    "generate": "Generate device certificate",
+    "generating": "Generating certificate...",
+    "ready": "Device certificate ready.",
+    "key_profile_label": "CA and device key type",
+    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
+    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
+    "profiles": {
+      "rsa_2048": "RSA 2048 (legacy default)",
+      "rsa_3072": "RSA 3072",
+      "rsa_4096": "RSA 4096",
+      "ec_p256": "EC P-256",
+      "ec_p384": "EC P-384 (recommended)"
+    }
   }
 }

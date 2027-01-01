@@ -21,6 +21,7 @@ from .ban_ops import async_add_ip_ban, async_remove_all_ip_bans, async_remove_ip
 from .configuration_transaction import configuration_transaction
 from .const import (
     ATTR_CONFIRM,
+    ATTR_ASN,
     ATTR_IP_ADDRESS,
     ATTR_NETWORK,
     CONF_PUBLIC_REGION_ENABLED,
@@ -29,12 +30,14 @@ from .const import (
     EVENT_PUBLIC_REGION_LOCK_REGIONS_UPDATED,
     MAX_REGIONAL_LOGIN_THRESHOLDS,
     SERVICE_ADD_ALLOWLIST_NETWORK,
+    SERVICE_ADD_BLOCKED_ASN,
     SERVICE_ADD_BLOCKED_NETWORK,
     SERVICE_ADD_IP_BAN,
     SERVICE_EXPORT_CONFIG,
     SERVICE_IMPORT_CONFIG,
     SERVICE_REMOVE_ALL_IP_BANS,
     SERVICE_REMOVE_ALLOWLIST_NETWORK,
+    SERVICE_REMOVE_BLOCKED_ASN,
     SERVICE_REMOVE_BLOCKED_NETWORK,
     SERVICE_REMOVE_IP_BAN,
     SERVICE_UPDATE_GEOIP,
@@ -45,8 +48,10 @@ from .geoip import async_download_geoip_database
 from .live_settings import async_require_saved_settings
 from .network_policy import (
     async_add_allowlist_network,
+    async_add_blocked_asn,
     async_add_blocked_network,
     async_remove_allowlist_network,
+    async_remove_blocked_asn,
     async_remove_blocked_network,
 )
 from .region_rules import (
@@ -59,6 +64,7 @@ from .storage_keys import KEY_CONFIG_ENTRY
 
 IP_ADDRESS_SCHEMA = vol.Schema({vol.Required(ATTR_IP_ADDRESS): cv.string})
 NETWORK_SCHEMA = vol.Schema({vol.Required(ATTR_NETWORK): cv.string})
+ASN_SCHEMA = vol.Schema({vol.Required(ATTR_ASN): cv.string})
 SERVICE_SET_PUBLIC_REGION_LOCK = "set_public_region_lock"
 PUBLIC_REGION_LOCK_SCHEMA = vol.Schema({vol.Required("enabled"): cv.boolean})
 SERVICE_SET_PUBLIC_REGION_LOCK_REGIONS = "set_public_region_lock_regions"
@@ -80,7 +86,9 @@ REGISTERED_SERVICES = (
     SERVICE_REMOVE_ALL_IP_BANS,
     SERVICE_ADD_ALLOWLIST_NETWORK,
     SERVICE_REMOVE_ALLOWLIST_NETWORK,
+    SERVICE_ADD_BLOCKED_ASN,
     SERVICE_ADD_BLOCKED_NETWORK,
+    SERVICE_REMOVE_BLOCKED_ASN,
     SERVICE_REMOVE_BLOCKED_NETWORK,
     SERVICE_EXPORT_CONFIG,
     SERVICE_IMPORT_CONFIG,
@@ -149,6 +157,14 @@ def register_services(hass: HomeAssistant) -> None:  # noqa: D202
     @owned
     async def remove_blocked_network(call: ServiceCall) -> None:
         await async_remove_blocked_network(hass, call.data[ATTR_NETWORK])
+
+    @owned
+    async def add_blocked_asn(call: ServiceCall) -> None:
+        await async_add_blocked_asn(hass, call.data[ATTR_ASN])
+
+    @owned
+    async def remove_blocked_asn(call: ServiceCall) -> None:
+        await async_remove_blocked_asn(hass, call.data[ATTR_ASN])
 
     @owned
     async def export_config(call: ServiceCall) -> None:
@@ -259,6 +275,20 @@ def register_services(hass: HomeAssistant) -> None:  # noqa: D202
         SERVICE_REMOVE_BLOCKED_NETWORK,
         remove_blocked_network,
         schema=NETWORK_SCHEMA,
+    )
+    async_register_admin_service(
+        hass,
+        DOMAIN,
+        SERVICE_ADD_BLOCKED_ASN,
+        add_blocked_asn,
+        schema=ASN_SCHEMA,
+    )
+    async_register_admin_service(
+        hass,
+        DOMAIN,
+        SERVICE_REMOVE_BLOCKED_ASN,
+        remove_blocked_asn,
+        schema=ASN_SCHEMA,
     )
     async_register_admin_service(hass, DOMAIN, SERVICE_EXPORT_CONFIG, export_config)
     async_register_admin_service(hass, DOMAIN, SERVICE_IMPORT_CONFIG, import_config)

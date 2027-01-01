@@ -25,6 +25,7 @@ from homeassistant.helpers.update_coordinator import (
 
 from .const import (
     ATTR_BANNED_IPS,
+    ATTR_BLOCKED_ASNS,
     ATTR_BLOCKED_NETWORKS,
     ATTR_FAILED_LOGIN_ATTEMPTS,
     ATTR_NETWORKS,
@@ -70,6 +71,12 @@ SENSOR_DESCRIPTIONS = (
         value_fn=lambda status: status[ATTR_BLOCKED_NETWORKS],
     ),
     IPBanManagerSensorDescription(
+        key="blocked_asns",
+        name="IP Ban Manager Blocked ASNs",
+        icon="mdi:transit-connection-variant",
+        value_fn=lambda status: status[ATTR_BLOCKED_ASNS],
+    ),
+    IPBanManagerSensorDescription(
         key="failed_login_sources",
         name="IP Ban Manager Failed Login Sources",
         icon="mdi:account-alert-outline",
@@ -84,6 +91,7 @@ def _initial_status() -> dict[str, Any]:
         ATTR_BANNED_IPS: 0,
         ATTR_NETWORKS: 0,
         ATTR_BLOCKED_NETWORKS: 0,
+        ATTR_BLOCKED_ASNS: 0,
         ATTR_FAILED_LOGIN_ATTEMPTS: 0,
         "public_region_lock_regions": [],
         "enrolled_certificate_devices": [],

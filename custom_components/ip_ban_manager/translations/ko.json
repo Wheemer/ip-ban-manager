@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "허용된 IP 가져오기",
-        "description": "허용된 IP: {allowed_ips}. 복사하려면 확인란을 선택하고, 새로 시작하려면 비워 두세요. Ban Allowlist는 변경되지 않습니다.",
+        "title": "Import Allowed IPs from Ban Allowlist",
+        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
         "data": {
-          "confirm_import": "이 허용 IP 복사"
+          "confirm_import": "Copy these Allowed IPs"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "이전 목록에 잘못된 항목이 있습니다. 새로 시작한 후 IP를 직접 입력하세요.",
+      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
       "already_configured": "IP Ban Manager가 이미 구성되어 있습니다.",
       "unsafe_allowlist_network": "가져온 허용 목록에 모든 IP 주소를 신뢰하는 항목이 포함되어 있습니다."
     }
@@ -60,11 +60,21 @@
               "advanced_ban_options": "고급",
               "login_attempts_threshold": "로그인 시도 임계값",
               "banned_ips": "차단된 항목",
-              "blocked_networks": "차단된 네트워크"
+              "blocked_networks": "차단된 네트워크",
+              "activity_history_hours": "Activity history retention (hours)",
+              "blocked_request_logging_enabled": "Log blocked HTTP requests",
+              "geoip_auto_update": "Keep GeoIP database up to date automatically",
+              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
+              "public_region_enabled": "Public Region Lock enabled"
             },
             "data_description": {
               "banned_ips": "현재 차단된 정확한 IPv4/IPv6 주소입니다. 기존 행에는 검토용 차단 시간이 표시됩니다. 새 행은 IP만 입력해도 됩니다. 모든 차단 IP를 지우려면 비워 두세요.",
-              "blocked_networks": "Home Assistant의 ip_bans.yaml에 기록하지 않고 차단할 IPv4/IPv6 CIDR 네트워크 또는 와일드카드 네트워크입니다. 허용 항목이 여전히 우선합니다."
+              "blocked_networks": "Home Assistant의 ip_bans.yaml에 기록하지 않고 차단할 IPv4/IPv6 CIDR 네트워크 또는 와일드카드 네트워크입니다. 허용 항목이 여전히 우선합니다.",
+              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
+              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
+              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
+              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
+              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
             }
           }
         }
@@ -86,7 +96,10 @@
       "unsafe_allowlist_network": "해당 허용 목록 항목은 모든 IP 주소를 신뢰하여 IP 차단을 사실상 비활성화합니다.",
       "banned_ip_allowlisted": "IP는 허용과 차단을 동시에 할 수 없습니다. 한 목록에서 제거한 후 다시 시도하세요.",
       "confirmation_required": "모든 차단 IP를 지우기 전에 확인란을 선택하세요.",
-      "geoip_required": "GeoIP를 비활성화하기 전에 지역 규칙을 비활성화하세요."
+      "geoip_required": "GeoIP를 비활성화하기 전에 지역 규칙을 비활성화하세요.",
+      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
+      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
+      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
     }
   },
   "exceptions": {
@@ -95,6 +108,9 @@
     },
     "invalid_network": {
       "message": "{network}은(는) 유효한 IP 주소, CIDR 네트워크 또는 와일드카드 네트워크가 아닙니다."
+    },
+    "invalid_asn": {
+      "message": "{asn}은(는) 유효한 자율 시스템 번호가 아닙니다."
     },
     "ip_address_allowlisted": {
       "message": "{ip_address}은(는) 허용 목록에 있어 차단되지 않았습니다."
@@ -117,8 +133,8 @@
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "이전 Ban Allowlist 통합 제거",
-      "description": "허용된 IP를 확인한 후 기기 및 서비스에서 Ban Allowlist를 제거하세요. HACS에서 제거하거나 수동 설치한 폴더를 삭제한 뒤 Home Assistant를 다시 시작하세요."
+      "title": "Remove the old Ban Allowlist integration",
+      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
     },
     "ip_ban_disabled": {
       "title": "HTTP IP 차단 활성화",
@@ -130,7 +146,7 @@
     },
     "legacy_yaml_present": {
       "title": "이전 ban_allowlist YAML 제거",
-      "description": "`configuration.yaml`에서 이전 `ban_allowlist:` 블록을 제거한 후 Home Assistant를 재시작하세요."
+      "description": "IP Ban Manager가 이전 `ban_allowlist:` YAML 설정을 UI 구성 항목으로 이미 가져왔습니다.\n\n`configuration.yaml`에서 이전 `ban_allowlist:` 블록을 제거한 후 Home Assistant를 재시작하세요. 통합은 가져온 UI 설정을 계속 사용합니다."
     },
     "legacy_folder_cleanup_failed": {
       "title": "레거시 정리에 주의 필요",
@@ -141,8 +157,8 @@
       "description": "IP Ban Manager가 실시간 차단 관리에 영향을 줄 수 있는 하나 이상의 설정 문제를 발견했습니다:\n\n{issues}\n\n수정한 후 IP Ban Manager 패널을 열어 상태 점검을 새로 고치세요."
     },
     "link_certificate_setup": {
-      "title": "Home Assistant Link 클라이언트 인증서 설정 완료",
-      "description": "Link 예외가 활성화되어 있지만 원격 액세스에 클라이언트 인증서가 필요하지 않습니다. 기기를 등록하고 HTTP 설정에서 인증서 요구 사항을 켜거나 예외를 끄세요."
+      "title": "Finish setting up Home Assistant Link client certificates",
+      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · 요청에 실패했습니다.",
@@ -168,7 +184,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost 127.0.0.1",
+        "localhost": "Localhost (127.0.0.1 and ::1)",
         "local_network": "감지된 로컬 네트워크"
       }
     }
@@ -188,10 +204,13 @@
         "name": "로그인 실패 소스"
       },
       "public_region_lock_regions": {
-        "name": "공개 지역 잠금 지역"
+        "name": "Public Region Lock regions"
       },
       "enrolled_certificate_devices": {
-        "name": "등록된 인증서 기기"
+        "name": "Enrolled certificate devices"
+      },
+      "blocked_asns": {
+        "name": "차단된 네트워크 (ASN)"
       }
     },
     "switch": {

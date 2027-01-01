@@ -9,7 +9,7 @@ vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../custom_components/ip
   window: {},
 });
 const panel = new Panel();
-const keys = ['activity-section','options-section','allowed-ips-section','blocked-ips-section','allowed-regions-section','blocked-networks-section','backup-section','notifications-section','silenced-section','npm-section','geoip-section'];
+const keys = ['activity-section','options-section','allowed-ips-section','blocked-ips-section','allowed-regions-section','blocked-networks-section','blocked-asns-section','backup-section','notifications-section','silenced-section','npm-section','geoip-section'];
 const markup = panel._gridMarkup(new Map(keys.map(key => [key, `<section class="${key}">${key}</section>`])));
 for (const tab of ['activity','allowed','blocking','notifications','settings']) {
   assert.match(markup, new RegExp(`aria-controls="page-${tab}"`));
@@ -17,7 +17,7 @@ for (const tab of ['activity','allowed','blocking','notifications','settings']) 
 }
 const blocking = markup.slice(markup.indexOf('id="page-blocking"'),markup.indexOf('id="page-notifications"'));
 assert.doesNotMatch(blocking, /options-section|backup-section|activity-section|allowed-ips-section/);
-assert.match(blocking, /blocked-ips-section[\s\S]*blocked-networks-section[\s\S]*allowed-regions-section/);
+assert.match(blocking, /blocked-ips-section[\s\S]*blocked-networks-section[\s\S]*blocked-asns-section[\s\S]*allowed-regions-section/);
 assert.equal(panel._sectionColumn('activity-section'),'#page-activity');
 assert.equal(panel._sectionColumn('backup-section'),'#page-settings');
 assert.doesNotMatch(markup, /id="page-backup"|data-panel-tab="backup"/);
@@ -36,7 +36,7 @@ assert.equal(buttons[4].tabIndex,0);
 panel._selectPanelTab('invalid');
 assert.equal(panel._panelTab,'settings');
 console.log('Panel tabs: grouping, accessibility, selection, incremental destinations passed.');
-for (const [action, style] of [['add_allowlist', 'primary'], ['add_blocked_network', 'blocking'], ['add_ban', 'blocking']]) {
+for (const [action, style] of [['add_allowlist', 'primary'], ['add_blocked_network', 'blocking'], ['add_blocked_asn', 'blocking'], ['add_ban', 'blocking']]) {
   const section = panel._listSection('Title', 'Hint', [], 'remove', action, 'Address');
   assert.match(section, new RegExp(`<button class="${style}"`));
 }

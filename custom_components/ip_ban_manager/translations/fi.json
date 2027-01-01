@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Tuo sallitut IP-osoitteet",
-        "description": "Sallitut IP-osoitteet: {allowed_ips}. Valitse ruutu kopioidaksesi ne tai jätä se tyhjäksi aloittaaksesi alusta. Ban Allowlist ei muutu.",
+        "title": "Import Allowed IPs from Ban Allowlist",
+        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
         "data": {
-          "confirm_import": "Kopioi nämä sallitut IP-osoitteet"
+          "confirm_import": "Copy these Allowed IPs"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "Vanhassa luettelossa on virheellinen merkintä. Aloita alusta ja syötä IP-osoitteet käsin.",
+      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
       "already_configured": "IP Ban Manager on jo määritetty.",
       "unsafe_allowlist_network": "Tuodussa sallituslistassa on merkintä, joka luottaisi jokaiseen IP-osoitteeseen."
     }
@@ -60,11 +60,21 @@
               "advanced_ban_options": "Lisäasetukset",
               "login_attempts_threshold": "Kirjautumisyritysten kynnysarvo",
               "banned_ips": "Estetyt merkinnät",
-              "blocked_networks": "Estetyt verkot"
+              "blocked_networks": "Estetyt verkot",
+              "activity_history_hours": "Activity history retention (hours)",
+              "blocked_request_logging_enabled": "Log blocked HTTP requests",
+              "geoip_auto_update": "Keep GeoIP database up to date automatically",
+              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
+              "public_region_enabled": "Public Region Lock enabled"
             },
             "data_description": {
               "banned_ips": "Tällä hetkellä estetyt tarkat IPv4-/IPv6-osoitteet. Olemassa olevat rivit näyttävät estoajan tarkistusta varten; uudet rivit voivat olla pelkkä IP. Jätä tyhjäksi tyhjentääksesi kaikki estetyt IP-osoitteet.",
-              "blocked_networks": "IPv4-/IPv6-CIDR-verkot tai jokeriverkot, jotka estetään kirjoittamatta niitä Home Assistantin ip_bans.yaml-tiedostoon. Sallitut merkinnät voittavat silti."
+              "blocked_networks": "IPv4-/IPv6-CIDR-verkot tai jokeriverkot, jotka estetään kirjoittamatta niitä Home Assistantin ip_bans.yaml-tiedostoon. Sallitut merkinnät voittavat silti.",
+              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
+              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
+              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
+              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
+              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
             }
           }
         }
@@ -86,7 +96,10 @@
       "unsafe_allowlist_network": "Tämä sallituslistan merkintä luottaisi jokaiseen IP-osoitteeseen ja käytännössä poistaisi IP-estot käytöstä.",
       "banned_ip_allowlisted": "IP-osoite ei voi olla sekä sallittu että estetty. Poista se jostakin listasta ja yritä uudelleen.",
       "confirmation_required": "Valitse vahvistusruutu ennen kaikkien estettyjen IP-osoitteiden tyhjentämistä.",
-      "geoip_required": "Poista alueelliset säännöt käytöstä ennen GeoIP:n poistamista käytöstä."
+      "geoip_required": "Poista alueelliset säännöt käytöstä ennen GeoIP:n poistamista käytöstä.",
+      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
+      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
+      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
     }
   },
   "exceptions": {
@@ -95,6 +108,9 @@
     },
     "invalid_network": {
       "message": "{network} ei ole kelvollinen IP-osoite, CIDR-verkko tai jokeriverkko."
+    },
+    "invalid_asn": {
+      "message": "{asn} ei ole kelvollinen autonomisen järjestelmän numero."
     },
     "ip_address_allowlisted": {
       "message": "{ip_address} on sallituslistalla, joten sitä ei estetty."
@@ -117,8 +133,8 @@
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Poista vanha Ban Allowlist -integraatio",
-      "description": "Tarkista sallitut IP-osoitteet, poista Ban Allowlist Laitteet ja palvelut -näkymästä ja poista se HACSissa tai poista käsin asennettu kansio. Käynnistä Home Assistant uudelleen."
+      "title": "Remove the old Ban Allowlist integration",
+      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
     },
     "ip_ban_disabled": {
       "title": "Ota HTTP IP -estot käyttöön",
@@ -130,7 +146,7 @@
     },
     "legacy_yaml_present": {
       "title": "Poista vanha ban_allowlist-YAML",
-      "description": "Poista vanha `ban_allowlist:`-lohko tiedostosta `configuration.yaml` ja käynnistä Home Assistant uudelleen."
+      "description": "IP Ban Manager on jo tuonut vanhat `ban_allowlist:`-YAML-asetukset UI-konfiguraatiomerkintään.\n\nPoista vanha `ban_allowlist:`-lohko tiedostosta `configuration.yaml` ja käynnistä Home Assistant uudelleen. Integraatio jatkaa tuotujen UI-asetusten käyttöä."
     },
     "legacy_folder_cleanup_failed": {
       "title": "Vanhan version siivous vaatii huomiota",
@@ -141,8 +157,8 @@
       "description": "IP Ban Manager löysi yhden tai useamman asetusongelman, jotka voivat vaikuttaa live-estojen hallintaan:\n\n{issues}\n\nAvaa IP Ban Manager -paneeli korjausten jälkeen päivittääksesi kuntotarkistuksen."
     },
     "link_certificate_setup": {
-      "title": "Viimeistele Home Assistant Linkin asiakasvarmenteiden määritys",
-      "description": "Link-poikkeus on käytössä, mutta etäkäyttö ei vaadi asiakasvarmenteita. Rekisteröi laite ja ota vaatimus käyttöön HTTP-asetuksissa tai poista poikkeus käytöstä."
+      "title": "Finish setting up Home Assistant Link client certificates",
+      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · Pyyntö epäonnistui.",
@@ -168,7 +184,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost 127.0.0.1",
+        "localhost": "Localhost (127.0.0.1 and ::1)",
         "local_network": "Havaittu paikallinen verkko/verkot"
       }
     }
@@ -188,10 +204,13 @@
         "name": "Epäonnistuneet kirjautumislähteet"
       },
       "public_region_lock_regions": {
-        "name": "Julkisen aluelukon alueet"
+        "name": "Public Region Lock regions"
       },
       "enrolled_certificate_devices": {
-        "name": "Rekisteröidyt varmennelaitteet"
+        "name": "Enrolled certificate devices"
+      },
+      "blocked_asns": {
+        "name": "Estetyt ASN"
       }
     },
     "switch": {

@@ -72,6 +72,11 @@
     "hint": "托管的 IPv4/IPv6 CIDR 或通配符网络，在不将范围写入 ip_bans.yaml 的情况下强制执行。",
     "placeholder": "CIDR 或通配符网络"
   },
+  "blocked_asns": {
+    "title": "已阻止的ASN",
+    "hint": "阻止 ASN（自治系统号）在列表中的公网 IP。需要 DB-IP ASN Lite 数据库（随 GeoIP 更新下载）。未知 ASN 将放行。",
+    "placeholder": "ASN，例如 13335 或 AS13335"
+  },
   "silenced_logins": {
     "title": "已静音的白名单登录通知",
     "hint": "已对白名单登录警报静音的地址。"
@@ -129,17 +134,19 @@
     "upload_confirm": "上传 {filename} 并替换当前 IP Ban Manager 设置和精确 IP 封禁？"
   },
   "geoip": {
-    "update_available": "有可用更新",
-    "auto_update": "自动更新 GeoIP 数据库",
-    "auto_update_hint": "首次下载后，在后台安装新版本。",
     "title": "GeoIP 数据库",
     "not_installed": "未安装",
     "installed": "已安装 - {date}",
+    "asn_installed": "ASN 数据库已安装 - {date}",
+    "asn_not_installed": "ASN 数据库未安装",
     "download_hint": "启用 GeoIP 并应用以下载",
     "attribution": "位置数据：",
     "download": "下载",
     "downloading": "正在下载 GeoIP 数据库...",
-    "update": "更新"
+    "update": "更新",
+    "update_available": "Update available",
+    "auto_update": "Automatically update GeoIP database",
+    "auto_update_hint": "首次下载后在后台安装新的 DB-IP City 与 ASN 版本。"
   },
   "regional_thresholds": {
     "title": "区域登录禁令",
@@ -177,7 +184,11 @@
     "last_sync": "上次同步：{date}",
     "sync": "立即同步",
     "disconnect": "断开连接",
-    "disconnect_confirm": "断开Nginx Proxy Manager？ IP Ban Manager 的规则将从所选代理主机中删除。"
+    "disconnect_confirm": "断开Nginx Proxy Manager？ IP Ban Manager 的规则将从所选代理主机中删除。",
+    "allow_anywhere": "Allow certificate holders to browse from anywhere",
+    "allow_anywhere_hint": "A verified NPM device certificate can reach Home Assistant from any country. Exact bans, blocked networks, and login still apply.",
+    "allow_anywhere_confirm": "Allow verified NPM certificates to browse from any country? Public Region Lock will no longer block those devices.",
+    "allow_anywhere_off_confirm": "Stop certificate holders from browsing outside Public Region Lock? Devices abroad will need an allowed country or Allowed IP."
   },
   "health": {
     "title": "健康检查需要关注",
@@ -204,6 +215,7 @@
     "npm_select_host": "已选择代理主机。",
     "npm_sync": "Nginx Proxy Manager规则已同步。",
     "npm_disconnect": "Nginx Proxy Manager 已断开连接。",
+    "npm_certificate_allow_anywhere": "Certificate travel access saved.",
     "clear_activity_history": "活动历史已清除。",
     "update_geoip": "GeoIP 数据库已更新。"
   },
@@ -211,11 +223,13 @@
     "title": "传入活动",
     "hint": "每个来源 IP 显示一份摘要，合并 Home Assistant 和 Nginx Proxy Manager 的请求。",
     "npm_error": "无法获取 Nginx Proxy Manager 活动：{error}",
-    "none": "没有传入活动。",
+    "none": "没有最近的活动。",
     "request_count": "请求数：{count}",
+    "recent": "最近",
+    "history": "历史",
     "retention": "历史记录保留 {hours} 小时。",
     "clear": "清除历史",
-    "clear_confirm": "清除已保存的活动历史记录？",
+    "clear_confirm": "清除已保存的活动历史？最近的活动仍会显示。",
     "sources": {
       "home_assistant": "Home Assistant",
       "nginx_proxy_manager": "Nginx Proxy Manager"
@@ -234,5 +248,22 @@
     "cancel": "取消",
     "continue": "继续",
     "dismiss": "关闭"
+  },
+  "link_certificate": {
+    "title": "Home Assistant Link client certificate",
+    "intro": "Create and import a certificate on each device before enabling the requirement.",
+    "generate": "Generate device certificate",
+    "generating": "Generating certificate...",
+    "ready": "Device certificate ready.",
+    "key_profile_label": "CA and device key type",
+    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
+    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
+    "profiles": {
+      "rsa_2048": "RSA 2048 (legacy default)",
+      "rsa_3072": "RSA 3072",
+      "rsa_4096": "RSA 4096",
+      "ec_p256": "EC P-256",
+      "ec_p384": "EC P-384 (recommended)"
+    }
   }
 }

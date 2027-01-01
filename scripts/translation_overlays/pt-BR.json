@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Defina confirm como true antes de limpar todos os bloqueios IP."
+    },
+    "invalid_asn": {
+      "message": "{asn} não é um número de sistema autônomo válido."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Dados de localização:",
       "update": "Atualizar",
       "download": "Baixar",
-      "downloading": "Baixando banco de dados GeoIP..."
+      "downloading": "Baixando banco de dados GeoIP...",
+      "asn_installed": "Banco ASN instalado - {date}",
+      "asn_not_installed": "Banco ASN não instalado",
+      "auto_update_hint": "Instale edições DB-IP City e ASN em segundo plano após o primeiro download."
     },
     "health": {
       "title": "Verificação de integridade precisa de atenção",
@@ -378,6 +384,11 @@
       "cancel": "Cancelar",
       "continue": "Continuar",
       "dismiss": "Fechar"
+    },
+    "blocked_asns": {
+      "title": "ASNs bloqueadas",
+      "hint": "Bloqueie IPs públicos cujo ASN (sistema autônomo) esteja na lista. Requer o banco DB-IP ASN Lite (baixado com a atualização GeoIP). ASNs desconhecidos são permitidos.",
+      "placeholder": "ASN, ex. 13335 ou AS13335"
     }
   },
   "entity": {
@@ -393,6 +404,9 @@
       },
       "failed_login_sources": {
         "name": "Origens de login com falha"
+      },
+      "blocked_asns": {
+        "name": "ASNs bloqueadas"
       }
     },
     "switch": {

@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Importer tillatte IP-adresser",
-        "description": "Tillatte IP-adresser: {allowed_ips}. Merk av for å kopiere dem, eller la feltet stå tomt for å starte på nytt. Ban Allowlist endres ikke.",
+        "title": "Import Allowed IPs from Ban Allowlist",
+        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
         "data": {
-          "confirm_import": "Kopier disse tillatte IP-adressene"
+          "confirm_import": "Copy these Allowed IPs"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "Den gamle listen inneholder en ugyldig oppføring. Start på nytt og legg inn IP-adressene manuelt.",
+      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
       "already_configured": "IP Ban Manager er allerede konfigurert.",
       "unsafe_allowlist_network": "Den importerte tillatte listen inneholder et element som ville ha stolt på alle IP-adresser."
     }
@@ -60,11 +60,21 @@
               "advanced_ban_options": "Avansert",
               "login_attempts_threshold": "Grense for innloggingsforsøk",
               "banned_ips": "Blokkerte oppføringer",
-              "blocked_networks": "Blokkerte nettverk"
+              "blocked_networks": "Blokkerte nettverk",
+              "activity_history_hours": "Activity history retention (hours)",
+              "blocked_request_logging_enabled": "Log blocked HTTP requests",
+              "geoip_auto_update": "Keep GeoIP database up to date automatically",
+              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
+              "public_region_enabled": "Public Region Lock enabled"
             },
             "data_description": {
               "banned_ips": "Nåværende blokkerte eksakte IPv4-/IPv6-adresser. Eksisterende rader viser blokkeringstidspunkt for gjennomgang; nye rader kan være bare en IP. La stå tom for å fjerne alle blokkerte IP-er.",
-              "blocked_networks": "IPv4-/IPv6-CIDR-nettverk eller jokernettverk som blokkeres uten å skrives til Home Assistants ip_bans.yaml. Tillatte oppføringer vinner fortsatt."
+              "blocked_networks": "IPv4-/IPv6-CIDR-nettverk eller jokernettverk som blokkeres uten å skrives til Home Assistants ip_bans.yaml. Tillatte oppføringer vinner fortsatt.",
+              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
+              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
+              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
+              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
+              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
             }
           }
         }
@@ -86,7 +96,10 @@
       "unsafe_allowlist_network": "Det tillatte listeelementet ville ha stolt på alle IP-adresser og i praksis deaktivere IP-utestengelse.",
       "banned_ip_allowlisted": "En IP kan ikke være både tillatt og utestengt. Fjern den fra én liste og prøv igjen.",
       "confirmation_required": "Merk av i bekreftelsesboksen før du fjerner alle blokkerte IP-er.",
-      "geoip_required": "Slå av regionale regler før du deaktiverer GeoIP."
+      "geoip_required": "Slå av regionale regler før du deaktiverer GeoIP.",
+      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
+      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
+      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
     }
   },
   "exceptions": {
@@ -95,6 +108,9 @@
     },
     "invalid_network": {
       "message": "{network} er ikke en gyldig IP-adresse, CIDR-nettverk eller jokernettverk."
+    },
+    "invalid_asn": {
+      "message": "{asn} er ikke et gyldig autonomt systemnummer."
     },
     "ip_address_allowlisted": {
       "message": "{ip_address} står på tillatt liste og ble ikke utestengt."
@@ -117,8 +133,8 @@
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Fjern den gamle Ban Allowlist-integrasjonen",
-      "description": "Se over de tillatte IP-adressene, fjern Ban Allowlist fra Enheter og tjenester, og avinstaller den i HACS eller fjern den manuelt installerte mappen. Start Home Assistant på nytt."
+      "title": "Remove the old Ban Allowlist integration",
+      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
     },
     "ip_ban_disabled": {
       "title": "Aktiver HTTP IP-utestengelse",
@@ -130,7 +146,7 @@
     },
     "legacy_yaml_present": {
       "title": "Fjern gammel ban_allowlist-YAML",
-      "description": "Fjern den gamle `ban_allowlist:`-blokken fra `configuration.yaml`, og start Home Assistant på nytt."
+      "description": "IP Ban Manager har allerede importert de gamle `ban_allowlist:`-YAML-innstillingene til UI-konfigurasjonsoppføringen.\n\nFjern den gamle `ban_allowlist:`-blokken fra `configuration.yaml`, og start Home Assistant på nytt. Integrasjonen fortsetter å bruke de importerte UI-innstillingene."
     },
     "legacy_folder_cleanup_failed": {
       "title": "Legacy-opprydding krever oppmerksomhet",
@@ -141,8 +157,8 @@
       "description": "IP Ban Manager fant ett eller flere oppsettsproblemer som kan påvirke live utestengelsesadministrasjon:\n\n{issues}\n\nÅpne IP Ban Manager-panelet etter at du har rettet disse for å oppdatere helsesjekken."
     },
     "link_certificate_setup": {
-      "title": "Fullfør oppsettet av klientsertifikater for Home Assistant Link",
-      "description": "Link-unntaket er aktivt, men ekstern tilgang krever ikke klientsertifikater. Registrer en enhet og aktiver kravet i HTTP-innstillingene, eller slå av unntaket."
+      "title": "Finish setting up Home Assistant Link client certificates",
+      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · Forespørselen mislyktes.",
@@ -168,7 +184,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost 127.0.0.1",
+        "localhost": "Localhost (127.0.0.1 and ::1)",
         "local_network": "Oppdaget(e) lokale nettverk"
       }
     }
@@ -188,10 +204,13 @@
         "name": "Mislykkede innloggingskilder"
       },
       "public_region_lock_regions": {
-        "name": "Regioner for offentlig regionlås"
+        "name": "Public Region Lock regions"
       },
       "enrolled_certificate_devices": {
-        "name": "Registrerte sertifikatenheter"
+        "name": "Enrolled certificate devices"
+      },
+      "blocked_asns": {
+        "name": "Blokkerte ASN"
       }
     },
     "switch": {

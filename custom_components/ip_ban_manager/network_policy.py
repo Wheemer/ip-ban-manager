@@ -19,8 +19,16 @@ from .activity import record_activity
 from .audit import (
     record_allowlist_network_added,
     record_allowlist_network_removed,
+    record_blocked_asn_added,
+    record_blocked_asn_removed,
     record_blocked_network_added,
     record_blocked_network_removed,
+)
+from .blocked_asn import (
+    blocked_asn_strings,
+    normalize_blocked_asn,
+    parse_blocked_asn,
+    parse_blocked_asns,
 )
 from .ban_lookup import (
     BlockedRequestObserver,
@@ -37,8 +45,11 @@ from .const import (
     ATTR_NETWORK,
     ATTR_SOURCE,
     CONF_ALLOWLIST_ENTRY_META,
+    CONF_BLOCKED_ASN_ENTRY_META,
+    CONF_BLOCKED_ASNS,
     CONF_BLOCKED_NETWORK_ENTRY_META,
     CONF_BLOCKED_NETWORKS,
+    ATTR_ASN,
     CONF_IP_ADDRESSES,
     CONF_IPV6_LOCAL_DEFAULTS_MIGRATED,
     CONF_NABU_CASA_DEFAULT_DENY_EXCEPTION,
@@ -54,6 +65,7 @@ from .entry_helpers import (
     entry_allowed_region_mode,
     entry_allowed_region_subdivision,
     entry_ban_notifications_enabled,
+    entry_blocked_asns,
     entry_blocked_networks,
     entry_blocked_request_logging_enabled,
     entry_default_deny_enabled,
@@ -65,10 +77,16 @@ from .entry_helpers import (
 )
 from .entry_meta import (
     entry_allowlist_meta,
+    entry_blocked_asn_meta,
     entry_blocked_network_meta,
     sync_network_list_meta,
 )
-from .geoip import geoip_region_allows_ip, geoip_regions_allow_ip
+from .geoip import (
+    asn_resolver,
+    async_prepare_asn_reader,
+    geoip_region_allows_ip,
+    geoip_regions_allow_ip,
+)
 from .internal_networks import (
     async_home_assistant_allowlist_safe_defaults,
     async_home_assistant_internal_allowlist_networks,
@@ -83,6 +101,7 @@ from .region_rules import entry_public_region_settings, has_public_region_settin
 from .runtime_options import entry_callback_route_protection_enabled
 from .storage_keys import (
     KEY_ALLOWLIST,
+    KEY_BLOCKED_ASNS,
     KEY_BLOCKED_NETWORKS,
     KEY_CONFIG_ENTRY,
     KEY_DEFAULT_DENY,
@@ -260,8 +279,10 @@ def apply_ban_settings(hass: HomeAssistant, entry: ConfigEntry) -> None:
 
 
 def apply_blocked_networks(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Apply blocked network settings to Home Assistant's live ban lookup."""
+    """Apply blocked network and ASN settings to Home Assistant's live ban lookup."""
     blocked_networks = parse_blocked_networks(entry_blocked_networks(entry))
+    blocked_asns = parse_blocked_asns(entry_blocked_asns(entry))
+    asn_lookup = asn_resolver(hass) if blocked_asns else None
     default_deny_enabled = entry_default_deny_enabled(entry)
     allowed_region_mode = entry_allowed_region_mode(entry)
     allowed_region_country = entry_allowed_region_country(entry)
@@ -313,6 +334,7 @@ def apply_blocked_networks(hass: HomeAssistant, entry: ConfigEntry) -> None:
         return protected_callback_path(path, frozenset(hass.config.components))
 
     hass.http.app[KEY_BLOCKED_NETWORKS] = blocked_networks
+    hass.http.app[KEY_BLOCKED_ASNS] = blocked_asns
     hass.http.app[KEY_DEFAULT_DENY] = default_deny_enabled
 
     if not native_ip_banning_enabled(hass):
@@ -322,6 +344,8 @@ def apply_blocked_networks(hass: HomeAssistant, entry: ConfigEntry) -> None:
     lookup = ban_manager_.ip_bans_lookup
     if isinstance(lookup, NetworkAwareBanLookup):
         lookup.blocked_networks = blocked_networks
+        lookup.blocked_asns = blocked_asns
+        lookup.asn_resolver = asn_lookup
         lookup.allowlist = allowlist
         lookup.default_deny_enabled = default_deny_enabled
         lookup.nabu_casa_default_deny_exception = (
@@ -351,6 +375,8 @@ def apply_blocked_networks(hass: HomeAssistant, entry: ConfigEntry) -> None:
         entry_callback_route_protection_enabled(entry),
         callback_path_is_protected,
         blocked_request_observer,
+        blocked_asns=blocked_asns,
+        asn_resolver=asn_lookup,
         nabu_casa_default_deny_exception=(
             entry.options.get(CONF_NABU_CASA_DEFAULT_DENY_EXCEPTION) is True
         ),
@@ -358,6 +384,9 @@ def apply_blocked_networks(hass: HomeAssistant, entry: ConfigEntry) -> None:
     ban_manager_.ip_bans_lookup.companion_observer = companion_name_observer(
         hass, entry
     )
+
+    if blocked_asns:
+        hass.async_create_task(async_prepare_asn_reader(hass))
 
 
 def update_allowlist_entry(
@@ -423,6 +452,29 @@ def update_blocked_networks_entry(
     apply_blocked_networks(hass, _config_entry(hass))
 
 
+def update_blocked_asns_entry(
+    hass: HomeAssistant,
+    asns: list[str],
+    *,
+    meta_source: str | None = None,
+) -> None:
+    """Persist and apply blocked ASNs without a Home Assistant restart."""
+    entry = _config_entry(hass)
+    asn_meta = entry_blocked_asn_meta(entry)
+    if meta_source is None:
+        asn_meta = {asn: asn_meta[asn] for asn in asns if asn in asn_meta}
+    else:
+        asn_meta = sync_network_list_meta(asn_meta, asns, source=meta_source)
+    update_entry_options(
+        hass,
+        **{
+            CONF_BLOCKED_ASNS: asns,
+            CONF_BLOCKED_ASN_ENTRY_META: asn_meta,
+        },
+    )
+    apply_blocked_networks(hass, _config_entry(hass))
+
+
 def current_allowlist_strings(hass: HomeAssistant) -> list[str]:
     """Return the persisted allowlist strings."""
     return entry_ip_addresses(_config_entry(hass))
@@ -431,6 +483,11 @@ def current_allowlist_strings(hass: HomeAssistant) -> list[str]:
 def current_blocked_network_strings(hass: HomeAssistant) -> list[str]:
     """Return the persisted blocked network strings."""
     return entry_blocked_networks(_config_entry(hass))
+
+
+def current_blocked_asn_strings(hass: HomeAssistant) -> list[str]:
+    """Return the persisted blocked ASN strings."""
+    return entry_blocked_asns(_config_entry(hass))
 
 
 async def async_validate_panel_network_safety(
@@ -666,3 +723,51 @@ async def async_remove_blocked_network(
 
         update_blocked_networks_entry(hass, remaining_networks)
     record_blocked_network_removed(hass, str(network), source)
+
+
+async def async_add_blocked_asn(
+    hass: HomeAssistant, asn_value: str, source: str = SOURCE_SERVICE
+) -> None:
+    """Add a managed blocked ASN immediately."""
+    try:
+        asn = normalize_blocked_asn(asn_value)
+    except ValueError as err:
+        if source == SOURCE_PANEL:
+            raise HomeAssistantError("Invalid ASN.") from err
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="invalid_asn",
+            translation_placeholders={ATTR_ASN: asn_value},
+        ) from err
+
+    async with configuration_transaction(hass):
+        current = current_blocked_asn_strings(hass)
+        if asn in current:
+            return
+        update_blocked_asns_entry(
+            hass, blocked_asn_strings([*current, asn]), meta_source=source
+        )
+    record_blocked_asn_added(hass, asn, source)
+
+
+async def async_remove_blocked_asn(
+    hass: HomeAssistant, asn_value: str, source: str = SOURCE_SERVICE
+) -> None:
+    """Remove a managed blocked ASN immediately."""
+    try:
+        asn = normalize_blocked_asn(asn_value)
+    except ValueError as err:
+        if source == SOURCE_PANEL:
+            raise HomeAssistantError("Invalid ASN.") from err
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="invalid_asn",
+            translation_placeholders={ATTR_ASN: asn_value},
+        ) from err
+
+    async with configuration_transaction(hass):
+        remaining = [item for item in current_blocked_asn_strings(hass) if item != asn]
+        if len(remaining) == len(current_blocked_asn_strings(hass)):
+            return
+        update_blocked_asns_entry(hass, remaining)
+    record_blocked_asn_removed(hass, asn, source)

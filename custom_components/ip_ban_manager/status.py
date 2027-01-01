@@ -21,6 +21,7 @@ from .const import (
     ATTR_AUTO_BAN_ENABLED,
     ATTR_BAN_NOTIFICATIONS_ENABLED,
     ATTR_BANNED_IPS,
+    ATTR_BLOCKED_ASNS,
     ATTR_BLOCKED_NETWORKS,
     ATTR_BLOCKED_REQUEST_LOGGING_ENABLED,
     ATTR_DEFAULT_DENY_ENABLED,
@@ -60,6 +61,7 @@ from .runtime_options import (
 from .runtime_options import entry_callback_route_protection_enabled
 from .storage_keys import (
     KEY_ALLOWLIST,
+    KEY_BLOCKED_ASNS,
     KEY_BLOCKED_NETWORKS,
     KEY_CONFIG_ENTRY,
     KEY_HEALTH,
@@ -123,6 +125,9 @@ def current_status(
         ATTR_BLOCKED_NETWORKS: [
             str(network) for network in hass.http.app.get(KEY_BLOCKED_NETWORKS, ())
         ],
+        ATTR_BLOCKED_ASNS: [
+            str(asn) for asn in sorted(hass.http.app.get(KEY_BLOCKED_ASNS, ()))
+        ],
         ATTR_DEFAULT_DENY_ENABLED: (
             entry_default_deny_enabled(entry) if entry else False
         ),
@@ -176,6 +181,7 @@ async def async_diagnostic_counts(hass: HomeAssistant) -> dict[str, int]:
         ATTR_BANNED_IPS: len(manager.ip_bans_lookup) if manager is not None else 0,
         ATTR_NETWORKS: len(hass.http.app.get(KEY_ALLOWLIST, ())),
         ATTR_BLOCKED_NETWORKS: len(hass.http.app.get(KEY_BLOCKED_NETWORKS, ())),
+        ATTR_BLOCKED_ASNS: len(hass.http.app.get(KEY_BLOCKED_ASNS, ())),
         ATTR_FAILED_LOGIN_ATTEMPTS: sum(
             bool(count) for count in (attempts or {}).values()
         ),

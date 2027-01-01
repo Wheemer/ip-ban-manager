@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "모든 IP 차단을 지우기 전에 confirm을 true로 설정하세요."
+    },
+    "invalid_asn": {
+      "message": "{asn}은(는) 유효한 자율 시스템 번호가 아닙니다."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "위치 데이터:",
       "update": "업데이트",
       "download": "다운로드",
-      "downloading": "GeoIP 데이터베이스 다운로드 중..."
+      "downloading": "GeoIP 데이터베이스 다운로드 중...",
+      "asn_installed": "ASN 데이터베이스 설치됨 - {date}",
+      "asn_not_installed": "ASN 데이터베이스 미설치",
+      "auto_update_hint": "첫 다운로드 후 DB-IP City 및 ASN 새 버전을 백그라운드에서 설치합니다."
     },
     "health": {
       "title": "상태 점검에 주의 필요",
@@ -378,6 +384,11 @@
       "cancel": "취소",
       "continue": "계속",
       "dismiss": "닫기"
+    },
+    "blocked_asns": {
+      "title": "차단된 네트워크 (ASN)",
+      "hint": "목록에 있는 ASN(자율 시스템)의 공인 IP를 차단합니다. DB-IP ASN Lite 데이터베이스가 필요합니다(GeoIP 업데이트 시 다운로드). 알 수 없는 ASN은 허용됩니다.",
+      "placeholder": "ASN, 예: 13335 또는 AS13335"
     }
   },
   "entity": {
@@ -393,6 +404,9 @@
       },
       "failed_login_sources": {
         "name": "로그인 실패 소스"
+      },
+      "blocked_asns": {
+        "name": "차단된 네트워크 (ASN)"
       }
     },
     "switch": {

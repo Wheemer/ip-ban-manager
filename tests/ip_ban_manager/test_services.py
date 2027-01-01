@@ -740,6 +740,10 @@ async def test_allowlist_and_blocked_network_services_fire_events(
     remove_blocked_removed = hass.bus.async_listen(
         EVENT_BLOCKED_NETWORK_REMOVED, capture_event
     )
+    remove_asn_added = hass.bus.async_listen(EVENT_BLOCKED_ASN_ADDED, capture_event)
+    remove_asn_removed = hass.bus.async_listen(
+        EVENT_BLOCKED_ASN_REMOVED, capture_event
+    )
 
     await setup_ip_ban_manager(hass)
 
@@ -767,17 +771,33 @@ async def test_allowlist_and_blocked_network_services_fire_events(
         {ATTR_NETWORK: "198.51.100.0/24"},
         blocking=True,
     )
+    await hass.services.async_call(
+        DOMAIN,
+        SERVICE_ADD_BLOCKED_ASN,
+        {ATTR_ASN: "AS13335"},
+        blocking=True,
+    )
+    await hass.services.async_call(
+        DOMAIN,
+        SERVICE_REMOVE_BLOCKED_ASN,
+        {ATTR_ASN: "13335"},
+        blocking=True,
+    )
     check_records(caplog.records)
     remove_added()
     remove_removed()
     remove_blocked_added()
     remove_blocked_removed()
+    remove_asn_added()
+    remove_asn_removed()
 
     assert captured == [
         EVENT_ALLOWLIST_NETWORK_ADDED,
         EVENT_ALLOWLIST_NETWORK_REMOVED,
         EVENT_BLOCKED_NETWORK_ADDED,
         EVENT_BLOCKED_NETWORK_REMOVED,
+        EVENT_BLOCKED_ASN_ADDED,
+        EVENT_BLOCKED_ASN_REMOVED,
     ]
 
 

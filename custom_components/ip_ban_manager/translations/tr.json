@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "İzin verilen IP adreslerini içe aktar",
-        "description": "İzin verilen IP adresleri: {allowed_ips}. Kopyalamak için kutuyu işaretleyin veya sıfırdan başlamak için boş bırakın. Ban Allowlist değişmez.",
+        "title": "Import Allowed IPs from Ban Allowlist",
+        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
         "data": {
-          "confirm_import": "Bu izin verilen IP adreslerini kopyala"
+          "confirm_import": "Copy these Allowed IPs"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "Eski liste geçersiz bir giriş içeriyor. Sıfırdan başlayıp IP adreslerini elle girin.",
+      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
       "already_configured": "IP Ban Manager zaten yapılandırılmış.",
       "unsafe_allowlist_network": "İçe aktarılan allowlist, her IP adresine güvenecek bir giriş içeriyor."
     }
@@ -60,11 +60,21 @@
               "advanced_ban_options": "Gelişmiş",
               "login_attempts_threshold": "Giriş denemesi eşiği",
               "banned_ips": "Engellenen girişler",
-              "blocked_networks": "Engellenen ağlar"
+              "blocked_networks": "Engellenen ağlar",
+              "activity_history_hours": "Activity history retention (hours)",
+              "blocked_request_logging_enabled": "Log blocked HTTP requests",
+              "geoip_auto_update": "Keep GeoIP database up to date automatically",
+              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
+              "public_region_enabled": "Public Region Lock enabled"
             },
             "data_description": {
               "banned_ips": "Şu anda engellenen tam IPv4/IPv6 adresleri. Mevcut satırlar inceleme için engel zamanını gösterir; yeni satırlar yalnızca bir IP olabilir. Tüm engellenen IP'leri temizlemek için boş bırakın.",
-              "blocked_networks": "Home Assistant ip_bans.yaml dosyasına yazmadan engellenecek IPv4/IPv6 CIDR ağları veya joker ağlar. İzin verilen girişler yine önceliklidir."
+              "blocked_networks": "Home Assistant ip_bans.yaml dosyasına yazmadan engellenecek IPv4/IPv6 CIDR ağları veya joker ağlar. İzin verilen girişler yine önceliklidir.",
+              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
+              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
+              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
+              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
+              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
             }
           }
         }
@@ -86,7 +96,10 @@
       "unsafe_allowlist_network": "Bu allowlist girişi her IP adresine güvenirdi ve IP yasaklarını fiilen devre dışı bırakırdı.",
       "banned_ip_allowlisted": "Bir IP hem izin verilen hem yasaklı olamaz. Bir listeden kaldırın ve tekrar deneyin.",
       "confirmation_required": "Tüm engellenen IP'leri temizlemeden önce onay kutusunu işaretleyin.",
-      "geoip_required": "GeoIP özelliğini kapatmadan önce bölgesel kuralları kapatın."
+      "geoip_required": "GeoIP özelliğini kapatmadan önce bölgesel kuralları kapatın.",
+      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
+      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
+      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
     }
   },
   "exceptions": {
@@ -95,6 +108,9 @@
     },
     "invalid_network": {
       "message": "{network} geçerli bir IP adresi, CIDR ağı veya joker ağ değil."
+    },
+    "invalid_asn": {
+      "message": "{asn} geçerli bir otonom sistem numarası değil."
     },
     "ip_address_allowlisted": {
       "message": "{ip_address} allowlist'te olduğu için yasaklanmadı."
@@ -117,8 +133,8 @@
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Eski Ban Allowlist entegrasyonunu kaldırın",
-      "description": "İzin verilen IP adreslerini gözden geçirin, Ban Allowlist’i Cihazlar ve hizmetler bölümünden kaldırın ve HACS’ten kaldırın veya elle kurulan klasörü silin. Home Assistant’ı yeniden başlatın."
+      "title": "Remove the old Ban Allowlist integration",
+      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
     },
     "ip_ban_disabled": {
       "title": "HTTP IP yasaklarını etkinleştir",
@@ -130,7 +146,7 @@
     },
     "legacy_yaml_present": {
       "title": "Eski ban_allowlist YAML'ını kaldır",
-      "description": "Eski `ban_allowlist:` bloğunu `configuration.yaml` dosyasından kaldırın ve Home Assistant'ı yeniden başlatın."
+      "description": "IP Ban Manager eski `ban_allowlist:` YAML ayarlarını zaten UI yapılandırma girişine aktardı.\n\nEski `ban_allowlist:` bloğunu `configuration.yaml` dosyasından kaldırın ve Home Assistant'ı yeniden başlatın. Entegrasyon içe aktarılan UI ayarlarını kullanmaya devam edecek."
     },
     "legacy_folder_cleanup_failed": {
       "title": "Legacy temizliği dikkat gerektiriyor",
@@ -141,8 +157,8 @@
       "description": "IP Ban Manager, canlı yasak yönetimini etkileyebilecek bir veya daha fazla kurulum sorunu buldu:\n\n{issues}\n\nBunları düzelttikten sonra sağlık kontrolünü yenilemek için IP Ban Manager panelini açın."
     },
     "link_certificate_setup": {
-      "title": "Home Assistant Link istemci sertifikası kurulumunu tamamlayın",
-      "description": "Link istisnası etkin ancak uzaktan erişim istemci sertifikası gerektirmiyor. Bir cihaz kaydedip HTTP ayarlarında bu gereksinimi etkinleştirin ya da istisnayı kapatın."
+      "title": "Finish setting up Home Assistant Link client certificates",
+      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · İstek başarısız.",
@@ -168,7 +184,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost 127.0.0.1",
+        "localhost": "Localhost (127.0.0.1 and ::1)",
         "local_network": "Algılanan yerel ağ(lar)"
       }
     }
@@ -188,10 +204,13 @@
         "name": "Başarısız giriş kaynakları"
       },
       "public_region_lock_regions": {
-        "name": "Genel bölge kilidi bölgeleri"
+        "name": "Public Region Lock regions"
       },
       "enrolled_certificate_devices": {
-        "name": "Kayıtlı sertifika cihazları"
+        "name": "Enrolled certificate devices"
+      },
+      "blocked_asns": {
+        "name": "Engellenen ASNlar"
       }
     },
     "switch": {

@@ -22,6 +22,7 @@ LoadBansCallable = Callable[[], Awaitable[None]]
 
 KEY_ALLOWLIST = AppKey[tuple[IPNetwork, ...]]("ip_ban_manager_networks")
 KEY_BLOCKED_NETWORKS = AppKey[tuple[IPNetwork, ...]]("ip_ban_manager_blocked_networks")
+KEY_BLOCKED_ASNS = AppKey[frozenset[int]]("ip_ban_manager_blocked_asns")
 KEY_CONFIG_ENTRY = AppKey[ConfigEntry]("ip_ban_manager_config_entry")
 KEY_DEFAULT_DENY = AppKey[bool]("ip_ban_manager_default_deny")
 KEY_INTERNAL_BYPASS_NETWORKS = AppKey[tuple[IPNetwork, ...]](
@@ -42,6 +43,8 @@ KEY_LEGACY_FOLDER_CLEANUP_TASK = HassKey[Task[None]](
 )
 KEY_GEOIP_READER = AppKey[object]("ip_ban_manager_geoip_reader")
 KEY_GEOIP_READER_MTIME = AppKey[float]("ip_ban_manager_geoip_reader_mtime")
+KEY_ASN_READER = AppKey[object]("ip_ban_manager_asn_reader")
+KEY_ASN_READER_MTIME = AppKey[float]("ip_ban_manager_asn_reader_mtime")
 KEY_GEOIP_READER_PREPARE_TASK = AppKey[Task[None]](
     "ip_ban_manager_geoip_reader_prepare_task"
 )

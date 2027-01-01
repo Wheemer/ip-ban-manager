@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "すべての IP BAN を消去する前に confirm を true に設定してください。"
+    },
+    "invalid_asn": {
+      "message": "{asn} は有効な自律システム番号ではありません。"
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "位置データ:",
       "update": "更新",
       "download": "ダウンロード",
-      "downloading": "GeoIP データベースをダウンロードしています..."
+      "downloading": "GeoIP データベースをダウンロードしています...",
+      "asn_installed": "ASN データベースをインストール済み - {date}",
+      "asn_not_installed": "ASN データベース未インストール",
+      "auto_update_hint": "初回ダウンロード後に DB-IP City と ASN の新版をバックグラウンドでインストールします。"
     },
     "health": {
       "title": "ヘルスチェックに注意が必要",
@@ -378,6 +384,11 @@
       "cancel": "キャンセル",
       "continue": "続行",
       "dismiss": "閉じる"
+    },
+    "blocked_asns": {
+      "title": "ブロックされたASN",
+      "hint": "リストされた ASN（自律システム番号）の公網 IP をブロックします。DB-IP ASN Lite データベースが必要です（GeoIP 更新で取得）。不明な ASN は許可されます。",
+      "placeholder": "ASN（例: 13335 または AS13335）"
     }
   },
   "entity": {
@@ -393,6 +404,9 @@
       },
       "failed_login_sources": {
         "name": "ログイン失敗の発信元"
+      },
+      "blocked_asns": {
+        "name": "ブロックされたASN"
       }
     },
     "switch": {

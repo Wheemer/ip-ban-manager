@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Ορίστε confirm σε true πριν εκκαθαρίσετε όλους τους αποκλεισμούς IP."
+    },
+    "invalid_asn": {
+      "message": "{asn} δεν είναι έγκυρος αριθμός αυτόνομου συστήματος."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Δεδομένα τοποθεσίας:",
       "update": "Ενημέρωση",
       "download": "Λήψη",
-      "downloading": "Λήψη βάσης δεδομένων GeoIP..."
+      "downloading": "Λήψη βάσης δεδομένων GeoIP...",
+      "asn_installed": "Βάση ASN εγκατεστημένη - {date}",
+      "asn_not_installed": "Η βάση ASN δεν είναι εγκατεστημένη",
+      "auto_update_hint": "Εγκαταστήστε εκδόσεις DB-IP City και ASN στο παρασκήνιο μετά την πρώτη λήψη."
     },
     "health": {
       "title": "Ο έλεγχος υγείας χρειάζεται προσοχή",
@@ -378,6 +384,11 @@
       "cancel": "Ακύρωση",
       "continue": "Συνέχεια",
       "dismiss": "Κλείσιμο"
+    },
+    "blocked_asns": {
+      "title": "Αποκλεισμένα ASN",
+      "hint": "Αποκλείστε δημόσιες IP των οποίων το ASN (αυτόνομο σύστημα) είναι στη λίστα. Απαιτεί τη βάση DB-IP ASN Lite (λήψη με ενημέρωση GeoIP). Άγνωστα ASN επιτρέπονται.",
+      "placeholder": "ASN, π.χ. 13335 ή AS13335"
     }
   },
   "entity": {
@@ -393,6 +404,9 @@
       },
       "failed_login_sources": {
         "name": "Πηγές αποτυχημένης σύνδεσης"
+      },
+      "blocked_asns": {
+        "name": "Αποκλεισμένα ASN"
       }
     },
     "switch": {

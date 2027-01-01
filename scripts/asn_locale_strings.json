@@ -1,0 +1,202 @@
+{
+  "de": {
+    "blocked_asns_hint": "Öffentliche IPs blockieren, deren ASN (Autonomous System) einer gelisteten Nummer entspricht. Erfordert die DB-IP-ASN-Lite-Datenbank (Download mit GeoIP-Aktualisierung). Unbekannte ASN-Lookups werden durchgelassen.",
+    "blocked_asns_placeholder": "ASN, z. B. 13335 oder AS13335",
+    "geoip_asn_installed": "ASN-Datenbank installiert - {date}",
+    "geoip_asn_not_installed": "ASN-Datenbank nicht installiert",
+    "geoip_auto_update_hint": "DB-IP-City- und ASN-Ausgaben nach dem ersten Download im Hintergrund installieren.",
+    "invalid_asn": "{asn} ist keine gültige Autonomous-System-Nummer."
+  },
+  "fr": {
+    "blocked_asns_hint": "Bloquez les IP publiques dont le numéro ASN (système autonome) figure dans la liste. Nécessite la base DB-IP ASN Lite (téléchargée avec la mise à jour GeoIP). Les ASN inconnus sont autorisés.",
+    "blocked_asns_placeholder": "ASN, p. ex. 13335 ou AS13335",
+    "geoip_asn_installed": "Base ASN installée - {date}",
+    "geoip_asn_not_installed": "Base ASN non installée",
+    "geoip_auto_update_hint": "Installer les éditions DB-IP City et ASN en arrière-plan après le premier téléchargement.",
+    "invalid_asn": "{asn} n'est pas un numéro de système autonome valide."
+  },
+  "nl": {
+    "blocked_asns_hint": "Blokkeer publieke IP-adressen waarvan het ASN (autonoom systeem) op de lijst staat. Vereist de DB-IP ASN Lite-database (gedownload met GeoIP-update). Onbekende ASN-lookups worden toegelaten.",
+    "blocked_asns_placeholder": "ASN, bijv. 13335 of AS13335",
+    "geoip_asn_installed": "ASN-database geïnstalleerd - {date}",
+    "geoip_asn_not_installed": "ASN-database niet geïnstalleerd",
+    "geoip_auto_update_hint": "Installeer nieuwe DB-IP City- en ASN-edities op de achtergrond na de eerste download.",
+    "invalid_asn": "{asn} is geen geldig autonoom-systeemnummer."
+  },
+  "es": {
+    "blocked_asns_hint": "Bloquee IP públicas cuyo ASN (sistema autónomo) esté en la lista. Requiere la base DB-IP ASN Lite (se descarga con la actualización GeoIP). Los ASN desconocidos se permiten.",
+    "blocked_asns_placeholder": "ASN, p. ej. 13335 o AS13335",
+    "geoip_asn_installed": "Base ASN instalada - {date}",
+    "geoip_asn_not_installed": "Base ASN no instalada",
+    "geoip_auto_update_hint": "Instale ediciones DB-IP City y ASN en segundo plano tras la primera descarga.",
+    "invalid_asn": "{asn} no es un número de sistema autónomo válido."
+  },
+  "it": {
+    "blocked_asns_hint": "Blocca gli IP pubblici il cui ASN (sistema autonomo) è in elenco. Richiede il database DB-IP ASN Lite (scaricato con l'aggiornamento GeoIP). Gli ASN sconosciuti sono consentiti.",
+    "blocked_asns_placeholder": "ASN, es. 13335 o AS13335",
+    "geoip_asn_installed": "Database ASN installato - {date}",
+    "geoip_asn_not_installed": "Database ASN non installato",
+    "geoip_auto_update_hint": "Installa in background le edizioni DB-IP City e ASN dopo il primo download.",
+    "invalid_asn": "{asn} non è un numero di sistema autonomo valido."
+  },
+  "pl": {
+    "blocked_asns_hint": "Blokuj publiczne adresy IP, których ASN (system autonomiczny) jest na liście. Wymaga bazy DB-IP ASN Lite (pobieranej przy aktualizacji GeoIP). Nieznane ASN są przepuszczane.",
+    "blocked_asns_placeholder": "ASN, np. 13335 lub AS13335",
+    "geoip_asn_installed": "Baza ASN zainstalowana - {date}",
+    "geoip_asn_not_installed": "Baza ASN nie jest zainstalowana",
+    "geoip_auto_update_hint": "Instaluj w tle nowe wydania DB-IP City i ASN po pierwszym pobraniu.",
+    "invalid_asn": "{asn} nie jest prawidłowym numerem systemu autonomicznego."
+  },
+  "pt": {
+    "blocked_asns_hint": "Bloqueie IPs públicos cujo ASN (sistema autónomo) conste da lista. Requer a base de dados DB-IP ASN Lite (transferida com a atualização GeoIP). ASNs desconhecidos são permitidos.",
+    "blocked_asns_placeholder": "ASN, p. ex. 13335 ou AS13335",
+    "geoip_asn_installed": "Base de dados ASN instalada - {date}",
+    "geoip_asn_not_installed": "Base de dados ASN não instalada",
+    "geoip_auto_update_hint": "Instale edições DB-IP City e ASN em segundo plano após a primeira transferência.",
+    "invalid_asn": "{asn} não é um número de sistema autónomo válido."
+  },
+  "pt-BR": {
+    "blocked_asns_hint": "Bloqueie IPs públicos cujo ASN (sistema autônomo) esteja na lista. Requer o banco DB-IP ASN Lite (baixado com a atualização GeoIP). ASNs desconhecidos são permitidos.",
+    "blocked_asns_placeholder": "ASN, ex. 13335 ou AS13335",
+    "geoip_asn_installed": "Banco ASN instalado - {date}",
+    "geoip_asn_not_installed": "Banco ASN não instalado",
+    "geoip_auto_update_hint": "Instale edições DB-IP City e ASN em segundo plano após o primeiro download.",
+    "invalid_asn": "{asn} não é um número de sistema autônomo válido."
+  },
+  "sv": {
+    "blocked_asns_hint": "Blockera offentliga IP-adresser vars ASN (autonomt system) finns i listan. Kräver DB-IP ASN Lite (laddas ned med GeoIP-uppdatering). Okända ASN tillåts.",
+    "blocked_asns_placeholder": "ASN, t.ex. 13335 eller AS13335",
+    "geoip_asn_installed": "ASN-databas installerad - {date}",
+    "geoip_asn_not_installed": "ASN-databas inte installerad",
+    "geoip_auto_update_hint": "Installera nya DB-IP City- och ASN-utgåvor i bakgrunden efter första nedladdningen.",
+    "invalid_asn": "{asn} är inte ett giltigt autonomt systemnummer."
+  },
+  "cs": {
+    "blocked_asns_hint": "Blokujte veřejné IP adresy, jejichž ASN (autonomní systém) je v seznamu. Vyžaduje databázi DB-IP ASN Lite (staženou při aktualizaci GeoIP). Neznámá ASN jsou povolena.",
+    "blocked_asns_placeholder": "ASN, např. 13335 nebo AS13335",
+    "geoip_asn_installed": "Databáze ASN nainstalována - {date}",
+    "geoip_asn_not_installed": "Databáze ASN není nainstalována",
+    "geoip_auto_update_hint": "Po prvním stažení instalujte nové edice DB-IP City a ASN na pozadí.",
+    "invalid_asn": "{asn} není platné číslo autonomního systému."
+  },
+  "ru": {
+    "blocked_asns_hint": "Блокируйте публичные IP, чей ASN (автономная система) в списке. Нужна база DB-IP ASN Lite (загружается с обновлением GeoIP). Неизвестные ASN пропускаются.",
+    "blocked_asns_placeholder": "ASN, напр. 13335 или AS13335",
+    "geoip_asn_installed": "База ASN установлена - {date}",
+    "geoip_asn_not_installed": "База ASN не установлена",
+    "geoip_auto_update_hint": "Устанавливайте новые выпуски DB-IP City и ASN в фоне после первой загрузки.",
+    "invalid_asn": "{asn} не является допустимым номером автономной системы."
+  },
+  "uk": {
+    "blocked_asns_hint": "Блокуйте публічні IP, чий ASN (автономна система) у списку. Потрібна база DB-IP ASN Lite (завантажується з оновленням GeoIP). Невідомі ASN пропускаються.",
+    "blocked_asns_placeholder": "ASN, напр. 13335 або AS13335",
+    "geoip_asn_installed": "Базу ASN встановлено - {date}",
+    "geoip_asn_not_installed": "Базу ASN не встановлено",
+    "geoip_auto_update_hint": "Встановлюйте нові випуски DB-IP City та ASN у фоні після першого завантаження.",
+    "invalid_asn": "{asn} не є дійсним номером автономної системи."
+  },
+  "tr": {
+    "blocked_asns_hint": "ASN'si (otonom sistem) listede olan genel IP'leri engelleyin. DB-IP ASN Lite veritabanı gerekir (GeoIP güncellemesiyle indirilir). Bilinmeyen ASN'lere izin verilir.",
+    "blocked_asns_placeholder": "ASN, örn. 13335 veya AS13335",
+    "geoip_asn_installed": "ASN veritabanı kurulu - {date}",
+    "geoip_asn_not_installed": "ASN veritabanı kurulu değil",
+    "geoip_auto_update_hint": "İlk indirmeden sonra yeni DB-IP City ve ASN sürümlerini arka planda kurun.",
+    "invalid_asn": "{asn} geçerli bir otonom sistem numarası değil."
+  },
+  "zh-Hans": {
+    "blocked_asns_hint": "阻止 ASN（自治系统号）在列表中的公网 IP。需要 DB-IP ASN Lite 数据库（随 GeoIP 更新下载）。未知 ASN 将放行。",
+    "blocked_asns_placeholder": "ASN，例如 13335 或 AS13335",
+    "geoip_asn_installed": "ASN 数据库已安装 - {date}",
+    "geoip_asn_not_installed": "ASN 数据库未安装",
+    "geoip_auto_update_hint": "首次下载后在后台安装新的 DB-IP City 与 ASN 版本。",
+    "invalid_asn": "{asn} 不是有效的自治系统号。"
+  },
+  "zh-Hant": {
+    "blocked_asns_hint": "阻擋 ASN（自治系統號）在清單中的公網 IP。需要 DB-IP ASN Lite 資料庫（隨 GeoIP 更新下載）。未知 ASN 將放行。",
+    "blocked_asns_placeholder": "ASN，例如 13335 或 AS13335",
+    "geoip_asn_installed": "ASN 資料庫已安裝 - {date}",
+    "geoip_asn_not_installed": "ASN 資料庫未安裝",
+    "geoip_auto_update_hint": "首次下載後在背景安裝新的 DB-IP City 與 ASN 版本。",
+    "invalid_asn": "{asn} 不是有效的自治系統號。"
+  },
+  "ja": {
+    "blocked_asns_hint": "リストされた ASN（自律システム番号）の公網 IP をブロックします。DB-IP ASN Lite データベースが必要です（GeoIP 更新で取得）。不明な ASN は許可されます。",
+    "blocked_asns_placeholder": "ASN（例: 13335 または AS13335）",
+    "geoip_asn_installed": "ASN データベースをインストール済み - {date}",
+    "geoip_asn_not_installed": "ASN データベース未インストール",
+    "geoip_auto_update_hint": "初回ダウンロード後に DB-IP City と ASN の新版をバックグラウンドでインストールします。",
+    "invalid_asn": "{asn} は有効な自律システム番号ではありません。"
+  },
+  "ko": {
+    "blocked_asns_hint": "목록에 있는 ASN(자율 시스템)의 공인 IP를 차단합니다. DB-IP ASN Lite 데이터베이스가 필요합니다(GeoIP 업데이트 시 다운로드). 알 수 없는 ASN은 허용됩니다.",
+    "blocked_asns_placeholder": "ASN, 예: 13335 또는 AS13335",
+    "geoip_asn_installed": "ASN 데이터베이스 설치됨 - {date}",
+    "geoip_asn_not_installed": "ASN 데이터베이스 미설치",
+    "geoip_auto_update_hint": "첫 다운로드 후 DB-IP City 및 ASN 새 버전을 백그라운드에서 설치합니다.",
+    "invalid_asn": "{asn}은(는) 유효한 자율 시스템 번호가 아닙니다."
+  },
+  "nb": {
+    "blocked_asns_hint": "Blokker offentlige IP-er hvis ASN (autonomt system) står på listen. Krever DB-IP ASN Lite (lastes ned med GeoIP-oppdatering). Ukjente ASN tillates.",
+    "blocked_asns_placeholder": "ASN, f.eks. 13335 eller AS13335",
+    "geoip_asn_installed": "ASN-database installert - {date}",
+    "geoip_asn_not_installed": "ASN-database ikke installert",
+    "geoip_auto_update_hint": "Installer nye DB-IP City- og ASN-utgaver i bakgrunnen etter første nedlasting.",
+    "invalid_asn": "{asn} er ikke et gyldig autonomt systemnummer."
+  },
+  "da": {
+    "blocked_asns_hint": "Bloker offentlige IP-adresser, hvis ASN (autonomt system) står på listen. Kræver DB-IP ASN Lite (hentes med GeoIP-opdatering). Ukendte ASN tillades.",
+    "blocked_asns_placeholder": "ASN, f.eks. 13335 eller AS13335",
+    "geoip_asn_installed": "ASN-database installeret - {date}",
+    "geoip_asn_not_installed": "ASN-database ikke installeret",
+    "geoip_auto_update_hint": "Installer nye DB-IP City- og ASN-udgaver i baggrunden efter første download.",
+    "invalid_asn": "{asn} er ikke et gyldigt autonomt systemnummer."
+  },
+  "fi": {
+    "blocked_asns_hint": "Estä julkiset IP-osoitteet, joiden ASN (autonominen järjestelmä) on listalla. Vaatii DB-IP ASN Lite -tietokannan (ladattu GeoIP-päivityksessä). Tuntemattomat ASN sallitaan.",
+    "blocked_asns_placeholder": "ASN, esim. 13335 tai AS13335",
+    "geoip_asn_installed": "ASN-tietokanta asennettu - {date}",
+    "geoip_asn_not_installed": "ASN-tietokantaa ei ole asennettu",
+    "geoip_auto_update_hint": "Asenna uudet DB-IP City- ja ASN-julkaisut taustalla ensimmäisen latauksen jälkeen.",
+    "invalid_asn": "{asn} ei ole kelvollinen autonomisen järjestelmän numero."
+  },
+  "ca": {
+    "blocked_asns_hint": "Bloquegeu IP públiques el cui ASN (sistema autònom) és a la llista. Requereix la base de dades DB-IP ASN Lite (baixada amb l'actualització GeoIP). Els ASN desconeguts es permeten.",
+    "blocked_asns_placeholder": "ASN, p. ex. 13335 o AS13335",
+    "geoip_asn_installed": "Base de dades ASN instal·lada - {date}",
+    "geoip_asn_not_installed": "Base de dades ASN no instal·lada",
+    "geoip_auto_update_hint": "Instal·leu edicions DB-IP City i ASN en segon pla després de la primera baixada.",
+    "invalid_asn": "{asn} no és un número de sistema autònom vàlid."
+  },
+  "hu": {
+    "blocked_asns_hint": "Tiltsa a nyilvános IP-címeket, ha ASN-jük (autonóm rendszer) szerepel a listán. DB-IP ASN Lite adatbázis szükséges (GeoIP-frissítéskor töltődik le). Ismeretlen ASN engedélyezett.",
+    "blocked_asns_placeholder": "ASN, pl. 13335 vagy AS13335",
+    "geoip_asn_installed": "ASN-adatbázis telepítve - {date}",
+    "geoip_asn_not_installed": "ASN-adatbázis nincs telepítve",
+    "geoip_auto_update_hint": "Az első letöltés után telepítse a DB-IP City és ASN kiadásokat a háttérben.",
+    "invalid_asn": "{asn} nem érvényes autonóm rendszerszám."
+  },
+  "sk": {
+    "blocked_asns_hint": "Blokujte verejné IP adresy, ktorých ASN (autonómny systém) je v zozname. Vyžaduje databázu DB-IP ASN Lite (stiahnutú pri aktualizácii GeoIP). Neznáme ASN sú povolené.",
+    "blocked_asns_placeholder": "ASN, napr. 13335 alebo AS13335",
+    "geoip_asn_installed": "Databáza ASN nainštalovaná - {date}",
+    "geoip_asn_not_installed": "Databáza ASN nie je nainštalovaná",
+    "geoip_auto_update_hint": "Po prvom stiahnutí inštalujte nové vydania DB-IP City a ASN na pozadí.",
+    "invalid_asn": "{asn} nie je platné číslo autonómneho systému."
+  },
+  "ro": {
+    "blocked_asns_hint": "Blocați IP-urile publice al căror ASN (sistem autonom) este în listă. Necesită baza DB-IP ASN Lite (descărcată la actualizarea GeoIP). ASN-urile necunoscute sunt permise.",
+    "blocked_asns_placeholder": "ASN, ex. 13335 sau AS13335",
+    "geoip_asn_installed": "Bază de date ASN instalată - {date}",
+    "geoip_asn_not_installed": "Baza de date ASN nu este instalată",
+    "geoip_auto_update_hint": "Instalați ediții DB-IP City și ASN în fundal după prima descărcare.",
+    "invalid_asn": "{asn} nu este un număr de sistem autonom valid."
+  },
+  "el": {
+    "blocked_asns_hint": "Αποκλείστε δημόσιες IP των οποίων το ASN (αυτόνομο σύστημα) είναι στη λίστα. Απαιτεί τη βάση DB-IP ASN Lite (λήψη με ενημέρωση GeoIP). Άγνωστα ASN επιτρέπονται.",
+    "blocked_asns_placeholder": "ASN, π.χ. 13335 ή AS13335",
+    "geoip_asn_installed": "Βάση ASN εγκατεστημένη - {date}",
+    "geoip_asn_not_installed": "Η βάση ASN δεν είναι εγκατεστημένη",
+    "geoip_auto_update_hint": "Εγκαταστήστε εκδόσεις DB-IP City και ASN στο παρασκήνιο μετά την πρώτη λήψη.",
+    "invalid_asn": "{asn} δεν είναι έγκυρος αριθμός αυτόνομου συστήματος."
+  }
+}

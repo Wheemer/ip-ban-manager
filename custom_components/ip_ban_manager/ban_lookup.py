@@ -14,7 +14,9 @@ from hass_nabucasa.remote import is_cloud_request
 from homeassistant.components.http.ban import IpBan
 from homeassistant.helpers.http import current_request
 
+from .blocked_asn import ip_asn_is_blocked
 from .blocked_request_log import (
+    BLOCK_REASON_ASN,
     BLOCK_REASON_DEFAULT_DENY,
     BLOCK_REASON_EXACT_BAN,
     BLOCK_REASON_NETWORK,
@@ -74,6 +76,8 @@ class NetworkAwareBanLookup(dict[IPAddress, IpBan]):
         callback_path_is_protected: Callable[[str], bool] | None = None,
         blocked_request_observer: BlockedRequestObserver | None = None,
         *,
+        blocked_asns: frozenset[int] | None = None,
+        asn_resolver: object | None = None,
         nabu_casa_default_deny_exception: bool = False,
     ) -> None:
         """Initialize the lookup from Home Assistant's exact IP bans."""
@@ -96,6 +100,8 @@ class NetworkAwareBanLookup(dict[IPAddress, IpBan]):
             internal_bypass_networks or _supervisor_internal_networks()
         )
         self.geoip_access_allowed = geoip_access_allowed
+        self.blocked_asns = blocked_asns or frozenset()
+        self.asn_resolver = asn_resolver
         self.callback_route_protection_enabled = callback_route_protection_enabled
         self.callback_path_is_protected = callback_path_is_protected
         self.blocked_request_observer = blocked_request_observer
@@ -160,6 +166,9 @@ class NetworkAwareBanLookup(dict[IPAddress, IpBan]):
         if _is_blocked(remote_addr, self.blocked_networks):
             return self._blocked(remote_addr, BLOCK_REASON_NETWORK)
 
+        if ip_asn_is_blocked(remote_addr, self.blocked_asns, self.asn_resolver):
+            return self._blocked(remote_addr, BLOCK_REASON_ASN)
+
         if (
             allow_nabu_casa_exception
             and self.nabu_casa_default_deny_exception
@@ -185,6 +194,7 @@ class NetworkAwareBanLookup(dict[IPAddress, IpBan]):
             or self.blocked_networks
             or self.default_deny_enabled
             or self.geoip_access_allowed is not None
+            or self.blocked_asns
         )
 
 

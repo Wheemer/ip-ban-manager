@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Engedélyezett IP-címek importálása",
-        "description": "Engedélyezett IP-címek: {allowed_ips}. Jelölje be a négyzetet a másoláshoz, vagy hagyja üresen az új beállításhoz. A Ban Allowlist változatlan marad.",
+        "title": "Import Allowed IPs from Ban Allowlist",
+        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
         "data": {
-          "confirm_import": "Ezen engedélyezett IP-címek másolása"
+          "confirm_import": "Copy these Allowed IPs"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "A régi lista érvénytelen bejegyzést tartalmaz. Kezdje újra, és adja meg az IP-címeket kézzel.",
+      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
       "already_configured": "Az IP Ban Manager már be van állítva.",
       "unsafe_allowlist_network": "Az importált engedélyezési lista olyan bejegyzést tartalmaz, amely minden IP-címet megbízhatónak tekintene."
     }
@@ -60,11 +60,21 @@
               "advanced_ban_options": "Speciális",
               "login_attempts_threshold": "Bejelentkezési kísérletek küszöbértéke",
               "banned_ips": "Blokkolt bejegyzések",
-              "blocked_networks": "Blokkolt hálózatok"
+              "blocked_networks": "Blokkolt hálózatok",
+              "activity_history_hours": "Activity history retention (hours)",
+              "blocked_request_logging_enabled": "Log blocked HTTP requests",
+              "geoip_auto_update": "Keep GeoIP database up to date automatically",
+              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
+              "public_region_enabled": "Public Region Lock enabled"
             },
             "data_description": {
               "banned_ips": "Jelenleg blokkolt pontos IPv4/IPv6 címek. A meglévő sorok a tiltás idejét mutatják ellenőrzéshez; az új sorok lehetnek csak IP-címek. Hagyja üresen az összes blokkolt IP törléséhez.",
-              "blocked_networks": "IPv4/IPv6 CIDR-hálózatok vagy helyettesítő hálózatok blokkolása anélkül, hogy a Home Assistant ip_bans.yaml fájljába írná őket. Az engedélyezett bejegyzések továbbra is elsőbbséget élveznek."
+              "blocked_networks": "IPv4/IPv6 CIDR-hálózatok vagy helyettesítő hálózatok blokkolása anélkül, hogy a Home Assistant ip_bans.yaml fájljába írná őket. Az engedélyezett bejegyzések továbbra is elsőbbséget élveznek.",
+              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
+              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
+              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
+              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
+              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
             }
           }
         }
@@ -86,7 +96,10 @@
       "unsafe_allowlist_network": "Ez az engedélyezési lista bejegyzés minden IP-címet megbízhatónak tekintene, és gyakorlatilag kikapcsolná az IP-tiltást.",
       "banned_ip_allowlisted": "Egy IP nem lehet egyszerre engedélyezett és tiltott. Távolítsa el az egyik listáról, és próbálja újra.",
       "confirmation_required": "Jelölje be a megerősítő jelölőnégyzetet az összes blokkolt IP törlése előtt.",
-      "geoip_required": "A GeoIP kikapcsolása előtt kapcsolja ki a regionális szabályokat."
+      "geoip_required": "A GeoIP kikapcsolása előtt kapcsolja ki a regionális szabályokat.",
+      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
+      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
+      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
     }
   },
   "exceptions": {
@@ -95,6 +108,9 @@
     },
     "invalid_network": {
       "message": "{network} nem érvényes IP-cím, CIDR-hálózat vagy helyettesítő hálózat."
+    },
+    "invalid_asn": {
+      "message": "{asn} nem érvényes autonóm rendszerszám."
     },
     "ip_address_allowlisted": {
       "message": "{ip_address} az engedélyezési listán van, ezért nem lett tiltva."
@@ -117,8 +133,8 @@
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Távolítsa el a régi Ban Allowlist integrációt",
-      "description": "Ellenőrizze az engedélyezett IP-címeket, távolítsa el a Ban Allowlistot az Eszközök és szolgáltatások menüből, majd távolítsa el a HACS-ban vagy törölje a kézzel telepített mappát. Indítsa újra a Home Assistantot."
+      "title": "Remove the old Ban Allowlist integration",
+      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
     },
     "ip_ban_disabled": {
       "title": "HTTP IP-tiltás engedélyezése",
@@ -130,7 +146,7 @@
     },
     "legacy_yaml_present": {
       "title": "Régi ban_allowlist YAML eltávolítása",
-      "description": "Távolítsa el a régi `ban_allowlist:` blokkot a `configuration.yaml` fájlból, majd indítsa újra a Home Assistantot."
+      "description": "Az IP Ban Manager már importálta a régi `ban_allowlist:` YAML beállításokat a UI konfigurációs bejegyzésbe.\n\nTávolítsa el a régi `ban_allowlist:` blokkot a `configuration.yaml` fájlból, majd indítsa újra a Home Assistantot. Az integráció továbbra is az importált UI beállításokat használja."
     },
     "legacy_folder_cleanup_failed": {
       "title": "A régi verzió takarítása figyelmet igényel",
@@ -141,8 +157,8 @@
       "description": "Az IP Ban Manager egy vagy több beállítási problémát talált, amelyek befolyásolhatják az élő tiltáskezelést:\n\n{issues}\n\nA javítás után nyissa meg az IP Ban Manager panelt az állapotellenőrzés frissítéséhez."
     },
     "link_certificate_setup": {
-      "title": "Fejezze be a Home Assistant Link ügyféltanúsítványainak beállítását",
-      "description": "A Link-kivétel aktív, de a távoli hozzáféréshez nem kötelező ügyféltanúsítvány. Regisztráljon egy eszközt, és kapcsolja be a követelményt a HTTP-beállításokban, vagy kapcsolja ki a kivételt."
+      "title": "Finish setting up Home Assistant Link client certificates",
+      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · A kérés sikertelen.",
@@ -168,7 +184,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost 127.0.0.1",
+        "localhost": "Localhost (127.0.0.1 and ::1)",
         "local_network": "Észlelt helyi hálózat(ok)"
       }
     }
@@ -188,10 +204,13 @@
         "name": "Sikertelen bejelentkezési források"
       },
       "public_region_lock_regions": {
-        "name": "A nyilvános régiózár régiói"
+        "name": "Public Region Lock regions"
       },
       "enrolled_certificate_devices": {
-        "name": "Regisztrált tanúsítványos eszközök"
+        "name": "Enrolled certificate devices"
+      },
+      "blocked_asns": {
+        "name": "Blokkolt ASNok"
       }
     },
     "switch": {

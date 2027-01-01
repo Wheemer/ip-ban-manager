@@ -17,6 +17,7 @@ KEY_BLOCKED_REQUEST_LOG_STATE: Final = "ip_ban_manager_blocked_request_log_state
 
 BLOCK_REASON_EXACT_BAN: Final = "exact IP ban"
 BLOCK_REASON_NETWORK: Final = "blocked network"
+BLOCK_REASON_ASN: Final = "blocked ASN"
 BLOCK_REASON_REGION: Final = "Public Region Lock"
 BLOCK_REASON_DEFAULT_DENY: Final = "outside Allowed IPs"
 

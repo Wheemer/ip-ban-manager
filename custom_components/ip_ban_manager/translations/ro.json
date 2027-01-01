@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "Importă adresele IP permise",
-        "description": "Adrese IP permise: {allowed_ips}. Bifează caseta pentru a le copia sau las-o nebifată pentru a începe de la zero. Ban Allowlist rămâne neschimbată.",
+        "title": "Import Allowed IPs from Ban Allowlist",
+        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
         "data": {
-          "confirm_import": "Copiază aceste adrese IP permise"
+          "confirm_import": "Copy these Allowed IPs"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "Lista veche conține o intrare nevalidă. Începe de la zero și introdu manual adresele IP.",
+      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
       "already_configured": "IP Ban Manager este deja configurat.",
       "unsafe_allowlist_network": "Lista permisă importată conține o intrare care ar avea încredere în fiecare adresă IP."
     }
@@ -60,11 +60,21 @@
               "advanced_ban_options": "Avansat",
               "login_attempts_threshold": "Prag de încercări de autentificare",
               "banned_ips": "Intrări blocate",
-              "blocked_networks": "Rețele blocate"
+              "blocked_networks": "Rețele blocate",
+              "activity_history_hours": "Activity history retention (hours)",
+              "blocked_request_logging_enabled": "Log blocked HTTP requests",
+              "geoip_auto_update": "Keep GeoIP database up to date automatically",
+              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
+              "public_region_enabled": "Public Region Lock enabled"
             },
             "data_description": {
               "banned_ips": "Adrese IPv4/IPv6 exacte blocate în prezent. Rândurile existente arată ora blocării pentru verificare; rândurile noi pot fi doar o IP. Lasă gol pentru a șterge toate IP-urile blocate.",
-              "blocked_networks": "Rețele CIDR sau wildcard IPv4/IPv6 de blocat fără a le scrie în ip_bans.yaml al Home Assistant. Intrările permise au în continuare prioritate."
+              "blocked_networks": "Rețele CIDR sau wildcard IPv4/IPv6 de blocat fără a le scrie în ip_bans.yaml al Home Assistant. Intrările permise au în continuare prioritate.",
+              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
+              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
+              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
+              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
+              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
             }
           }
         }
@@ -86,7 +96,10 @@
       "unsafe_allowlist_network": "Această intrare din lista permisă ar avea încredere în fiecare adresă IP și ar dezactiva practic interdicțiile IP.",
       "banned_ip_allowlisted": "O IP nu poate fi simultan permisă și interzisă. Elimin-o dintr-o listă și încearcă din nou.",
       "confirmation_required": "Bifează caseta de confirmare înainte de a șterge toate IP-urile blocate.",
-      "geoip_required": "Dezactivați regulile regionale înainte de a dezactiva GeoIP."
+      "geoip_required": "Dezactivați regulile regionale înainte de a dezactiva GeoIP.",
+      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
+      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
+      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
     }
   },
   "exceptions": {
@@ -95,6 +108,9 @@
     },
     "invalid_network": {
       "message": "{network} nu este o adresă IP, rețea CIDR sau rețea wildcard validă."
+    },
+    "invalid_asn": {
+      "message": "{asn} nu este un număr de sistem autonom valid."
     },
     "ip_address_allowlisted": {
       "message": "{ip_address} este pe lista permisă, deci nu a fost interzisă."
@@ -117,8 +133,8 @@
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "Elimină integrarea veche Ban Allowlist",
-      "description": "Verifică adresele IP permise, elimină Ban Allowlist din Dispozitive și servicii și dezinstaleaz-o din HACS sau șterge folderul instalat manual. Repornește Home Assistant."
+      "title": "Remove the old Ban Allowlist integration",
+      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
     },
     "ip_ban_disabled": {
       "title": "Activează interdicțiile IP HTTP",
@@ -130,7 +146,7 @@
     },
     "legacy_yaml_present": {
       "title": "Elimină YAML-ul vechi ban_allowlist",
-      "description": "Elimină blocul vechi `ban_allowlist:` din `configuration.yaml`, apoi repornește Home Assistant."
+      "description": "IP Ban Manager a importat deja setările vechi `ban_allowlist:` YAML în intrarea de configurare UI.\n\nElimină blocul vechi `ban_allowlist:` din `configuration.yaml`, apoi repornește Home Assistant. Integrarea va continua să folosească setările UI importate."
     },
     "legacy_folder_cleanup_failed": {
       "title": "Curățarea legacy necesită atenție",
@@ -141,8 +157,8 @@
       "description": "IP Ban Manager a găsit una sau mai multe probleme de configurare care pot afecta gestionarea interdicțiilor live:\n\n{issues}\n\nDeschide panoul IP Ban Manager după remediere pentru a reîmprospăta verificarea stării."
     },
     "link_certificate_setup": {
-      "title": "Finalizează configurarea certificatelor de client pentru Home Assistant Link",
-      "description": "Excepția Link este activă, dar accesul de la distanță nu necesită certificate de client. Înregistrează un dispozitiv și activează cerința în setările HTTP sau dezactivează excepția."
+      "title": "Finish setting up Home Assistant Link client certificates",
+      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · Cererea a eșuat.",
@@ -168,7 +184,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost 127.0.0.1",
+        "localhost": "Localhost (127.0.0.1 and ::1)",
         "local_network": "Rețea/rețele locală(e) detectată(e)"
       }
     }
@@ -188,10 +204,13 @@
         "name": "Surse de autentificare eșuate"
       },
       "public_region_lock_regions": {
-        "name": "Regiuni pentru blocarea regională publică"
+        "name": "Public Region Lock regions"
       },
       "enrolled_certificate_devices": {
-        "name": "Dispozitive cu certificat înscrise"
+        "name": "Enrolled certificate devices"
+      },
+      "blocked_asns": {
+        "name": "ASN blocate"
       }
     },
     "switch": {

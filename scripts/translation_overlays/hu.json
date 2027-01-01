@@ -104,6 +104,9 @@
     },
     "clear_all_ip_bans_confirmation_required": {
       "message": "Állítsa a confirm értékét true-ra az összes IP-tiltás törlése előtt."
+    },
+    "invalid_asn": {
+      "message": "{asn} nem érvényes autonóm rendszerszám."
     }
   },
   "issues": {
@@ -274,7 +277,10 @@
       "attribution": "Helyadatok:",
       "update": "Frissítés",
       "download": "Letöltés",
-      "downloading": "GeoIP adatbázis letöltése..."
+      "downloading": "GeoIP adatbázis letöltése...",
+      "asn_installed": "ASN-adatbázis telepítve - {date}",
+      "asn_not_installed": "ASN-adatbázis nincs telepítve",
+      "auto_update_hint": "Az első letöltés után telepítse a DB-IP City és ASN kiadásokat a háttérben."
     },
     "health": {
       "title": "Az állapotellenőrzés figyelmet igényel",
@@ -378,6 +384,11 @@
       "cancel": "Mégse",
       "continue": "Folytatás",
       "dismiss": "Bezárás"
+    },
+    "blocked_asns": {
+      "title": "Blokkolt ASNok",
+      "hint": "Tiltsa a nyilvános IP-címeket, ha ASN-jük (autonóm rendszer) szerepel a listán. DB-IP ASN Lite adatbázis szükséges (GeoIP-frissítéskor töltődik le). Ismeretlen ASN engedélyezett.",
+      "placeholder": "ASN, pl. 13335 vagy AS13335"
     }
   },
   "entity": {
@@ -393,6 +404,9 @@
       },
       "failed_login_sources": {
         "name": "Sikertelen bejelentkezési források"
+      },
+      "blocked_asns": {
+        "name": "Blokkolt ASNok"
       }
     },
     "switch": {

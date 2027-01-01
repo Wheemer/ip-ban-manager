@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "import_legacy": {
-        "title": "匯入允許的 IP 位址",
-        "description": "允許的 IP 位址：{allowed_ips}。勾選即可複製這些位址，或保持未勾選以重新設定。Ban Allowlist 不會變更。",
+        "title": "Import Allowed IPs from Ban Allowlist",
+        "description": "Allowed IPs: {allowed_ips}. Check the box to copy only these entries, or leave it unchecked to start fresh. Ban Allowlist remains unchanged.",
         "data": {
-          "confirm_import": "複製這些允許的 IP 位址"
+          "confirm_import": "Copy these Allowed IPs"
         }
       },
       "user": {
@@ -32,7 +32,7 @@
       "unknown": "[%key:common::config_flow::error::unknown%]"
     },
     "abort": {
-      "invalid_legacy_allowlist": "舊清單含有無效項目。請重新設定並手動輸入 IP 位址。",
+      "invalid_legacy_allowlist": "The old allowlist contains an invalid entry. Start fresh and enter your Allowed IPs manually.",
       "already_configured": "IP Ban Manager 已設定。",
       "unsafe_allowlist_network": "匯入的白名單包含一个会信任所有 IP 地址的條目。"
     }
@@ -60,11 +60,21 @@
               "advanced_ban_options": "高级",
               "login_attempts_threshold": "登入嘗试閾值",
               "banned_ips": "已封鎖的條目",
-              "blocked_networks": "已封鎖的網絡"
+              "blocked_networks": "已封鎖的網絡",
+              "activity_history_hours": "Activity history retention (hours)",
+              "blocked_request_logging_enabled": "Log blocked HTTP requests",
+              "geoip_auto_update": "Keep GeoIP database up to date automatically",
+              "nabu_casa_default_deny_exception": "Link client certificate exception (default deny)",
+              "public_region_enabled": "Public Region Lock enabled"
             },
             "data_description": {
               "banned_ips": "當前被封鎖的精確 IPv4/IPv6 地址。現有行顯示封鎖時間供檢視；新行可以只是 IP。留空可清除所有已封鎖的 IP。",
-              "blocked_networks": "IPv4/IPv6 CIDR 網絡或通配符網絡，可在不寫入 Home Assistant 的 ip_bans.yaml 的情况下封鎖。允許的條目仍然优先。"
+              "blocked_networks": "IPv4/IPv6 CIDR 網絡或通配符網絡，可在不寫入 Home Assistant 的 ip_bans.yaml 的情况下封鎖。允許的條目仍然优先。",
+              "activity_history_hours": "How long the panel keeps ban and login activity (1-168 hours).",
+              "blocked_request_logging_enabled": "Write extra log lines when requests are blocked. Use briefly for troubleshooting.",
+              "geoip_auto_update": "Download newer GeoIP databases on schedule when GeoIP labels are enabled.",
+              "nabu_casa_default_deny_exception": "Allow verified Home Assistant Link client certificates through default deny. Manage certificates in the panel when it is available.",
+              "public_region_enabled": "Turn Public Region Lock on or off using the saved region list. Edit regions in the panel Blocking tab when it is available."
             }
           }
         }
@@ -86,7 +96,10 @@
       "unsafe_allowlist_network": "該白名單條目会信任所有 IP 地址，從而實際上禁用 IP 封鎖。",
       "banned_ip_allowlisted": "一个 IP 不能同時处于允許和封鎖狀態。請從一个列表中移除后重试。",
       "confirmation_required": "在清除所有已封鎖的 IP 之前，請勾選確認框。",
-      "geoip_required": "請先關閉區域規則，再停用 GeoIP。"
+      "geoip_required": "請先關閉區域規則，再停用 GeoIP。",
+      "geoip_database_required": "Download the GeoIP database from the panel Settings tab or enable GeoIP here after a database is present.",
+      "invalid_activity_history_hours": "Activity history retention must be a whole number of hours between 1 and 168.",
+      "public_region_invalid": "Add at least one region in the panel before enabling Public Region Lock, or turn the lock off."
     }
   },
   "exceptions": {
@@ -95,6 +108,9 @@
     },
     "invalid_network": {
       "message": "{network} 不是有效的 IP 地址、CIDR 網絡或通配符網絡。"
+    },
+    "invalid_asn": {
+      "message": "{asn} 不是有效的自治系統號。"
     },
     "ip_address_allowlisted": {
       "message": "{ip_address} 在白名單中，因此未被封鎖。"
@@ -117,8 +133,8 @@
   },
   "issues": {
     "legacy_integration_present": {
-      "title": "移除舊版 Ban Allowlist 整合",
-      "description": "檢查允許的 IP 位址，從「裝置與服務」移除 Ban Allowlist，再透過 HACS 解除安裝，或刪除手動安裝的資料夾。重新啟動 Home Assistant。"
+      "title": "Remove the old Ban Allowlist integration",
+      "description": "Both Ban Allowlist and IP Ban Manager are configured. After reviewing your Allowed IPs, remove Ban Allowlist from Devices & services and uninstall it in HACS (or remove its folder if installed manually). Restart Home Assistant before relying on IP Ban Manager."
     },
     "ip_ban_disabled": {
       "title": "啟用 HTTP IP 封鎖",
@@ -130,7 +146,7 @@
     },
     "legacy_yaml_present": {
       "title": "移除舊的 ban_allowlist YAML",
-      "description": "請從 `configuration.yaml` 中移除舊的 `ban_allowlist:` 塊，然后重新啟動 Home Assistant。"
+      "description": "IP Ban Manager 已將舊的 `ban_allowlist:` YAML 設置匯入 UI 設定條目。\n\n請從 `configuration.yaml` 中移除舊的 `ban_allowlist:` 塊，然后重新啟動 Home Assistant。集成將继续使用已匯入的 UI 設置。"
     },
     "legacy_folder_cleanup_failed": {
       "title": "舊版清理需要關注",
@@ -141,8 +157,8 @@
       "description": "IP Ban Manager 發現一个或多个可能影響實時封鎖管理的設置問題：\n\n{issues}\n\n修複這些問題后，請打開 IP Ban Manager 面板以刷新健康檢查。"
     },
     "link_certificate_setup": {
-      "title": "完成 Home Assistant Link 用戶端憑證設定",
-      "description": "Link 例外已啟用，但遠端存取尚未要求用戶端憑證。請註冊裝置並在 HTTP 設定中啟用憑證要求，或關閉此例外。"
+      "title": "Finish setting up Home Assistant Link client certificates",
+      "description": "IP Ban Manager's Link exception is enabled, but Home Assistant is not requiring client certificates for remote access. The exception will not let uncertified connections through. Finish enrolling a device and enable Require client certificates for remote access in Home Assistant's HTTP settings, or turn off the Link exception in IP Ban Manager."
     },
     "npm_sync_failed": {
       "title": "Nginx Proxy Manager · 請求失敗。",
@@ -168,7 +184,7 @@
     },
     "quick_allowlist": {
       "options": {
-        "localhost": "Localhost 127.0.0.1",
+        "localhost": "Localhost (127.0.0.1 and ::1)",
         "local_network": "偵測到的本地網絡"
       }
     }
@@ -188,10 +204,13 @@
         "name": "登入失敗來源"
       },
       "public_region_lock_regions": {
-        "name": "公共區域鎖定的地區"
+        "name": "Public Region Lock regions"
       },
       "enrolled_certificate_devices": {
-        "name": "已登記的憑證裝置"
+        "name": "Enrolled certificate devices"
+      },
+      "blocked_asns": {
+        "name": "已封鎖的網絡 (ASN)"
       }
     },
     "switch": {
