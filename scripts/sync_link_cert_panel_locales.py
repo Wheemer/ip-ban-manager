@@ -17,5 +17,8 @@ for path in sorted(PANEL_DIR.glob("*.json")):
         continue
     locale = json.loads(path.read_text(encoding="utf-8"))
     locale["link_certificate"] = json.loads(json.dumps(BLOCK))
-    path.write_text(json.dumps(locale, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(locale, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     print(f"updated {path.name}")
