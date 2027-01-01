@@ -1915,6 +1915,9 @@ async def async_set_npm_mtls(
         hass, str(config.get("base_url") or ""), str(config.get("token") or "")
     )
     enrollment = None
+    wizard_key_profile = (
+        value.get("key_profile") if isinstance(value, Mapping) else None
+    )
     if prepare_wizard:
         if current or not client.base_url.startswith("https://"):
             raise NpmPreconditionError(
@@ -1951,6 +1954,7 @@ async def async_set_npm_mtls(
                     create_npm_wizard_material,
                     hass.config.config_dir,
                     host_id,
+                    wizard_key_profile,
                 )
             )
         except (OSError, ValueError) as err:
@@ -1969,6 +1973,7 @@ async def async_set_npm_mtls(
         config[KEY_NPM_MTLS] = {
             "host_id": host_id,
             "exception_enabled": False,
+            "key_profile": device.get("key_profile"),
             "client_ca_id": device_id,
             "client_ca": f"/data/custom_ssl/npm-{device_id}/fullchain.pem",
             "upstream_ca": f"/data/custom_ssl/npm-{trust_id}/fullchain.pem",
