@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.14.0
+
+### Blocking
+
+- Block public IPv4 and IPv6 traffic by autonomous system number (ASN). Manage blocked ASNs in the panel; lookups use the DB-IP ASN Lite database downloaded with GeoIP updates.
+
+### Home Assistant Link
+
+- Choose the certificate authority and device key type when generating Link client certificates (RSA 2048/3072/4096 and EC P-256/P-384). Existing CAs keep their current key type until you replace their files.
+
+### Panel
+
+- Open the **Settings** tab when you use **Configure** on the integration.
+
+### Maintenance
+
+- Run pull-request unit tests in parallel and scope CI to locale-only changes when appropriate.
+
 ## v1.13.1
 
 ### Panel
