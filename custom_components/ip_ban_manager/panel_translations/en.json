@@ -41,7 +41,7 @@
   },
   "allowed_ips": {
     "title": "Allowed IPs",
-    "hint": "Trusted IPv4/IPv6 addresses, networks, and DNS/DDNS hostnames. Exact IP bans take precedence. Allowed entries bypass blocked networks, blocked ASNs, Public Region Lock, and default-deny. Hostnames are resolved and refreshed in the background.",
+    "hint": "Trusted IPv4/IPv6 addresses, networks, and DNS/DDNS hostnames. Exact IP bans take precedence. Allowed entries bypass blocked networks, Public Region Lock, and default-deny. Hostnames are resolved and refreshed in the background.",
     "placeholder": "IP address, CIDR, wildcard, or DNS hostname",
     "remove_confirm": "Remove this Allowed IP? With default-deny or blocked networks active, removing a trusted entry can lock out access."
   },
@@ -146,7 +146,7 @@
     "update": "Update",
     "update_available": "Update available",
     "auto_update": "Automatically update GeoIP database",
-    "auto_update_hint": "Install new DB-IP City and ASN editions in the background after the first download."
+    "auto_update_hint": "Install new DB-IP editions in the background after the first download."
   },
   "regional_thresholds": {
     "title": "Regional login bans",

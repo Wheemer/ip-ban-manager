@@ -131,7 +131,7 @@
   "geoip": {
     "update_available": "Atualização disponível",
     "auto_update": "Atualizar automaticamente a base de dados GeoIP",
-    "auto_update_hint": "Instale edições DB-IP City e ASN em segundo plano após a primeira transferência.",
+    "auto_update_hint": "Instale novas edições em segundo plano após a primeira transferência.",
     "title": "Base de dados GeoIP",
     "not_installed": "Não instalada",
     "installed": "Instalada - {date}",
@@ -241,5 +241,22 @@
     "title": "ASNs bloqueadas",
     "hint": "Bloqueie IPs públicos cujo ASN (sistema autónomo) conste da lista. Requer a base de dados DB-IP ASN Lite (transferida com a atualização GeoIP). ASNs desconhecidos são permitidos.",
     "placeholder": "ASN, p. ex. 13335 ou AS13335"
+  },
+  "link_certificate": {
+    "title": "Home Assistant Link client certificate",
+    "intro": "Create and import a certificate on each device before enabling the requirement.",
+    "generate": "Generate device certificate",
+    "generating": "Generating certificate...",
+    "ready": "Device certificate ready.",
+    "key_profile_label": "CA and device key type",
+    "key_profile_hint": "Used when creating a new certificate authority. Stronger options such as EC P-384 or RSA 4096 are recommended for new installs.",
+    "ca_locked": "An existing certificate authority uses {profile}. Remove its files before choosing a different key type.",
+    "profiles": {
+      "rsa_2048": "RSA 2048 (legacy default)",
+      "rsa_3072": "RSA 3072",
+      "rsa_4096": "RSA 4096",
+      "ec_p256": "EC P-256",
+      "ec_p384": "EC P-384 (recommended)"
+    }
   }
 }

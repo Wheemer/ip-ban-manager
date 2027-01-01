@@ -134,10 +134,16 @@ async def async_stop_npm_listener(hass: HomeAssistant) -> None:
     hass.data.pop(NPM_LISTENER_PROOF, None)
 
 
-def create_npm_wizard_material(config_dir: str, host_id: int):
+def create_npm_wizard_material(
+    config_dir: str, host_id: int, key_profile: str | None = None
+):
     """Generate credentials without reading the Home Assistant server private key."""
-    device = issue_link_certificate(config_dir, f"npm_device_{host_id}", "NPM device")
-    proxy = issue_link_certificate(config_dir, f"npm_proxy_{host_id}", "NPM upstream")
+    device = issue_link_certificate(
+        config_dir, f"npm_device_{host_id}", "NPM device", key_profile
+    )
+    proxy = issue_link_certificate(
+        config_dir, f"npm_proxy_{host_id}", "NPM upstream", key_profile
+    )
     proxy_key, proxy_cert, _ = pkcs12.load_key_and_certificates(
         base64.b64decode(proxy["bundle"]), proxy["password"].encode("ascii")
     )
