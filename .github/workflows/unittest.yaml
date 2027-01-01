@@ -40,11 +40,16 @@ jobs:
       run: uv pip sync --system --strict requirements.test
     - name: pytest
       if: steps.scope.outputs.runtime == 'true'
-      run: pytest -vvv
+      run: |
+        if [ "${{ steps.scope.outputs.test_profile }}" = locale ]; then
+          pytest -n auto tests/ip_ban_manager/test_locale_parity.py tests/ip_ban_manager/test_i18n.py
+        else
+          pytest -n auto
+        fi
       env:
         PYTHONPATH: .
     - name: Panel JavaScript tests
-      if: steps.scope.outputs.runtime == 'true'
+      if: steps.scope.outputs.runtime == 'true' && steps.scope.outputs.test_profile == 'full'
       run: |
         for file in tests/*.cjs; do
           node "$file" || exit "$?"
